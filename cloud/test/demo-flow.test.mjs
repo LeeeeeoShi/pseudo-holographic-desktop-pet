@@ -18,15 +18,15 @@ test("the LAN demo works without provider credentials", async () => {
     const base = "http://127.0.0.1:" + server.address().port;
     assert.deepEqual(await (await fetch(base + "/health")).json(), { status: "ok", demo: true });
     const authorization = "Bearer " + issueDevice("demo-device");
-    for (const [index, mode] of ["companion", "study", "read"].entries()) {
+    for (const mode of ["companion", "study", "read"]) {
       const res = await fetch(base + "/v1/turns?mode=" + mode, {
-        method: "POST", headers: { authorization, "Content-Type": "application/json" },
+        method: "POST", headers: { authorization, "Content-Type": "application/json; charset=utf-8" },
         body: JSON.stringify({ text: "演示输入" }),
       });
       assert.equal(res.status, 200);
       const turn = await res.json();
       assert.equal(turn.demo, true);
-      assert.equal(turn.usage.remaining, 29 - index);
+      assert.equal(turn.usage.remaining, 30);
       const audio = await fetch(base + turn.audio, { headers: { authorization } });
       assert.equal(audio.status, 200);
       const fixture = await readFile(new URL("../demo/" + mode + ".wav", import.meta.url));

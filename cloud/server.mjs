@@ -43,26 +43,59 @@ function json(res, status, payload) {
 }
 
 function bytes(req, limit) {
-  const length = Number(req.headers["content-length"]);
-  if (!Number.isSafeInteger(length) || length < 1) throw new HttpError(411, "length_required");
-  if (length > limit) {
-    req.resume();
-    throw new HttpError(413, "body_too_large");
+  const header = req.headers["content-length"];
+  if (header !== undefined) {
+    const length = Number(header);
+    if (!Number.isSafeInteger(length) || length < 1) throw new HttpError(411, "length_required");
+    if (length > limit) {
+      req.resume();
+      throw new HttpError(413, "body_too_large");
+    }
+    return new Promise((resolve, reject) => {
+      const data = Buffer.alloc(length);
+      let received = 0;
+      req.on("data", chunk => {
+        if (received + chunk.length > length) {
+          reject(new HttpError(400, "invalid_body"));
+          return;
+        }
+        chunk.copy(data, received);
+        received += chunk.length;
+      });
+      req.once("aborted", () => reject(new HttpError(400, "aborted")));
+      req.once("error", reject);
+      req.once("end", () => received === length ? resolve(data) : reject(new HttpError(400, "invalid_body")));
+    });
   }
+  const te = String(req.headers["transfer-encoding"] || "").toLowerCase();
+  if (!te.includes("chunked")) throw new HttpError(411, "length_required");
   return new Promise((resolve, reject) => {
-    const data = Buffer.alloc(length);
+    const chunks = [];
     let received = 0;
+    let settled = false;
+    const fail = err => {
+      if (settled) return;
+      settled = true;
+      reject(err);
+    };
     req.on("data", chunk => {
-      if (received + chunk.length > length) {
-        reject(new HttpError(400, "invalid_body"));
+      if (settled) return;
+      received += chunk.length;
+      if (received > limit) {
+        req.resume();
+        fail(new HttpError(413, "body_too_large"));
         return;
       }
-      chunk.copy(data, received);
-      received += chunk.length;
+      chunks.push(chunk);
     });
-    req.once("aborted", () => reject(new HttpError(400, "aborted")));
-    req.once("error", reject);
-    req.once("end", () => received === length ? resolve(data) : reject(new HttpError(400, "invalid_body")));
+    req.once("aborted", () => fail(new HttpError(400, "aborted")));
+    req.once("error", err => fail(err));
+    req.once("end", () => {
+      if (settled) return;
+      settled = true;
+      if (received < 1) reject(new HttpError(400, "invalid_body"));
+      else resolve(Buffer.concat(chunks, received));
+    });
   });
 }
 
@@ -91,17 +124,17 @@ function canonicalWav(data) {
 }
 
 function command(input, access) {
-  const remember = input.match(/^(?:请)?(记住我的学习目标|记住我的偏好)[：:，, ]*(.+)$/u);
+  const remember = input.match(/^(?:请|帮我|麻烦)?(?:记一下|记住)(?:一下)?[，, ]*(?:我的)?(学习目标|偏好)[：:，, 是为]*(.+)$/u);
   if (remember) {
     if (!access.memory) return { reply: memoryDisabled, mood: "calm" };
     const value = Array.from(remember[2].trim()).slice(0, 120).join("");
     if (value) return {
-      reply: remember[1] === "记住我的学习目标" ? "好，我记下你的学习目标了。" : "好，我记下你的偏好啦。",
+      reply: remember[1] === "学习目标" ? "好，我记下你的学习目标了。" : "好，我记下你的偏好啦。",
       mood: "warm",
-      note: { kind: remember[1] === "记住我的学习目标" ? "学习目标" : "个人偏好", value },
+      note: { kind: remember[1] === "学习目标" ? "学习目标" : "个人偏好", value },
     };
   }
-  if (/^(?:请)?清除(?:我的)?长期记忆[。！! ]*$/u.test(input)) {
+  if (/^(?:请|帮我)?(?:清除|清空|删除)(?:我的)?长期(?:记忆|笔记)[。！! ]*$/u.test(input)) {
     return { reply: "长期笔记已经清除。", mood: "calm", note: { clear: true } };
   }
   return null;
@@ -117,6 +150,7 @@ async function runStage(code, execute) {
   try {
     return await execute();
   } catch (error) {
+    if (error?.name === "AbortError") throw error;
     console.error(code + ":", error.message);
     throw new HttpError(502, code);
   }
@@ -125,8 +159,8 @@ async function runStage(code, execute) {
 async function turn(req, res, device, mode) {
   const month = period();
   const access = entitlement(device, month);
-  if (!access.remaining) throw new HttpError(429, "quota_exceeded");
-  const type = req.headers["content-type"];
+  if (!demo && !access.remaining) throw new HttpError(429, "quota_exceeded");
+  const type = String(req.headers["content-type"] || "").split(";", 1)[0].trim().toLowerCase();
   if (type !== "audio/wav" && type !== "application/json") throw new HttpError(415, "unsupported_input");
   if (active.has(device.id) || active.size >= 12) throw new HttpError(429, "busy");
   const controller = new AbortController();
@@ -138,8 +172,10 @@ async function turn(req, res, device, mode) {
   try {
     const body = await bytes(req, type === "audio/wav" ? maxUpload : 4096);
     const data = type === "audio/wav" ? canonicalWav(body) : parse(body);
-    if (!reserve(device.id, month, access.quota)) throw new HttpError(429, "quota_exceeded");
-    reserved = true;
+    if (!demo) {
+      if (!reserve(device.id, month, access.quota)) throw new HttpError(429, "quota_exceeded");
+      reserved = true;
+    }
     const raw = type === "audio/wav" ? await runStage("asr_unavailable", () => transcribe(data, signal)) : data.text;
     const input = typeof raw === "string" ? Array.from(raw.trim()).slice(0, 320).join("") : "";
     if (!input) throw new HttpError(422, "no_speech");
@@ -232,7 +268,7 @@ export const server = createServer({ requestTimeout: 20000, headersTimeout: 1000
     }
     throw new HttpError(404, "not_found");
   } catch (error) {
-    if (!(error instanceof HttpError)) console.error("Request failed:", error.message);
+    if (!(error instanceof HttpError) && error?.name !== "AbortError") console.error("Request failed:", error.message);
     json(res, error.status || 502, { error: error.status ? error.message : "cloud_unavailable" });
   }
 });

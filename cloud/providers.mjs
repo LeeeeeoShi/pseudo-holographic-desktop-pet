@@ -48,13 +48,15 @@ export async function chat(mode, text, history, notes, signal) {
       thinking: { type: "disabled" },
       messages: [systemMessage(mode, notes), ...history, { role: "user", content: text }],
       response_format: { type: "json_object" },
-      max_tokens: 320,
+      max_tokens: 420,
     }),
   }, signal);
   const data = await res.json();
   const choice = data.choices?.[0];
   if (choice?.finish_reason === "length") throw new Error("Truncated model reply");
-  const answer = JSON.parse(choice?.message?.content || "{}");
+  const rawContent = String(choice?.message?.content || "{}").trim();
+  const fenced = rawContent.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+  const answer = JSON.parse(fenced ? fenced[1] : rawContent);
   const reply = typeof answer.reply === "string" ? Array.from(answer.reply.trim()).slice(0, 260).join("") : "";
   if (!reply) throw new Error("Empty model reply");
   const mood = ["calm", "curious", "bright", "warm"].includes(answer.mood) ? answer.mood : "calm";
@@ -97,9 +99,18 @@ export async function speech(text, mode, signal) {
 
 // Accept PCM mono or stereo at 16 kHz and strip optional metadata chunks.
 export function normalizeSpeechWav(data) {
-  const invalid = () => new Error("Invalid speech WAV");
+  let sr = 0;
+  let ch = 0;
+  let bits = 0;
+  const riff = data.length >= 8 ? data.readUInt32LE(4) : 0;
+  const invalid = () => new Error(
+    `Invalid speech WAV (len=${data.length}, riff=${riff}, sr=${sr}, ch=${ch}, bits=${bits})`,
+  );
   if (data.length < 44 || data.toString("ascii", 0, 4) !== "RIFF" ||
-      data.readUInt32LE(4) !== data.length - 8 || data.toString("ascii", 8, 12) !== "WAVE") {
+      data.toString("ascii", 8, 12) !== "WAVE") {
+    throw invalid();
+  }
+  if (riff !== 0xffffffff && riff !== 0 && riff !== data.length - 8) {
     throw invalid();
   }
   let channels = 0;
@@ -107,16 +118,21 @@ export function normalizeSpeechWav(data) {
   let cursor = 12;
   while (cursor + 8 <= data.length) {
     const kind = data.toString("ascii", cursor, cursor + 4);
-    const size = data.readUInt32LE(cursor + 4);
+    const rawSize = data.readUInt32LE(cursor + 4);
     const start = cursor + 8;
-    const next = start + size + (size & 1);
+    const streamingData = kind === "data" && (rawSize === 0xffffffff || rawSize === 0);
+    const size = streamingData ? data.length - start : rawSize;
+    const next = streamingData ? data.length : start + size + (size & 1);
     if (next > data.length) throw invalid();
     if (kind === "fmt ") {
       if (channels || size < 16) throw invalid();
-      channels = data.readUInt16LE(start + 2);
+      ch = data.readUInt16LE(start + 2);
+      sr = data.readUInt32LE(start + 4);
+      bits = data.readUInt16LE(start + 14);
+      channels = ch;
       if (data.readUInt16LE(start) !== 1 || ![1, 2].includes(channels) ||
-          data.readUInt32LE(start + 4) !== 16000 || data.readUInt32LE(start + 8) !== 32000 * channels ||
-          data.readUInt16LE(start + 12) !== 2 * channels || data.readUInt16LE(start + 14) !== 16) throw invalid();
+          sr !== 16000 || data.readUInt32LE(start + 8) !== 32000 * channels ||
+          data.readUInt16LE(start + 12) !== 2 * channels || bits !== 16) throw invalid();
     }
     if (kind === "data") {
       if (!channels || samples || !size || size % (channels * 2) || size > 1_920_000 * channels) throw invalid();

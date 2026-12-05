@@ -20,6 +20,9 @@
 | [95ab1dc](https://github.com/LeeeeeoShi/pseudo-holographic-desktop-pet/commit/95ab1dc) | 实现 K10 固件、云端服务、角色、设备接入和套餐 |
 | [65d48e3](https://github.com/LeeeeeoShi/pseudo-holographic-desktop-pet/commit/65d48e3) | 切换到原版 Q 版精灵图的逐帧动画，按交互阶段播放 |
 | [d0e5966](https://github.com/LeeeeeoShi/pseudo-holographic-desktop-pet/commit/d0e5966) | 全链路复核，修复 HTTPS 长录音的单次写入问题，验证音频格式、模型 Prompt 和套餐 |
+| [ad7eb9b](https://github.com/LeeeeeoShi/pseudo-holographic-desktop-pet/commit/ad7eb9b) | 补齐项目进度、K10 上手与交接文档 |
+| [3bb0b2f](https://github.com/LeeeeeoShi/pseudo-holographic-desktop-pet/commit/3bb0b2f) | 新增商业化订阅上线方案并精简默认虚拟形象设定 |
+| [99999c5](https://github.com/LeeeeeoShi/pseudo-holographic-desktop-pet/commit/99999c5) | 上调试售订阅定价并补充利润率门槛核算 |
 
 如手上有更早的全屏立绘固件或 Q 版首次交付包，请从当前分支编译或使用随后生成的「全链路复核」镜像。
 

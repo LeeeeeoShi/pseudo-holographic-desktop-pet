@@ -92,6 +92,41 @@ int main(int argc, char **argv) {
     MemoryStream demo(fixture);
     assert(play(demo, fixture.size(), 65, cancel) && !played.empty());
     for (size_t j = 0; j + 1 < played.size(); j += 2) assert(played[j] == played[j + 1]);
+    const std::vector<int16_t> expected = played;
+
+    // Also decode the same fixture via PlaybackSink in odd 13-byte chunks.
+    played.clear();
+    PlaybackSink sink(65, cancel);
+    for (size_t pos = 0; pos < fixture.size(); pos += 13) {
+      const size_t n = min(size_t{13}, fixture.size() - pos);
+      assert(sink.write(fixture.data() + pos, n) == n);
+    }
+    assert(sink.finish() && played == expected);
+  }
+
+  // PlaybackSink handles odd chunk splits on synthetic data, cancellation, truncation, and bad sample rates.
+  {
+    played.clear();
+    PlaybackSink sink(50, cancel);
+    for (size_t pos = 0; pos < data.size(); pos += 3) {
+      const size_t n = min(size_t{3}, data.size() - pos);
+      assert(sink.write(data.data() + pos, n) == n);
+    }
+    assert(sink.finish() && (played == std::vector<int16_t>{7500, 7500, -10000, -10000}));
+
+    cancel.store(true);
+    PlaybackSink cancelledSink(50, cancel);
+    assert(cancelledSink.write(data.data(), data.size()) == 0);
+    assert(!cancelledSink.finish());
+    cancel.store(false);
+
+    PlaybackSink truncatedSink(50, cancel);
+    assert(truncatedSink.write(data.data(), data.size() - 1) == data.size() - 1);
+    assert(!truncatedSink.finish());
+
+    PlaybackSink badRateSink(50, cancel);
+    assert(badRateSink.write(badRate.data(), badRate.size()) == 0);
+    assert(!badRateSink.finish());
   }
   std::vector<uint8_t> longWav(HeaderSize + MaxPcm);
   for (size_t i = 0; i < longWav.size(); ++i) longWav[i] = i % 251;

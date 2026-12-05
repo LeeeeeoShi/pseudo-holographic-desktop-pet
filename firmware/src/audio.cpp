@@ -5,6 +5,9 @@
 
 namespace Audio {
 constexpr i2s_port_t port = I2S_NUM_0;
+constexpr size_t MaxAudioBytes = 1920044;
+static uint8_t playbackPcm[1024];
+static int16_t playbackStereo[1024];
 
 static uint16_t load16(const uint8_t *bytes) {
   return bytes[0] | (static_cast<uint16_t>(bytes[1]) << 8);
@@ -53,10 +56,23 @@ void writeHeader(uint8_t *wav, size_t pcm) {
 
 void startPlayback() {
   i2s_zero_dma_buffer(port);
-  digital_write(eAmp_Gain, 0);
 }
 
 void stopPlayback() { i2s_zero_dma_buffer(port); }
+
+static bool writeMonoPcmToI2S(const uint8_t *pcm, size_t bytes, int volume) {
+  for (size_t i = 0; i < bytes / 2; ++i) {
+    const int32_t sample = static_cast<int16_t>(load16(pcm + 2 * i));
+    playbackStereo[i * 2] = playbackStereo[i * 2 + 1] = sample * volume / 100;
+  }
+  size_t sent = 0;
+  return i2s_write(port, playbackStereo, bytes * 2, &sent, pdMS_TO_TICKS(200)) == ESP_OK && sent == bytes * 2;
+}
+
+static bool validFmtHeader(const uint8_t *fmt) {
+  return load16(fmt) == 1 && load16(fmt + 2) == 1 && load32(fmt + 4) == 16000 &&
+    load16(fmt + 12) == 2 && load16(fmt + 14) == 16;
+}
 
 static bool readAudio(Stream &stream, uint8_t *out, size_t count, const std::atomic<bool> &cancel) {
   uint32_t last = millis();
@@ -79,12 +95,10 @@ static bool readAudio(Stream &stream, uint8_t *out, size_t count, const std::ato
 
 bool play(Stream &stream, size_t size, int volume, const std::atomic<bool> &cancel) {
   uint8_t header[12];
-  if (size < 44 || !readAudio(stream, header, sizeof(header), cancel) ||
+  if (size < 44 || size > MaxAudioBytes || !readAudio(stream, header, sizeof(header), cancel) ||
       memcmp(header, "RIFF", 4) || memcmp(header + 8, "WAVE", 4) || load32(header + 4) + 8U != size) return false;
   size -= sizeof(header);
   bool formatOk = false;
-  uint8_t pcm[1024];
-  int16_t stereo[1024];
   while (size >= 8 && !cancel.load()) {
     if (!readAudio(stream, header, 8, cancel)) return false;
     size -= 8;
@@ -94,16 +108,9 @@ bool play(Stream &stream, size_t size, int volume, const std::atomic<bool> &canc
       if (!formatOk || !length || length % 2) return false;
       size_t remaining = length;
       while (remaining && !cancel.load()) {
-        const size_t block = min(remaining, sizeof(pcm));
-        if (!readAudio(stream, pcm, block, cancel)) return false;
-        for (size_t i = 0; i < block / 2; ++i) {
-          const int32_t sample = static_cast<int16_t>(load16(pcm + 2 * i));
-          stereo[i * 2] = stereo[i * 2 + 1] = sample * volume / 100;
-        }
-        size_t sent = 0;
-        if (i2s_write(port, stereo, block * 2, &sent, pdMS_TO_TICKS(200)) != ESP_OK || sent != block * 2) {
-          return false;
-        }
+        const size_t block = min(remaining, sizeof(playbackPcm));
+        if (!readAudio(stream, playbackPcm, block, cancel)) return false;
+        if (!writeMonoPcmToI2S(playbackPcm, block, volume)) return false;
         remaining -= block;
       }
       // The K10 driver queues 3 DMA buffers of 300 frames.
@@ -112,20 +119,193 @@ bool play(Stream &stream, size_t size, int volume, const std::atomic<bool> &canc
     }
 
     if (memcmp(header, "fmt ", 4) == 0) {
-      if (length < 16 || !readAudio(stream, pcm, 16, cancel)) return false;
-      formatOk = load16(pcm) == 1 && load16(pcm + 2) == 1 && load32(pcm + 4) == 16000 &&
-        load16(pcm + 12) == 2 && load16(pcm + 14) == 16;
+      if (length < 16 || !readAudio(stream, playbackPcm, 16, cancel)) return false;
+      formatOk = validFmtHeader(playbackPcm);
       if (!formatOk) return false;
     }
     const size_t consumed = memcmp(header, "fmt ", 4) == 0 ? 16 : 0;
     const size_t bytes = length + (length & 1);
     for (size_t i = consumed; i < bytes;) {
-      const size_t block = min(bytes - i, sizeof(pcm));
-      if (!readAudio(stream, pcm, block, cancel)) return false;
+      const size_t block = min(bytes - i, sizeof(playbackPcm));
+      if (!readAudio(stream, playbackPcm, block, cancel)) return false;
       i += block;
     }
     size -= bytes;
   }
   return false;
+}
+
+PlaybackSink::PlaybackSink(int volume, const std::atomic<bool> &cancel)
+  : volume(volume), cancel(cancel) {}
+
+bool PlaybackSink::fail() {
+  failed = true;
+  return false;
+}
+
+bool PlaybackSink::consumeRiff() {
+  if (memcmp(headerBuf, "RIFF", 4) != 0 || memcmp(headerBuf + 8, "WAVE", 4) != 0) return fail();
+  riffSize = load32(headerBuf + 4);
+  if (riffSize < 36 || riffSize > MaxAudioBytes - 8) return fail();
+  headerPos = 0;
+  phase = Phase::ChunkHeader;
+  return true;
+}
+
+bool PlaybackSink::consumeChunkHeader() {
+  chunkSize = load32(headerBuf + 4);
+  const uint32_t maxChunk = (riffSize + 8) - totalBytes;
+  const uint32_t padded = chunkSize + (chunkSize & 1U);
+  if (chunkSize > maxChunk || padded > maxChunk) return fail();
+  if (memcmp(headerBuf, "fmt ", 4) == 0) {
+    if (formatOk || chunkSize < 16) return fail();
+    chunkRemaining = 16;
+    chunkPadding = padded - 16;
+    headerPos = 0;
+    phase = Phase::FmtChunk;
+    return true;
+  }
+  if (memcmp(headerBuf, "data", 4) == 0) {
+    if (!formatOk || dataDone || !chunkSize || (chunkSize % 2)) return fail();
+    chunkRemaining = chunkSize;
+    chunkPadding = padded - chunkSize;
+    hasCarry = false;
+    phase = Phase::DataChunk;
+    return true;
+  }
+  chunkRemaining = 0;
+  chunkPadding = padded;
+  headerPos = 0;
+  if (chunkPadding) {
+    phase = Phase::SkipChunk;
+  } else {
+    phase = totalBytes == riffSize + 8 ? Phase::Done : Phase::ChunkHeader;
+  }
+  return true;
+}
+
+bool PlaybackSink::consumeFmt() {
+  formatOk = validFmtHeader(headerBuf);
+  if (!formatOk) return fail();
+  headerPos = 0;
+  if (chunkPadding) {
+    phase = Phase::SkipChunk;
+  } else {
+    phase = totalBytes == riffSize + 8 ? Phase::Done : Phase::ChunkHeader;
+  }
+  return true;
+}
+
+bool PlaybackSink::flushPcm(const uint8_t *buf, size_t len) {
+  while (len) {
+    if (cancel.load()) return fail();
+    size_t pos = 0;
+    if (hasCarry) {
+      playbackPcm[0] = pcmCarry;
+      playbackPcm[1] = buf[0];
+      pos = 2;
+      buf += 1;
+      len -= 1;
+      hasCarry = false;
+    }
+    const size_t take = min(len, sizeof(playbackPcm) - pos);
+    if (take) {
+      memcpy(playbackPcm + pos, buf, take);
+      buf += take;
+      len -= take;
+      pos += take;
+    }
+    if (pos & 1U) {
+      pcmCarry = playbackPcm[--pos];
+      hasCarry = true;
+    }
+    if (pos && !writeMonoPcmToI2S(playbackPcm, pos, volume)) return fail();
+  }
+  return true;
+}
+
+size_t PlaybackSink::write(const uint8_t *buf, size_t len) {
+  if (!len) return 0;
+  if (failed || cancel.load() || !buf || len > MaxAudioBytes - totalBytes) {
+    fail();
+    return 0;
+  }
+  size_t offset = 0;
+  while (offset < len) {
+    if (cancel.load()) {
+      fail();
+      return 0;
+    }
+    switch (phase) {
+      case Phase::RiffHeader: {
+        const size_t take = min(len - offset, size_t{12} - headerPos);
+        memcpy(headerBuf + headerPos, buf + offset, take);
+        headerPos += take;
+        offset += take;
+        totalBytes += static_cast<uint32_t>(take);
+        if (headerPos == 12 && !consumeRiff()) return 0;
+        break;
+      }
+      case Phase::ChunkHeader: {
+        const size_t take = min(len - offset, size_t{8} - headerPos);
+        memcpy(headerBuf + headerPos, buf + offset, take);
+        headerPos += take;
+        offset += take;
+        totalBytes += static_cast<uint32_t>(take);
+        if (headerPos == 8 && !consumeChunkHeader()) return 0;
+        break;
+      }
+      case Phase::FmtChunk: {
+        const size_t take = min(len - offset, size_t{16} - headerPos);
+        memcpy(headerBuf + headerPos, buf + offset, take);
+        headerPos += take;
+        offset += take;
+        totalBytes += static_cast<uint32_t>(take);
+        if (headerPos == 16 && !consumeFmt()) return 0;
+        break;
+      }
+      case Phase::SkipChunk: {
+        const size_t take = min(len - offset, static_cast<size_t>(chunkPadding));
+        offset += take;
+        totalBytes += static_cast<uint32_t>(take);
+        chunkPadding -= static_cast<uint32_t>(take);
+        if (!chunkPadding) {
+          phase = totalBytes == riffSize + 8 ? Phase::Done : Phase::ChunkHeader;
+        }
+        break;
+      }
+      case Phase::DataChunk: {
+        const size_t take = min(len - offset, static_cast<size_t>(chunkRemaining));
+        if (!flushPcm(buf + offset, take)) return 0;
+        offset += take;
+        totalBytes += static_cast<uint32_t>(take);
+        chunkRemaining -= static_cast<uint32_t>(take);
+        if (!chunkRemaining) {
+          if (hasCarry) {
+            fail();
+            return 0;
+          }
+          dataDone = true;
+          if (chunkPadding) {
+            phase = Phase::SkipChunk;
+          } else {
+            phase = totalBytes == riffSize + 8 ? Phase::Done : Phase::ChunkHeader;
+          }
+        }
+        break;
+      }
+      case Phase::Done:
+        fail();
+        return 0;
+    }
+  }
+  return len;
+}
+
+bool PlaybackSink::finish() {
+  if (failed || cancel.load() || !formatOk || !dataDone || hasCarry) return false;
+  if (totalBytes != riffSize + 8) return false;
+  for (int i = 0; i < 12 && !cancel.load(); ++i) delay(5);
+  return !cancel.load();
 }
 }

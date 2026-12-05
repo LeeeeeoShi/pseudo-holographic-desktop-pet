@@ -26,6 +26,7 @@ static lv_obj_t *label(int x, int y, int width, uint32_t hex) {
   auto *object = lv_label_create(lv_scr_act());
   lv_obj_set_pos(object, x, y);
   lv_obj_set_width(object, width);
+  lv_obj_set_height(object, 16);
   lv_obj_set_style_text_font(object, &screenFont, 0);
   lv_obj_set_style_text_color(object, lv_color_hex(hex), 0);
   lv_label_set_long_mode(object, LV_LABEL_LONG_DOT);
@@ -89,7 +90,7 @@ static const char *modeLabel(Mode mode) {
 void Display::update(Stage stage, Mode mode, bool connected) {
   const String header = String("洛见瑶 · ") + modeLabel(mode);
   lv_label_set_text(top, header.c_str());
-  lv_label_set_text(network, demo ? "演示" : connected ? "联网" : "离线");
+  lv_label_set_text(network, !connected ? "离线" : demo ? "演示" : "联网");
 
   String line;
   switch (stage) {

@@ -34,6 +34,7 @@ test("K10 HTTP contract: provider routing, playback, subscriptions and device is
   let failSpeech = false;
   let badSpeech = false;
   let blankChat = false;
+  let fencedChat = false;
   let asrText = "帮我练习英语";
   globalThis.fetch = async (url, options) => {
     try {
@@ -56,8 +57,9 @@ test("K10 HTTP contract: provider routing, playback, subscriptions and device is
         assert.equal(chat.messages.filter(msg => msg.role === "system").length, 1);
         assert.match(chat.messages[0].content, /JSON/);
         requests.push({ kind: "chat", chat });
+        const payload = JSON.stringify({ reply: "先练习自我介绍吧。", mood: "warm" });
         return Response.json({ choices: [{ message: {
-          content: blankChat ? " " : JSON.stringify({ reply: "先练习自我介绍吧。", mood: "warm" }),
+          content: blankChat ? " " : fencedChat ? "```json\n" + payload + "\n```" : payload,
         } }] });
       }
       if (url === "https://api.siliconflow.cn/v1/audio/speech") {
@@ -159,8 +161,31 @@ test("K10 HTTP contract: provider routing, playback, subscriptions and device is
   assert.deepEqual(await (await bill({ version: 1, plan: "free" })).json(), { applied: false });
   assert.equal((await status()).usage.plan, "agent");
   assert.equal((await turn("companion", "记住我的学习目标：练习英语口语")).status, 200);
+  assert.equal((await turn("companion", "帮我记住我的偏好：先举例子")).status, 200);
   assert.equal((await turn("companion", "我想开始练习")).status, 200);
-  assert.match(requests.filter(item => item.kind === "chat").at(-1).chat.messages[0].content, /练习英语口语/);
+  const agentContext = requests.filter(item => item.kind === "chat").at(-1).chat.messages[0].content;
+  assert.match(agentContext, /练习英语口语/);
+  assert.match(agentContext, /先举例子/);
+
+  // Accept Content-Type parameters, chunked transfer encoding, and fenced JSON replies.
+  fencedChat = true;
+  const chunkedBody = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode('{"text":"'));
+      controller.enqueue(new TextEncoder().encode('chunked请求"}'));
+      controller.close();
+    },
+  });
+  const chunkedRes = await call("/v1/turns?mode=companion", {
+    method: "POST",
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+    body: chunkedBody,
+    duplex: "half",
+  });
+  assert.equal(chunkedRes.status, 200);
+  assert.equal((await chunkedRes.json()).reply, "先练习自我介绍吧。");
+  fencedChat = false;
+
   assert.equal((await call("/v1/data", { method: "DELETE" })).status, 200);
   assert.equal((await turn("companion", "我们聊过什么")).status, 200);
   const erased = requests.filter(item => item.kind === "chat").at(-1).chat.messages;

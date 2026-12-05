@@ -26,7 +26,22 @@ test("downmixes valid stereo PCM and rejects bad headers", () => {
   assert.equal(normalized.readInt16LE(46), -20000);
   assert.throws(() => normalizeSpeechWav(source.subarray(0, 48)), /Invalid speech WAV/);
   source.writeUInt32LE(44100, 24);
-  assert.throws(() => normalizeSpeechWav(source), /Invalid speech WAV/);
+  assert.throws(() => normalizeSpeechWav(source), /Invalid speech WAV \(len=52, riff=44, sr=44100, ch=2, bits=16\)/);
+});
+
+test("accepts streaming placeholder WAV lengths and rejects trailing garbage", () => {
+  const pcm = Buffer.from([10, 0, -10, 0, 20, 0, -20, 0]);
+  for (const placeholder of [0xffffffff, 0]) {
+    const streamed = wavFromPcm(pcm);
+    streamed.writeUInt32LE(placeholder, 4);
+    streamed.writeUInt32LE(placeholder, 40);
+    const normalized = normalizeSpeechWav(streamed);
+    assert.equal(normalized.readUInt32LE(4), 36 + pcm.length);
+    assert.equal(normalized.readUInt32LE(40), pcm.length);
+    assert.deepEqual(normalized.subarray(44), pcm);
+  }
+  const trailing = Buffer.concat([wavFromPcm(pcm), Buffer.from([0, 0])]);
+  assert.throws(() => normalizeSpeechWav(trailing), /Invalid speech WAV/);
 });
 
 test("rejects JSON or malformed samples represented as a successful audio response", () => {
