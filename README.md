@@ -1,2 +1,3 @@
-# weiquanxi-desktop-pet
-A desktop companion pet project for Weiquanxi.
+# Pseudo-Holographic Desktop Pet
+
+A desktop pet with a pseudo-holographic look and feel.
