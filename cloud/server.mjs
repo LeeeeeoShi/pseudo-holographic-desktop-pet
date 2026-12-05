@@ -183,7 +183,7 @@ async function billingWebhook(req, res) {
   }
 }
 
-const server = createServer({ requestTimeout: 20000, headersTimeout: 10000 }, async (req, res) => {
+export const server = createServer({ requestTimeout: 20000, headersTimeout: 10000 }, async (req, res) => {
   try {
     const url = new URL(req.url, "http://localhost");
     const path = url.pathname;

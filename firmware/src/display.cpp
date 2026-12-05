@@ -14,13 +14,13 @@ static const lv_font_t screenFont = []() {
   font.base_line = 3;
   return font;
 }();
-extern const uint8_t imageBegin[] asm("_binary_assets_jianyao_rgb565_start");
-extern const uint8_t imageEnd[] asm("_binary_assets_jianyao_rgb565_end");
+extern const uint8_t animationBegin[] asm("_binary_assets_pet_animation_rgb565_start");
+extern const uint8_t animationEnd[] asm("_binary_assets_pet_animation_rgb565_end");
 
-static constexpr int artWidth = 188;
-static constexpr int artHeight = 200;
-static constexpr int artX = (240 - artWidth) / 2;
-static constexpr int artY = 38;
+using PetAtlas::Clip;
+
+static constexpr int artX = (240 - PetAtlas::Width) / 2;
+static constexpr int artY = 41;
 
 static lv_obj_t *label(int x, int y, int width, uint32_t hex) {
   auto *object = lv_label_create(lv_scr_act());
@@ -47,6 +47,7 @@ static lv_obj_t *dash(int x, int y, int w, int h, uint32_t hex) {
 
 void Display::begin(UNIHIKER_K10 &board, const Settings &settings) {
   offset = settings.offsetY;
+  mirror = settings.mirror;
   board.initScreen(settings.rotation);
   board.setScreenBackground(0x000000);
 
@@ -55,32 +56,19 @@ void Display::begin(UNIHIKER_K10 &board, const Settings &settings) {
   lv_obj_set_style_text_align(network, LV_TEXT_ALIGN_RIGHT, 0);
   dash(12, 29, 216, 1, 0x342641);
 
-  if (imageEnd - imageBegin == artWidth * artHeight * 2) {
-    photo.header.cf = LV_IMG_CF_TRUE_COLOR;
-    photo.header.w = artWidth;
-    photo.header.h = artHeight;
-    photo.data_size = artWidth * artHeight * 2;
-    photo.data = imageBegin;
-    if (settings.mirror) {
-      mirrored = static_cast<uint8_t *>(ps_malloc(photo.data_size));
-      if (mirrored) {
-        for (int y = 0; y < artHeight; ++y) {
-          for (int x = 0; x < artWidth; ++x) {
-            const size_t to = (y * artWidth + x) * 2;
-            const size_t from = (y * artWidth + (artWidth - 1 - x)) * 2;
-            memcpy(mirrored + to, imageBegin + from, 2);
-          }
-        }
-        photo.data = mirrored;
-      }
-    }
-    art = lv_img_create(lv_scr_act());
-    lv_img_set_src(art, &photo);
+  if (animationEnd - animationBegin == PetAtlas::FrameCount * PetAtlas::FrameBytes) {
+    pixels = static_cast<uint16_t *>(ps_malloc(PetAtlas::FrameBytes));
+  }
+  if (pixels) {
+    art = lv_canvas_create(lv_scr_act());
+    lv_canvas_set_buffer(art, pixels, PetAtlas::Width, PetAtlas::Height, LV_IMG_CF_TRUE_COLOR);
+    lv_obj_set_pos(art, artX, artY + offset);
+    paintFrame(PetAtlas::Sequences[static_cast<uint8_t>(Clip::Wave)].start);
   } else {
-    art = label(58, 106, 150, 0xd8c8ff);
+    art = label(65, 124, 110, 0xd8c8ff);
+    lv_obj_set_style_text_align(art, LV_TEXT_ALIGN_CENTER, 0);
     lv_label_set_text(art, "洛见瑶");
   }
-  lv_obj_set_pos(art, artX, artY + offset);
 
   for (int i = 0; i < 5; ++i) meter[i] = dash(104 + i * 7, 244, 4, 3, 0x634d88);
   user = label(12, 258, 216, 0x91dccb);
@@ -119,13 +107,73 @@ void Display::update(Stage stage, Mode mode, bool connected) {
   lv_label_set_text(status, line.c_str());
 }
 
+void Display::paintFrame(uint8_t index) {
+  if (!pixels || index == shownFrame || index >= PetAtlas::FrameCount) return;
+  const uint8_t *from = animationBegin + index * PetAtlas::FrameBytes;
+  if (mirror) {
+    uint8_t *to = reinterpret_cast<uint8_t *>(pixels);
+    for (int y = 0; y < PetAtlas::Height; ++y) {
+      for (int x = 0; x < PetAtlas::Width; ++x) {
+        const int dst = 2 * (y * PetAtlas::Width + x);
+        const int src = 2 * (y * PetAtlas::Width + PetAtlas::Width - 1 - x);
+        to[dst] = from[src];
+        to[dst + 1] = from[src + 1];
+      }
+    }
+  } else {
+    memcpy(pixels, from, PetAtlas::FrameBytes);
+  }
+  shownFrame = index;
+  lv_obj_invalidate(art);
+}
+
+static Clip stageClip(Stage stage) {
+  switch (stage) {
+    case Stage::Recording: return Clip::Listen;
+    case Stage::Thinking: return Clip::Think;
+    case Stage::Speaking: return Clip::Speak;
+    case Stage::Error: return Clip::Sorry;
+    default: return Clip::Idle;
+  }
+}
+
+void Display::playOnce(Clip next) {
+  gesture = next;
+  gesturing = true;
+  restart = true;
+}
+
+void Display::celebrate() { playOnce(Clip::Jump); }
+
 void Display::animate(Stage stage) {
   const uint32_t now = millis();
+  const Clip normal = stageClip(stage);
+  if (normal != Clip::Idle) gesturing = false;
+  const Clip desired = gesturing ? gesture : normal;
+  if (desired != clip || restart) {
+    clip = desired;
+    clipStart = now;
+    restart = false;
+  }
+
+  const PetAtlas::Sequence sequence = PetAtlas::Sequences[static_cast<uint8_t>(clip)];
+  uint32_t length = 0;
+  for (int i = 0; i < sequence.count; ++i) length += PetAtlas::Durations[sequence.start + i];
+  const uint32_t elapsed = now - clipStart;
+  if (gesturing && elapsed >= length) {
+    gesturing = false;
+    clip = normal;
+    clipStart = now;
+    paintFrame(PetAtlas::Sequences[static_cast<uint8_t>(normal)].start);
+  } else {
+    uint32_t position = clip == Clip::Sorry && elapsed >= length ? length - 1 : elapsed % length;
+    uint8_t frame = sequence.start;
+    while (position >= PetAtlas::Durations[frame]) position -= PetAtlas::Durations[frame++];
+    paintFrame(frame);
+  }
+
   if (now - frameAt < 82) return;
   frameAt = now;
-  const bool animated = stage != Stage::Setup;
-  const int bob = animated ? static_cast<int>(roundf(2.0f * sinf(now / 520.0f))) : 0;
-  lv_obj_set_y(art, artY + offset + bob);
   const bool active = stage == Stage::Recording || stage == Stage::Thinking || stage == Stage::Speaking;
   const uint32_t color = stage == Stage::Recording ? 0x91dccb : stage == Stage::Speaking ?
     (mood == "warm" || mood == "bright" ? 0xf3b4d3 : 0xa9cbf4) : 0xbea7e5;

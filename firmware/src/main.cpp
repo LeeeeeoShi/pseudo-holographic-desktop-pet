@@ -110,10 +110,13 @@ static void handleEvents() {
       case EventKind::Speaking:
         if (stage != Stage::Cancelling) show(Stage::Speaking);
         break;
-      case EventKind::Done:
+      case EventKind::Done: {
+        const bool finished = stage == Stage::Speaking;
         working = false;
         show(networkReady() ? Stage::Ready : Stage::Offline);
+        if (finished && stage == Stage::Ready) screen.celebrate();
         break;
+      }
       case EventKind::Error: {
         const bool quiet = statusJob && accessKnown;
         working = false;
@@ -162,6 +165,7 @@ static void handleButtons(uint32_t now) {
       default: screen.clearTurn(); break;
     }
     show(networkReady() ? Stage::Ready : Stage::Offline);
+    screen.celebrate();
   }
 
   if (a == 1 && working && !statusJob) {
@@ -203,6 +207,7 @@ static void checkNetwork(uint32_t now) {
 void loop() {
   if (portal) {
     pollPortal();
+    screen.animate(Stage::Setup);
     lv_timer_handler();
     delay(8);
     return;
