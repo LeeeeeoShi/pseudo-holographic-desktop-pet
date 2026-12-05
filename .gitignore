@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.pio/
+data/
+__pycache__/
+*.pem
+!firmware/certs/*.pem

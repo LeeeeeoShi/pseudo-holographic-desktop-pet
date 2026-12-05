@@ -1,0 +1,11 @@
+{
+  "name": "jianyao-k10-cloud",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "admin": "node --env-file-if-exists=.env admin.mjs"
+  }
+}
