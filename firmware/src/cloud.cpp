@@ -1,6 +1,7 @@
 #include "cloud.h"
 
 #include "audio.h"
+#include "upload_stream.h"
 #include <ArduinoJson.h>
 #include <HTTPClient.h>
 #include <WiFi.h>
@@ -25,8 +26,8 @@ static void emit(const Event &event) {
   xQueueSend(updates, &event, portMAX_DELAY);
 }
 
-static void error(const char *message) {
-  Event event{EventKind::Error};
+static void error(const char *message, EventKind kind = EventKind::Error) {
+  Event event{kind};
   strlcpy(event.reply, message, sizeof(event.reply));
   emit(event);
 }
@@ -35,6 +36,9 @@ static const char *errorText(int status, const String &code) {
   if (status == 401) return "设备密钥无效，长按 B 重新配对";
   if (code == "quota_exceeded") return "本月云端额度已用完";
   if (status == 429) return "桌宠正忙，稍后再试";
+  if (code == "asr_unavailable") return "语音识别暂不可用";
+  if (code == "chat_unavailable") return "对话模型暂不可用";
+  if (code == "tts_unavailable") return "语音合成暂不可用";
   if (code == "no_speech") return "没听清，再说一遍吧";
   if (status < 0) return "连接失败，请检查 Wi-Fi 和服务地址";
   return "云服务暂时没响应，稍后再试";
@@ -63,6 +67,10 @@ static void accessFields(Event &event, const JsonDocument &doc) {
 }
 
 static void fetchAudio(const String &path) {
+  if (cancelled.load()) {
+    emit({EventKind::Done});
+    return;
+  }
   HTTPClient http;
   WiFiClient client;
   WiFiClientSecure tls;
@@ -72,14 +80,14 @@ static void fetchAudio(const String &path) {
   }
   const int status = http.GET();
   const int size = http.getSize();
-  if (status != 200 || size <= 44 || size > 1920044) {
-    http.end();
-    error("语音暂时无法播放");
-    return;
-  }
   if (cancelled.load()) {
     http.end();
     emit({EventKind::Done});
+    return;
+  }
+  if (status != 200 || size <= 44 || size > 1920044) {
+    http.end();
+    error("语音暂时无法播放");
     return;
   }
   emit({EventKind::Speaking});
@@ -96,12 +104,20 @@ static void process(Job job) {
   WiFiClient client;
   WiFiClientSecure tls;
   const String path = job.wav ? String("/v1/turns?mode=") + modeName(job.mode) : "/v1/device";
-  if (!connect(http, client, tls, path, job.wav ? 65000 : 7000)) {
-    error("检查 Wi-Fi，等待设备联网");
+  if (!connect(http, client, tls, path, job.wav ? 60000 : 7000)) {
+    error("检查 Wi-Fi，等待设备联网", job.wav ? EventKind::Error : EventKind::StatusError);
     return;
   }
-  if (job.wav) http.addHeader("Content-Type", "audio/wav");
-  const int status = job.wav ? http.POST(const_cast<uint8_t *>(job.wav), job.size) : http.GET();
+  int status;
+  if (job.wav) {
+    http.addHeader("Content-Type", "audio/wav");
+    // The K10 secure client may write only one TLS record per write call.
+    // HTTPClient's Stream overload sends bounded blocks and retains Content-Length.
+    UploadStream upload(job.wav, job.size, cancelled);
+    status = http.sendRequest("POST", &upload, job.size);
+  } else {
+    status = http.GET();
+  }
   const int size = http.getSize();
   JsonDocument doc;
   if (size > 0 && size < 8192) {
@@ -113,7 +129,7 @@ static void process(Job job) {
       Event event{EventKind::Status};
       accessFields(event, doc);
       emit(event);
-    } else error(errorText(status, doc["error"] | ""));
+    } else error(errorText(status, doc["error"] | ""), EventKind::StatusError);
     return;
   }
 

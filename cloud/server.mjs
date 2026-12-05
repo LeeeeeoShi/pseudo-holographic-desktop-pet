@@ -113,6 +113,15 @@ function trimAudioCache() {
   while (audioCache.size > 32) audioCache.delete(audioCache.keys().next().value);
 }
 
+async function runStage(code, execute) {
+  try {
+    return await execute();
+  } catch (error) {
+    console.error(code + ":", error.message);
+    throw new HttpError(502, code);
+  }
+}
+
 async function turn(req, res, device, mode) {
   const month = period();
   const access = entitlement(device, month);
@@ -122,7 +131,7 @@ async function turn(req, res, device, mode) {
   if (active.has(device.id) || active.size >= 12) throw new HttpError(429, "busy");
   const controller = new AbortController();
   res.once("close", () => { if (!res.writableEnded) controller.abort(); });
-  const { signal } = controller;
+  const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(50_000)]);
   let reserved = false;
   let committed = false;
   active.add(device.id);
@@ -131,14 +140,15 @@ async function turn(req, res, device, mode) {
     const data = type === "audio/wav" ? canonicalWav(body) : parse(body);
     if (!reserve(device.id, month, access.quota)) throw new HttpError(429, "quota_exceeded");
     reserved = true;
-    const raw = type === "audio/wav" ? await transcribe(data, signal) : data.text;
+    const raw = type === "audio/wav" ? await runStage("asr_unavailable", () => transcribe(data, signal)) : data.text;
     const input = typeof raw === "string" ? Array.from(raw.trim()).slice(0, 320).join("") : "";
     if (!input) throw new HttpError(422, "no_speech");
     const direct = mode === "read" ? { reply: demo ? demoText : input, mood: "calm" }
       : demo ? null : command(input, access);
-    const answer = direct ?? await chat(mode, input, history(device.id, mode, access.memory ? 12 : 6),
-      access.memory ? notes(device.id) : {}, signal);
-    const audio = await speech(answer.reply, mode, signal);
+    const answer = direct ?? await runStage("chat_unavailable", () => chat(
+      mode, input, history(device.id, mode, access.memory ? 12 : 6), access.memory ? notes(device.id) : {}, signal,
+    ));
+    const audio = await runStage("tts_unavailable", () => speech(answer.reply, mode, signal));
     signal.throwIfAborted();
     const id = randomUUID();
     saveTurn({ ...answer, id, device: device.id, mode, input }, answer.note);

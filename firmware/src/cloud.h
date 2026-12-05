@@ -4,7 +4,7 @@
 #include <atomic>
 
 enum class Mode : uint8_t { Companion, Study, Read };
-enum class EventKind : uint8_t { Status, Reply, Speaking, Done, Error };
+enum class EventKind : uint8_t { Status, StatusError, Reply, Speaking, Done, Error };
 
 struct Event {
   Event(EventKind value = EventKind::Done) : kind(value) {}
@@ -12,7 +12,7 @@ struct Event {
   int remaining = -1;
   bool demo = false;
   char plan[32]{};
-  char input[976]{};
+  char input[1281]{};
   char reply[1056]{};
   char mood[12]{};
 };

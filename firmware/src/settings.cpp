@@ -1,5 +1,6 @@
 #include "settings.h"
 
+#include <ArduinoJson.h>
 #include <Preferences.h>
 #include <WebServer.h>
 #include <WiFi.h>
@@ -37,14 +38,28 @@ Settings loadSettings() {
   Preferences p;
   if (!p.begin("jianyao", true)) return {};
   Settings stored;
-  stored.ssid = p.getString("ssid");
-  stored.wifiPassword = p.getString("wifi");
-  stored.endpoint = p.getString("endpoint");
-  stored.token = p.getString("token");
-  stored.rotation = p.getUChar("rotation", 0) == 2 ? 2 : 0;
-  stored.mirror = p.getBool("mirror", false);
-  stored.offsetY = constrain(p.getInt("offset", 0), -12, 12);
-  stored.volume = constrain(p.getInt("volume", 65), 10, 100);
+  JsonDocument profile;
+  const auto result = deserializeJson(profile, p.getString("profile", ""));
+  if (!result && profile["version"] == 1) {
+    stored.ssid = profile["ssid"].as<String>();
+    stored.wifiPassword = profile["wifi"].as<String>();
+    stored.endpoint = profile["endpoint"].as<String>();
+    stored.token = profile["token"].as<String>();
+    stored.rotation = (profile["rotation"] | 0) == 2 ? 2 : 0;
+    stored.mirror = profile["mirror"] | false;
+    stored.offsetY = constrain(profile["offset"] | 0, -12, 12);
+    stored.volume = constrain(profile["volume"] | 65, 10, 100);
+  } else {
+    // Existing installations saved the individual fields.
+    stored.ssid = p.getString("ssid", "");
+    stored.wifiPassword = p.getString("wifi", "");
+    stored.endpoint = p.getString("endpoint", "");
+    stored.token = p.getString("token", "");
+    stored.rotation = p.getUChar("rotation", 0) == 2 ? 2 : 0;
+    stored.mirror = p.getBool("mirror", false);
+    stored.offsetY = constrain(p.getInt("offset", 0), -12, 12);
+    stored.volume = constrain(p.getInt("volume", 65), 10, 100);
+  }
   return stored;
 }
 
@@ -124,13 +139,19 @@ static void saveConfig() {
     server.send(500, "text/plain; charset=utf-8", "设备设置无法保存。");
     return;
   }
-  const bool mirror = server.arg("mirror") == "1";
-  const int offset = constrain(server.arg("offset").toInt(), -12L, 12L);
-  const int volume = constrain(server.arg("volume").toInt(), 10L, 100L);
-  const bool saved = p.putString("ssid", ssid) && (wifi.length() ? p.putString("wifi", wifi) != 0 :
-    (!p.isKey("wifi") || p.remove("wifi"))) && p.putString("endpoint", endpoint) &&
-    p.putString("token", token) && p.putUChar("rotation", rotation.toInt()) &&
-    p.putBool("mirror", mirror) && p.putInt("offset", offset) && p.putInt("volume", volume);
+  JsonDocument profile;
+  profile["version"] = 1;
+  profile["ssid"] = ssid;
+  profile["wifi"] = wifi;
+  profile["endpoint"] = endpoint;
+  profile["token"] = token;
+  profile["mirror"] = server.arg("mirror") == "1";
+  profile["rotation"] = rotation.toInt();
+  profile["offset"] = constrain(server.arg("offset").toInt(), -12L, 12L);
+  profile["volume"] = constrain(server.arg("volume").toInt(), 10L, 100L);
+  String serialized;
+  serializeJson(profile, serialized);
+  const bool saved = !profile.overflowed() && serialized.length() && p.putString("profile", serialized) != 0;
   p.end();
   if (!saved) {
     server.send(500, "text/plain; charset=utf-8", "设备设置无法保存。");

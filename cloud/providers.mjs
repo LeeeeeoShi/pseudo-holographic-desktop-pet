@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { systemMessages } from "./persona.mjs";
+import { systemMessage } from "./persona.mjs";
 
 export const demo = process.env.DEMO_MODE === "1";
 const model = process.env.TTS_MODEL || "FunAudioLLM/CosyVoice2-0.5B";
@@ -16,6 +16,7 @@ async function api(url, key, init, signal) {
   const response = await fetch(url, {
     ...init,
     signal: AbortSignal.any([signal, AbortSignal.timeout(22000)]),
+    redirect: "error",
     headers: { ...init.headers, Authorization: "Bearer " + key },
   });
   if (!response.ok) {
@@ -45,13 +46,15 @@ export async function chat(mode, text, history, notes, signal) {
     body: JSON.stringify({
       model: process.env.DEEPSEEK_MODEL || "deepseek-flash",
       thinking: { type: "disabled" },
-      messages: [...systemMessages(mode, notes), ...history, { role: "user", content: text }],
+      messages: [systemMessage(mode, notes), ...history, { role: "user", content: text }],
       response_format: { type: "json_object" },
       max_tokens: 320,
     }),
   }, signal);
   const data = await res.json();
-  const answer = JSON.parse(data.choices?.[0]?.message?.content || "{}");
+  const choice = data.choices?.[0];
+  if (choice?.finish_reason === "length") throw new Error("Truncated model reply");
+  const answer = JSON.parse(choice?.message?.content || "{}");
   const reply = typeof answer.reply === "string" ? Array.from(answer.reply.trim()).slice(0, 260).join("") : "";
   if (!reply) throw new Error("Empty model reply");
   const mood = ["calm", "curious", "bright", "warm"].includes(answer.mood) ? answer.mood : "calm";
@@ -67,9 +70,14 @@ export async function speech(text, mode, signal) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      model, voice, input: text, response_format: "pcm", sample_rate: 16000, stream: false, speed: 1,
+      model, voice, input: text, response_format: "wav", sample_rate: 16000, stream: false, speed: 1,
     }),
   }, signal);
+  const mime = res.headers.get("content-type") || "";
+  if (!res.body || (mime && !/^(audio\/|application\/octet-stream(?:;|$))/i.test(mime))) {
+    await res.body?.cancel();
+    throw new Error("Unexpected speech response type");
+  }
   const reader = res.body.getReader();
   const chunks = [];
   let size = 0;
@@ -78,14 +86,51 @@ export async function speech(text, mode, signal) {
       const { value, done } = await reader.read();
       if (done) break;
       size += value.length;
-      if (size > 1_920_000) throw new Error("Speech exceeds 60 seconds");
+      if (size > 3_850_000) throw new Error("Speech response exceeds size limit");
       chunks.push(value);
     }
   } finally {
     await reader.cancel().catch(() => {});
   }
-  if (!size || size % 2) throw new Error("Invalid PCM response");
-  return wavFromPcm(Buffer.concat(chunks, size));
+  return normalizeSpeechWav(Buffer.concat(chunks, size));
+}
+
+// Accept PCM mono or stereo at 16 kHz and strip optional metadata chunks.
+export function normalizeSpeechWav(data) {
+  const invalid = () => new Error("Invalid speech WAV");
+  if (data.length < 44 || data.toString("ascii", 0, 4) !== "RIFF" ||
+      data.readUInt32LE(4) !== data.length - 8 || data.toString("ascii", 8, 12) !== "WAVE") {
+    throw invalid();
+  }
+  let channels = 0;
+  let samples;
+  let cursor = 12;
+  while (cursor + 8 <= data.length) {
+    const kind = data.toString("ascii", cursor, cursor + 4);
+    const size = data.readUInt32LE(cursor + 4);
+    const start = cursor + 8;
+    const next = start + size + (size & 1);
+    if (next > data.length) throw invalid();
+    if (kind === "fmt ") {
+      if (channels || size < 16) throw invalid();
+      channels = data.readUInt16LE(start + 2);
+      if (data.readUInt16LE(start) !== 1 || ![1, 2].includes(channels) ||
+          data.readUInt32LE(start + 4) !== 16000 || data.readUInt32LE(start + 8) !== 32000 * channels ||
+          data.readUInt16LE(start + 12) !== 2 * channels || data.readUInt16LE(start + 14) !== 16) throw invalid();
+    }
+    if (kind === "data") {
+      if (!channels || samples || !size || size % (channels * 2) || size > 1_920_000 * channels) throw invalid();
+      samples = data.subarray(start, start + size);
+    }
+    cursor = next;
+  }
+  if (!samples || cursor !== data.length) throw invalid();
+  if (channels === 1) return wavFromPcm(samples);
+  const mono = Buffer.alloc(samples.length / 2);
+  for (let i = 0; i < samples.length; i += 4) {
+    mono.writeInt16LE(Math.trunc((samples.readInt16LE(i) + samples.readInt16LE(i + 2)) / 2), i / 2);
+  }
+  return wavFromPcm(mono);
 }
 
 export function wavFromPcm(pcm) {

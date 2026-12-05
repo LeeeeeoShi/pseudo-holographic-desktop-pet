@@ -32,6 +32,8 @@ test("K10 HTTP contract: provider routing, playback, subscriptions and device is
   const recording = wavFromPcm(pcm);
   const requests = [];
   let failSpeech = false;
+  let badSpeech = false;
+  let blankChat = false;
   let asrText = "帮我练习英语";
   globalThis.fetch = async (url, options) => {
     try {
@@ -51,17 +53,23 @@ test("K10 HTTP contract: provider routing, playback, subscriptions and device is
         const chat = JSON.parse(body);
         assert.equal(chat.response_format.type, "json_object");
         assert.match(chat.messages[0].content, /20岁.*在读大学生/);
+        assert.equal(chat.messages.filter(msg => msg.role === "system").length, 1);
+        assert.match(chat.messages[0].content, /JSON/);
         requests.push({ kind: "chat", chat });
-        return Response.json({ choices: [{ message: { content: JSON.stringify({ reply: "先练习自我介绍吧。", mood: "warm" }) } }] });
+        return Response.json({ choices: [{ message: {
+          content: blankChat ? " " : JSON.stringify({ reply: "先练习自我介绍吧。", mood: "warm" }),
+        } }] });
       }
       if (url === "https://api.siliconflow.cn/v1/audio/speech") {
         assert.equal(options.headers.Authorization, "Bearer mock-audio");
         const speech = JSON.parse(body);
-        assert.equal(speech.response_format, "pcm");
+        assert.equal(speech.response_format, "wav");
         assert.equal(speech.sample_rate, 16000);
         assert.ok(speech.voice && speech.model && speech.input);
         requests.push({ kind: "tts", speech });
-        return failSpeech ? new Response(null, { status: 503 }) : new Response(pcm);
+        if (failSpeech) return new Response(null, { status: 503 });
+        if (badSpeech) return new Response(Buffer.alloc(44), { headers: { "Content-Type": "audio/wav" } });
+        return new Response(wavFromPcm(pcm), { headers: { "Content-Type": "audio/wav" } });
       }
       throw new Error("Unexpected provider destination");
     } catch (error) {
@@ -104,6 +112,7 @@ test("K10 HTTP contract: provider routing, playback, subscriptions and device is
   assert.equal(firstTurn.usage.remaining, 29);
   assert.deepEqual(requests.map(item => item.kind), ["asr", "chat", "tts"]);
   assert.equal(requests.at(-1).speech.input, firstTurn.reply);
+  assert.match(requests[1].chat.messages[0].content, /学习搭子/);
   const audio = await call(firstTurn.audio);
   assert.equal(audio.headers.get("content-type"), "audio/wav");
   assert.deepEqual(Buffer.from(await audio.arrayBuffer()), wavFromPcm(pcm));
@@ -119,8 +128,16 @@ test("K10 HTTP contract: provider routing, playback, subscriptions and device is
 
   const priorUsage = (await status()).usage.used;
   failSpeech = true;
-  assert.equal((await turn("companion", "你好")).status, 502);
+  const speechError = await turn("companion", "你好");
+  assert.equal(speechError.status, 502);
+  assert.equal((await speechError.json()).error, "tts_unavailable");
   failSpeech = false;
+  badSpeech = true;
+  assert.equal((await (await turn("companion", "你好")).json()).error, "tts_unavailable");
+  badSpeech = false;
+  blankChat = true;
+  assert.equal((await (await turn("companion", "你好")).json()).error, "chat_unavailable");
+  blankChat = false;
   asrText = "";
   assert.equal((await turn("study")).status, 422);
   assert.equal((await status()).usage.used, priorUsage);
@@ -143,8 +160,12 @@ test("K10 HTTP contract: provider routing, playback, subscriptions and device is
   assert.equal((await status()).usage.plan, "agent");
   assert.equal((await turn("companion", "记住我的学习目标：练习英语口语")).status, 200);
   assert.equal((await turn("companion", "我想开始练习")).status, 200);
-  assert.match(requests.filter(item => item.kind === "chat").at(-1).chat.messages[1].content, /练习英语口语/);
+  assert.match(requests.filter(item => item.kind === "chat").at(-1).chat.messages[0].content, /练习英语口语/);
   assert.equal((await call("/v1/data", { method: "DELETE" })).status, 200);
+  assert.equal((await turn("companion", "我们聊过什么")).status, 200);
+  const erased = requests.filter(item => item.kind === "chat").at(-1).chat.messages;
+  assert.doesNotMatch(erased[0].content, /练习英语口语/);
+  assert.equal(erased.length, 2);
   assert.equal((await call(firstTurn.audio)).status, 404);
 
   assert.equal((await bill({ version: 3, expiresAt: Date.now() - 1000 })).status, 200);

@@ -11,11 +11,11 @@
 | `DELETE /v1/data` | 清除本机身份下的近期对话、长期笔记和短时音频缓存 |
 | `POST /v1/billing/events` | 接收可信收款后台转发的套餐事件 |
 
-`mode` 可取 `companion`、`study`、`read`。请求体是标准 44 字节头的 16 kHz、16 位、单声道 PCM WAV，时长 0.1–12 秒。也可以用 `application/json` 和 `{"text":"输入文本"}` 直接发送文字。回复含 `id`、`transcript`、`reply`、`mood`、`audio` 和 `usage`。音频是 16 kHz、16 位单声道 PCM WAV。板端边接收边播放已合成的 WAV。云端等整轮模型合成完成后再返回相应文本和音频地址。
+`mode` 可取 `companion`、`study`、`read`。请求体是标准 44 字节头的 16 kHz、16 位、单声道 PCM WAV，时长 0.1–12 秒。也可以用 `application/json` 和 `{"text":"输入文本"}` 直接发送文字。回复含 `id`、`transcript`、`reply`、`mood`、`audio` 和 `usage`。正式模式向合成供应商请求 WAV，校验 16 kHz PCM，根据需要混成单声道，输出标准 WAV 给设备。板端边接收边播放已合成的 WAV。云端等整轮模型合成完成后再返回相应文本和音频地址。
 
 演示模式返回固定文本和预录制语音。真实模式通过 [DeepSeek](https://api-docs.deepseek.com/)、[硅基流动 ASR](https://docs.siliconflow.cn/docs/api/audio-transcriptions-post) 和 [硅基流动 TTS](https://docs.siliconflow.cn/docs/api/audio-speech-post) 提供服务。默认普通话音色为 CosyVoice2 的 Anna，以环境变量切换。音色为服务商的预置音色。
 
-账单系统在调用云服务前预扣一轮，云端识别、生成或合成失败时返还。板端停止等待或停止播放时，若云端已完成回复，本轮仍计入额度。近期文本作为多轮上下文保存，24 小时后自动清理。音频不写数据库。长期笔记需要 Agent 权益并由用户明确发起。
+账单系统在调用云服务前预扣一轮，云端识别、生成或合成失败时返还。板端停止等待或停止播放时，若云端已完成回复，本轮仍计入额度。云端每轮的模型调用共享 50 秒时间预算，设备界面会区分语音识别、对话模型和语音合成错误。近期文本作为多轮上下文保存，24 小时后自动清理。音频不写数据库。长期笔记需要 Agent 权益并由用户明确发起。
 
 ## 对接实际收款
 

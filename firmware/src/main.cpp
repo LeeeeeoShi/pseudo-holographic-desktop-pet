@@ -96,12 +96,16 @@ static void handleEvents() {
   while (nextEvent(event)) {
     switch (event.kind) {
       case EventKind::Status:
-        working = false;
         statusJob = false;
         accessKnown = true;
         nextStatusAt = millis() + 60000;
         screen.access(event);
-        show(networkReady() ? Stage::Ready : Stage::Offline);
+        if (!working && stage == Stage::Ready) show(Stage::Ready);
+        break;
+      case EventKind::StatusError:
+        statusJob = false;
+        nextStatusAt = millis() + 12000;
+        if (!accessKnown && !working && stage == Stage::Ready) localError(event.reply);
         break;
       case EventKind::Reply:
         accessKnown = true;
@@ -117,14 +121,11 @@ static void handleEvents() {
         if (finished && stage == Stage::Ready) screen.celebrate();
         break;
       }
-      case EventKind::Error: {
-        const bool quiet = statusJob && accessKnown;
+      case EventKind::Error:
         working = false;
-        statusJob = false;
         nextStatusAt = millis() + 12000;
-        if (!quiet) localError(event.reply);
+        localError(event.reply);
         break;
-      }
     }
   }
 }
@@ -168,7 +169,7 @@ static void handleButtons(uint32_t now) {
     screen.celebrate();
   }
 
-  if (a == 1 && working && !statusJob) {
+  if (a == 1 && working) {
     cancelPlayback();
     show(Stage::Cancelling);
   } else if (a == 1 && !working) {
@@ -192,16 +193,23 @@ static void checkNetwork(uint32_t now) {
     connectionTimedOut = false;
     startedAt = now;
     if (connected) {
-      if (settings.endpoint.startsWith("https://")) configTime(0, 0, "ntp.aliyun.com", "pool.ntp.org");
+      if (settings.endpoint.startsWith("https://") && !networkReady()) {
+        configTime(0, 0, "ntp.aliyun.com", "pool.ntp.org");
+        screen.message("已连接 Wi-Fi", "正在校准时钟");
+      }
       nextStatusAt = now;
     }
     if (!working && stage != Stage::Recording) show(networkReady() ? Stage::Ready : Stage::Offline);
   }
-  if (!connected && !connectionTimedOut && stage == Stage::Offline && now - startedAt > 20000) {
+  if (!networkReady() && !connectionTimedOut && stage == Stage::Offline && millis() - startedAt > 20000) {
     connectionTimedOut = true;
-    screen.message("Wi-Fi 连接超时", "长按 B 重新设置");
+    screen.message(connected ? "设备时钟校准超时" : "Wi-Fi 连接超时",
+      connected ? "请检查网络能否访问互联网" : "长按 B 重新设置");
   }
-  if (networkReady() && stage == Stage::Offline) show(Stage::Ready);
+  if (networkReady() && stage == Stage::Offline) {
+    screen.clearTurn();
+    show(Stage::Ready);
+  }
 }
 
 void loop() {
@@ -230,12 +238,9 @@ void loop() {
     if (networkReady()) screen.clearTurn();
     show(networkReady() ? Stage::Ready : Stage::Offline);
   }
-  if (workerReady && !working && stage == Stage::Ready && networkReady() &&
+  if (workerReady && !working && !statusJob && stage == Stage::Ready && networkReady() &&
       !buttonA.pressed && static_cast<int32_t>(now - nextStatusAt) >= 0) {
-    if (queueJob({nullptr, 0, mode})) {
-      working = true;
-      statusJob = true;
-    }
+    statusJob = queueJob({nullptr, 0, mode});
   }
   screen.animate(stage);
   lv_timer_handler();
