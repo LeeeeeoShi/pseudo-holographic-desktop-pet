@@ -52,7 +52,7 @@ test("K10 HTTP contract: provider routing, playback, subscriptions and device is
         assert.equal(options.headers.Authorization, "Bearer mock-chat");
         const chat = JSON.parse(body);
         assert.equal(chat.response_format.type, "json_object");
-        assert.match(chat.messages[0].content, /20岁.*在读大学生/);
+        assert.match(chat.messages[0].content, /洛见瑶.*虚拟桌宠.*20岁/);
         assert.equal(chat.messages.filter(msg => msg.role === "system").length, 1);
         assert.match(chat.messages[0].content, /JSON/);
         requests.push({ kind: "chat", chat });
@@ -112,7 +112,7 @@ test("K10 HTTP contract: provider routing, playback, subscriptions and device is
   assert.equal(firstTurn.usage.remaining, 29);
   assert.deepEqual(requests.map(item => item.kind), ["asr", "chat", "tts"]);
   assert.equal(requests.at(-1).speech.input, firstTurn.reply);
-  assert.match(requests[1].chat.messages[0].content, /学习搭子/);
+  assert.match(requests[1].chat.messages[0].content, /先看目标和卡点/);
   const audio = await call(firstTurn.audio);
   assert.equal(audio.headers.get("content-type"), "audio/wav");
   assert.deepEqual(Buffer.from(await audio.arrayBuffer()), wavFromPcm(pcm));

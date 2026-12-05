@@ -5,9 +5,9 @@ export const demo = process.env.DEMO_MODE === "1";
 const model = process.env.TTS_MODEL || "FunAudioLLM/CosyVoice2-0.5B";
 const voice = process.env.TTS_VOICE || model + ":anna";
 const demoReplies = {
-  companion: "嗨，我是洛见瑶。是呀，今天也有好多事情值得好奇。你想聊点什么？",
-  study: "我们先定个小目标吧。你能先说说，哪一步最让你卡住吗？",
-  read: "不必完美，但要一直保持对世界的好奇。",
+  companion: "你好，我是洛见瑶。今天想聊什么？",
+  study: "你想学习什么？可以先说说卡在哪一步。",
+  read: "这是一段语音朗读演示。",
 };
 export const demoText = demoReplies.read;
 
