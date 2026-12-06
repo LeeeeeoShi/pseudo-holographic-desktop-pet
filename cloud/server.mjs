@@ -124,15 +124,19 @@ function canonicalWav(data) {
 }
 
 function command(input, access) {
-  const remember = input.match(/^(?:请|帮我|麻烦)?(?:记一下|记住)(?:一下)?[，, ]*(?:我的)?(学习目标|偏好)[：:，, 是为]*(.+)$/u);
+  const remember = input.match(/^(?:(?:请|麻烦)?(?:你|帮我)?)(?:记一下|记住(?:一下)?)[，, ]*(?:我的)?(学习目标|偏好)(.*)$/u);
   if (remember) {
-    if (!access.memory) return { reply: memoryDisabled, mood: "calm" };
-    const value = Array.from(remember[2].trim()).slice(0, 120).join("");
-    if (value) return {
-      reply: remember[1] === "学习目标" ? "好，我记下你的学习目标了。" : "好，我记下你的偏好啦。",
-      mood: "warm",
-      note: { kind: remember[1] === "学习目标" ? "学习目标" : "个人偏好", value },
-    };
+    const value = Array.from(remember[2].trim()
+      .replace(/^(?:[：:，,]\s*|(?:是|为)\s*(?:[：:，,]\s*)?)/u, "")
+      .trim()).slice(0, 120).join("");
+    if (value) {
+      if (!access.memory) return { reply: memoryDisabled, mood: "calm" };
+      return {
+        reply: remember[1] === "学习目标" ? "好，我记下你的学习目标了。" : "好，我记下你的偏好啦。",
+        mood: "warm",
+        note: { kind: remember[1] === "学习目标" ? "学习目标" : "个人偏好", value },
+      };
+    }
   }
   if (/^(?:请|帮我)?(?:清除|清空|删除)(?:我的)?长期(?:记忆|笔记)[。！! ]*$/u.test(input)) {
     return { reply: "长期笔记已经清除。", mood: "calm", note: { clear: true } };

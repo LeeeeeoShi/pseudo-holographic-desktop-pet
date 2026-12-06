@@ -131,15 +131,16 @@ static String renderForm() {
   html += "\" required></label>";
 
   html += "<label>Wi-Fi 密码<input type=\"password\" name=\"password\" maxlength=\"63\"";
-  if (stored.ssid.length()) html += " placeholder=\"留空则保持原密码（更换 Wi-Fi 时请重填）\"";
+  if (stored.ssid.length()) html += " placeholder=\"留空则保持同名网络的密码\"";
   html += "></label>";
+  html += "<label><input type=\"checkbox\" name=\"open_wifi\" value=\"1\">使用无密码 Wi-Fi</label>";
 
   html += "<label>服务地址<input name=\"endpoint\" type=\"url\" maxlength=\"160\" placeholder=\"https://pet.example.com\" value=\"";
   html += htmlEscape(stored.endpoint);
   html += "\" required></label>";
 
   html += "<label>设备密钥<input type=\"password\" name=\"token\" maxlength=\"43\"";
-  if (validToken(stored.token)) html += " placeholder=\"留空则保持已保存的设备密钥\"";
+  if (validToken(stored.token)) html += " placeholder=\"仅服务地址不变时可留空沿用\"";
   else html += " minlength=\"43\" required";
   html += "></label>";
 
@@ -170,15 +171,20 @@ static void saveConfig() {
     server.send(403, "text/plain", "Setup is only available on the device access point.");
     return;
   }
+  if (rebootAt) {
+    server.send(409, "text/plain; charset=utf-8", "设置已保存，设备即将重启。");
+    return;
+  }
   const Settings stored = loadSettings();
   const String ssid = server.arg("ssid");
   String wifi = server.arg("password");
-  if (!wifi.length() && ssid == stored.ssid) wifi = stored.wifiPassword;
+  if (server.arg("open_wifi") == "1") wifi = "";
+  else if (!wifi.length() && ssid == stored.ssid) wifi = stored.wifiPassword;
   String endpoint = server.arg("endpoint");
   endpoint.trim();
   while (endpoint.endsWith("/")) endpoint.remove(endpoint.length() - 1);
   String token = server.arg("token");
-  if (!token.length() && validToken(stored.token)) token = stored.token;
+  if (!token.length() && endpoint == stored.endpoint && validToken(stored.token)) token = stored.token;
   const String rotation = server.arg("rotation");
   if (!ssid.length() || ssid.length() > 32 || wifi.length() > 63 ||
       !endpointAllowed(endpoint) || !validToken(token) || (rotation != "0" && rotation != "2")) {

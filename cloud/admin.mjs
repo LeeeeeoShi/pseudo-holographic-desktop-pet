@@ -11,7 +11,7 @@ try {
       if (!validPlan(plan) || (plan !== "free" && (!Number.isInteger(duration) || duration < 1 || duration > 3660))) {
         throw new Error("Use free, companion or agent. Paid plans need 1–3660 days.");
       }
-      db.prepare("UPDATE devices SET plan=?,expires_at=?,billing_version=billing_version+1 WHERE id=?")
+      db.prepare("UPDATE devices SET plan=?,expires_at=? WHERE id=?")
         .run(plan, plan === "free" ? null : Date.now() + duration * 86400_000, id);
     } else if (action !== "status") {
       throw new Error("Unknown command");

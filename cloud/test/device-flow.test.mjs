@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createHmac } from "node:crypto";
 import { once } from "node:events";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 test("K10 HTTP contract: provider routing, playback, subscriptions and device isolation", async t => {
   const scratch = await mkdtemp(join(tmpdir(), "jianyao-check-"));
@@ -161,11 +163,11 @@ test("K10 HTTP contract: provider routing, playback, subscriptions and device is
   assert.deepEqual(await (await bill({ version: 1, plan: "free" })).json(), { applied: false });
   assert.equal((await status()).usage.plan, "agent");
   assert.equal((await turn("companion", "记住我的学习目标：练习英语口语")).status, 200);
-  assert.equal((await turn("companion", "帮我记住我的偏好：先举例子")).status, 200);
+  assert.equal((await turn("companion", "请帮我记住我的偏好：是非判断题")).status, 200);
   assert.equal((await turn("companion", "我想开始练习")).status, 200);
   const agentContext = requests.filter(item => item.kind === "chat").at(-1).chat.messages[0].content;
   assert.match(agentContext, /练习英语口语/);
-  assert.match(agentContext, /先举例子/);
+  assert.match(agentContext, /是非判断题/);
 
   // Accept Content-Type parameters, chunked transfer encoding, and fenced JSON replies.
   fencedChat = true;
@@ -193,7 +195,11 @@ test("K10 HTTP contract: provider routing, playback, subscriptions and device is
   assert.equal(erased.length, 2);
   assert.equal((await call(firstTurn.audio)).status, 404);
 
-  assert.equal((await bill({ version: 3, expiresAt: Date.now() - 1000 })).status, 200);
+  execFileSync(process.execPath, [fileURLToPath(new URL("../admin.mjs", import.meta.url)), "plan", "first", "companion", "30"]);
+  assert.equal((await status()).usage.plan, "companion");
+  const expiry = await bill({ version: 3, expiresAt: Date.now() - 1000 });
+  assert.equal(expiry.status, 200);
+  assert.deepEqual(await expiry.json(), { applied: true });
   assert.equal((await status()).usage.plan, "free");
   const month = (await status()).usage.month;
   db.prepare("UPDATE usage SET used=30 WHERE device=? AND month=?").run("first", month);

@@ -1,6 +1,7 @@
 #include "cloud.h"
 
 #include "audio.h"
+#include "response_client.h"
 #include "upload_stream.h"
 #include <ArduinoJson.h>
 #include <HTTPClient.h>
@@ -57,7 +58,6 @@ static bool connect(HTTPClient &http, WiFiClient &plain, WiFiClientSecure &tls,
   http.setReuse(false);
   if (!http.begin(client, config->endpoint + path)) return false;
   http.addHeader("Authorization", String("Bearer ") + config->token);
-  http.addHeader("Accept-Encoding", "identity");
   return true;
 }
 
@@ -71,7 +71,7 @@ public:
   size_t write(uint8_t byte) override { return write(&byte, 1); }
   size_t write(const uint8_t *buf, size_t len) override {
     if (!len) return 0;
-    if (overflowed || !buf || body.length() + len > limit) {
+    if (overflowed || !buf || len > limit - body.length()) {
       overflowed = true;
       return 0;
     }
@@ -100,9 +100,10 @@ static void fetchAudio(const String &path) {
     emit({EventKind::Done});
     return;
   }
+  ResponseDeadline deadline;
+  ResponseClient<WiFiClient> client(deadline);
+  ResponseClient<WiFiClientSecure> tls(deadline);
   HTTPClient http;
-  WiFiClient client;
-  WiFiClientSecure tls;
   if (!connect(http, client, tls, path, 12000)) {
     error("连接已断开");
     return;
@@ -121,14 +122,13 @@ static void fetchAudio(const String &path) {
   }
   emit({EventKind::Speaking});
   Audio::startPlayback();
-  bool played = false;
-  if (size > 0) {
-    played = Audio::play(http.getStream(), size, config->volume, cancelled);
-  } else {
-    Audio::PlaybackSink sink(config->volume, cancelled);
-    const int written = http.writeToStream(&sink);
-    played = written >= 44 && sink.finish();
-  }
+  // The vendor body reader polls while the connection is open. Bound stalls and
+  // cancellation for both fixed-length and chunked responses at the socket.
+  http.setTimeout(1000);
+  deadline.start(75000, &cancelled);
+  Audio::PlaybackSink sink(config->volume, cancelled);
+  const int written = http.writeToStream(&sink);
+  const bool played = written >= 44 && !deadline.interrupted() && sink.finish();
   Audio::stopPlayback();
   http.end();
   if (played || cancelled.load()) emit({EventKind::Done});
@@ -142,9 +142,10 @@ static void process(Job job) {
   }
   String audioPath;
   {
+    ResponseDeadline deadline;
+    ResponseClient<WiFiClient> client(deadline);
+    ResponseClient<WiFiClientSecure> tls(deadline);
     HTTPClient http;
-    WiFiClient client;
-    WiFiClientSecure tls;
     const String path = job.wav ? String("/v1/turns?mode=") + modeName(job.mode) : "/v1/device";
     if (!connect(http, client, tls, path, job.wav ? 60000 : 7000)) {
       error("检查 Wi-Fi，等待设备联网", job.wav ? EventKind::Error : EventKind::StatusError);
@@ -162,10 +163,12 @@ static void process(Job job) {
     }
     const int size = http.getSize();
     JsonDocument doc;
-    if (size == -1 || (size > 0 && size < 8192)) {
+    if (status > 0 && (size == -1 || (size > 0 && size <= 8192))) {
+      http.setTimeout(1000);
+      deadline.start(8000, job.wav ? &cancelled : nullptr);
       BoundedStringStream body(8192);
       const int written = http.writeToStream(&body);
-      if (written > 0 && !body.overflowed && deserializeJson(doc, body.body)) doc.clear();
+      if (written > 0 && !deadline.interrupted() && !body.overflowed && deserializeJson(doc, body.body)) doc.clear();
     }
     http.end();
     if (!job.wav) {

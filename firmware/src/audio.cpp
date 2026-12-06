@@ -154,6 +154,7 @@ bool PlaybackSink::consumeRiff() {
 
 bool PlaybackSink::consumeChunkHeader() {
   chunkSize = load32(headerBuf + 4);
+  headerPos = 0;
   const uint32_t maxChunk = (riffSize + 8) - totalBytes;
   const uint32_t padded = chunkSize + (chunkSize & 1U);
   if (chunkSize > maxChunk || padded > maxChunk) return fail();
@@ -161,7 +162,6 @@ bool PlaybackSink::consumeChunkHeader() {
     if (formatOk || chunkSize < 16) return fail();
     chunkRemaining = 16;
     chunkPadding = padded - 16;
-    headerPos = 0;
     phase = Phase::FmtChunk;
     return true;
   }
@@ -175,7 +175,6 @@ bool PlaybackSink::consumeChunkHeader() {
   }
   chunkRemaining = 0;
   chunkPadding = padded;
-  headerPos = 0;
   if (chunkPadding) {
     phase = Phase::SkipChunk;
   } else {
@@ -232,7 +231,7 @@ size_t PlaybackSink::write(const uint8_t *buf, size_t len) {
   }
   size_t offset = 0;
   while (offset < len) {
-    if (cancel.load()) {
+    if (cancel.load() || (phase != Phase::RiffHeader && totalBytes >= riffSize + 8)) {
       fail();
       return 0;
     }
@@ -247,7 +246,8 @@ size_t PlaybackSink::write(const uint8_t *buf, size_t len) {
         break;
       }
       case Phase::ChunkHeader: {
-        const size_t take = min(len - offset, size_t{8} - headerPos);
+        const size_t take = min(min(len - offset, size_t{8} - headerPos),
+          static_cast<size_t>(riffSize + 8 - totalBytes));
         memcpy(headerBuf + headerPos, buf + offset, take);
         headerPos += take;
         offset += take;
@@ -303,7 +303,7 @@ size_t PlaybackSink::write(const uint8_t *buf, size_t len) {
 }
 
 bool PlaybackSink::finish() {
-  if (failed || cancel.load() || !formatOk || !dataDone || hasCarry) return false;
+  if (failed || cancel.load() || phase != Phase::Done || !formatOk || !dataDone || hasCarry) return false;
   if (totalBytes != riffSize + 8) return false;
   for (int i = 0; i < 12 && !cancel.load(); ++i) delay(5);
   return !cancel.load();
