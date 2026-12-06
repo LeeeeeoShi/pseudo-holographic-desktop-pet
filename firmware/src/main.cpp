@@ -92,7 +92,7 @@ void setup() {
 
 static void handleEvents() {
   if (!workerReady) return;
-  Event event;
+  static Event event;
   while (nextEvent(event)) {
     switch (event.kind) {
       case EventKind::Status:
@@ -109,7 +109,8 @@ static void handleEvents() {
         break;
       case EventKind::Reply:
         accessKnown = true;
-        screen.turn(event);
+        if (stage == Stage::Cancelling) screen.access(event);
+        else screen.turn(event);
         break;
       case EventKind::Speaking:
         if (stage != Stage::Cancelling) show(Stage::Speaking);

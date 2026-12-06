@@ -1,4 +1,5 @@
 #include "audio.h"
+#include "response_client.h"
 #include "upload_stream.h"
 
 #include <cassert>
@@ -47,6 +48,47 @@ struct MemoryStream : Stream {
   }
 };
 
+struct FakeSocket {
+  virtual ~FakeSocket() = default;
+  virtual int available() { return 1; }
+  virtual uint8_t connected() { return 1; }
+  virtual int read() { return 19; }
+  virtual int read(uint8_t *bytes, size_t size) {
+    if (!size) return 0;
+    bytes[0] = 19;
+    return 1;
+  }
+  void stop() { ++stops; }
+  unsigned stops = 0;
+};
+
+static void checkResponseDeadline() {
+  std::atomic<bool> cancel{false};
+  ResponseDeadline deadline;
+  ResponseClient<FakeSocket> client(deadline);
+  ticks = 1000;
+  deadline.start(8000, &cancel);
+  ticks += 2900;
+  assert(client.connected() && client.read() == 19);
+  ticks += 2900;
+  uint8_t byte = 0;
+  assert(client.read(&byte, 1) == 1 && byte == 19);
+  ticks += 2200;
+  assert(!client.available() && !client.connected() && client.stops == 1 && deadline.interrupted());
+
+  ResponseDeadline idle;
+  ResponseClient<FakeSocket> stopped(idle);
+  idle.start(75000, nullptr);
+  ticks += 3000;
+  assert(!stopped.connected() && idle.interrupted());
+
+  ResponseDeadline interrupted;
+  ResponseClient<FakeSocket> abandoned(interrupted);
+  interrupted.start(75000, &cancel);
+  cancel.store(true);
+  assert(abandoned.read() == -1 && abandoned.stops == 1 && interrupted.interrupted());
+}
+
 int main(int argc, char **argv) {
   using namespace Audio;
   alignas(4) uint8_t wav[HeaderSize + 16]{};
@@ -92,6 +134,56 @@ int main(int argc, char **argv) {
     MemoryStream demo(fixture);
     assert(play(demo, fixture.size(), 65, cancel) && !played.empty());
     for (size_t j = 0; j + 1 < played.size(); j += 2) assert(played[j] == played[j + 1]);
+    const std::vector<int16_t> expected = played;
+
+    // Also decode the same fixture via PlaybackSink in odd 13-byte chunks.
+    played.clear();
+    PlaybackSink sink(65, cancel);
+    for (size_t pos = 0; pos < fixture.size(); pos += 13) {
+      const size_t n = min(size_t{13}, fixture.size() - pos);
+      assert(sink.write(fixture.data() + pos, n) == n);
+    }
+    assert(sink.finish() && played == expected);
+  }
+
+  // PlaybackSink handles odd chunk splits on synthetic data, cancellation, truncation, and bad sample rates.
+  {
+    played.clear();
+    PlaybackSink sink(50, cancel);
+    for (size_t pos = 0; pos < data.size(); pos += 3) {
+      const size_t n = min(size_t{3}, data.size() - pos);
+      assert(sink.write(data.data() + pos, n) == n);
+    }
+    assert(sink.finish() && (played == std::vector<int16_t>{7500, 7500, -10000, -10000}));
+
+    cancel.store(true);
+    PlaybackSink cancelledSink(50, cancel);
+    assert(cancelledSink.write(data.data(), data.size()) == 0);
+    assert(!cancelledSink.finish());
+    cancel.store(false);
+
+    PlaybackSink truncatedSink(50, cancel);
+    assert(truncatedSink.write(data.data(), data.size() - 1) == data.size() - 1);
+    assert(!truncatedSink.finish());
+
+    auto partialTail = data;
+    partialTail.push_back('J');
+    partialTail.push_back('U');
+    partialTail[4] += 2;
+    PlaybackSink partialTailSink(50, cancel);
+    assert(partialTailSink.write(partialTail.data(), partialTail.size()) == partialTail.size());
+    assert(!partialTailSink.finish());
+
+    auto trailingMetadata = data;
+    trailingMetadata.insert(trailingMetadata.end(), {'J', 'U', 'N', 'K', 0, 0, 0, 0});
+    trailingMetadata[4] += 8;
+    PlaybackSink metadataSink(50, cancel);
+    assert(metadataSink.write(trailingMetadata.data(), trailingMetadata.size()) == trailingMetadata.size());
+    assert(metadataSink.finish());
+
+    PlaybackSink badRateSink(50, cancel);
+    assert(badRateSink.write(badRate.data(), badRate.size()) == 0);
+    assert(!badRateSink.finish());
   }
   std::vector<uint8_t> longWav(HeaderSize + MaxPcm);
   for (size_t i = 0; i < longWav.size(); ++i) longWav[i] = i % 251;
@@ -108,5 +200,6 @@ int main(int argc, char **argv) {
   assert(interrupted.readBytes(chunk, sizeof(chunk)) == sizeof(chunk));
   cancel.store(true);
   assert(interrupted.available() == -1 && interrupted.readBytes(chunk, sizeof(chunk)) == 0);
-  std::cout << "K10 checks passed: recording, chunked TLS request body, WAV playback, cancellation and demo clips\n";
+  checkResponseDeadline();
+  std::cout << "K10 checks passed: recording, chunked TLS request body, WAV playback, response deadlines, cancellation and demo clips\n";
 }

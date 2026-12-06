@@ -11,7 +11,7 @@ static String name;
 static String password;
 static uint32_t rebootAt;
 
-static const char form[] PROGMEM = R"HTML(
+static const char formHead[] PROGMEM = R"HTML(
 <!doctype html><html lang="zh"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>洛见瑶 · 设备设置</title>
@@ -23,16 +23,23 @@ input:not([type=checkbox]),select{width:100%;padding:9px;margin-top:4px;border:1
 button{color:white;background:#5b4292;border:0;border-radius:8px;padding:12px;width:100%;font:inherit;margin-top:20px}
 </style>
 <main><h1>洛见瑶 · 设备设置</h1><form action="/save" method="post" autocomplete="off">
-<label>2.4 GHz Wi-Fi 名称<input name="ssid" maxlength="32" required></label>
-<label>Wi-Fi 密码<input type="password" name="password" maxlength="63"></label>
-<label>服务地址<input name="endpoint" type="url" maxlength="160" placeholder="https://pet.example.com" required></label>
-<label>设备密钥<input name="token" type="password" minlength="43" maxlength="43" required></label>
-<label>屏幕方向<select name="rotation"><option value="0">0°</option><option value="2">180°</option></select></label>
-<label><input type="checkbox" name="mirror" value="1">棱镜显示镜像</label>
-<label>角色上下偏移（像素）<input type="number" name="offset" min="-12" max="12" value="0" required></label>
-<label>音量<input type="number" name="volume" min="10" max="100" value="65" required></label>
-<button>保存并重启</button></form></main></html>
 )HTML";
+
+static String htmlEscape(const String &value) {
+  String out;
+  out.reserve(value.length());
+  for (size_t i = 0; i < value.length(); ++i) {
+    switch (value[i]) {
+      case '&': out += "&amp;"; break;
+      case '<': out += "&lt;"; break;
+      case '>': out += "&gt;"; break;
+      case '"': out += "&quot;"; break;
+      case '\'': out += "&#39;"; break;
+      default: out += value[i]; break;
+    }
+  }
+  return out;
+}
 
 Settings loadSettings() {
   Preferences p;
@@ -116,17 +123,68 @@ static bool validToken(const String &value) {
   return true;
 }
 
+static String renderForm() {
+  const Settings stored = loadSettings();
+  String html = FPSTR(formHead);
+  html += "<label>2.4 GHz Wi-Fi 名称<input name=\"ssid\" maxlength=\"32\" value=\"";
+  html += htmlEscape(stored.ssid);
+  html += "\" required></label>";
+
+  html += "<label>Wi-Fi 密码<input type=\"password\" name=\"password\" maxlength=\"63\"";
+  if (stored.ssid.length()) html += " placeholder=\"留空则保持同名网络的密码\"";
+  html += "></label>";
+  html += "<label><input type=\"checkbox\" name=\"open_wifi\" value=\"1\">使用无密码 Wi-Fi</label>";
+
+  html += "<label>服务地址<input name=\"endpoint\" type=\"url\" maxlength=\"160\" placeholder=\"https://pet.example.com\" value=\"";
+  html += htmlEscape(stored.endpoint);
+  html += "\" required></label>";
+
+  html += "<label>设备密钥<input type=\"password\" name=\"token\" maxlength=\"43\"";
+  if (validToken(stored.token)) html += " placeholder=\"仅服务地址不变时可留空沿用\"";
+  else html += " minlength=\"43\" required";
+  html += "></label>";
+
+  html += "<label>屏幕方向<select name=\"rotation\"><option value=\"0\"";
+  if (stored.rotation != 2) html += " selected";
+  html += ">0°</option><option value=\"2\"";
+  if (stored.rotation == 2) html += " selected";
+  html += ">180°</option></select></label>";
+
+  html += "<label><input type=\"checkbox\" name=\"mirror\" value=\"1\"";
+  if (stored.mirror) html += " checked";
+  html += ">棱镜显示镜像</label>";
+
+  html += "<label>角色上下偏移（像素）<input type=\"number\" name=\"offset\" min=\"-12\" max=\"12\" value=\"";
+  html += String(stored.offsetY);
+  html += "\" required></label>";
+
+  html += "<label>音量<input type=\"number\" name=\"volume\" min=\"10\" max=\"100\" value=\"";
+  html += String(stored.volume);
+  html += "\" required></label>";
+
+  html += "<button>保存并重启</button></form></main></html>";
+  return html;
+}
+
 static void saveConfig() {
   if (server.client().localIP() != WiFi.softAPIP()) {
     server.send(403, "text/plain", "Setup is only available on the device access point.");
     return;
   }
+  if (rebootAt) {
+    server.send(409, "text/plain; charset=utf-8", "设置已保存，设备即将重启。");
+    return;
+  }
+  const Settings stored = loadSettings();
   const String ssid = server.arg("ssid");
-  const String wifi = server.arg("password");
+  String wifi = server.arg("password");
+  if (server.arg("open_wifi") == "1") wifi = "";
+  else if (!wifi.length() && ssid == stored.ssid) wifi = stored.wifiPassword;
   String endpoint = server.arg("endpoint");
   endpoint.trim();
   while (endpoint.endsWith("/")) endpoint.remove(endpoint.length() - 1);
-  const String token = server.arg("token");
+  String token = server.arg("token");
+  if (!token.length() && endpoint == stored.endpoint && validToken(stored.token)) token = stored.token;
   const String rotation = server.arg("rotation");
   if (!ssid.length() || ssid.length() > 32 || wifi.length() > 63 ||
       !endpointAllowed(endpoint) || !validToken(token) || (rotation != "0" && rotation != "2")) {
@@ -170,9 +228,9 @@ bool startPortal() {
   for (int i = 0; i < 12; ++i) password += alphabet[esp_random() & 31];
   WiFi.disconnect(true);
   WiFi.mode(WIFI_AP);
-  if (!WiFi.softAP(name.c_str(), password.c_str(), 1, false, 1)) return false;
+  if (!WiFi.softAP(name.c_str(), password.c_str(), 1, false, 4)) return false;
 
-  server.on("/", HTTP_GET, []() { server.send_P(200, "text/html; charset=utf-8", form); });
+  server.on("/", HTTP_GET, []() { server.send(200, "text/html; charset=utf-8", renderForm()); });
   server.on("/save", HTTP_POST, saveConfig);
   server.onNotFound([]() { server.send(404, "text/plain", "Not found"); });
   server.begin();

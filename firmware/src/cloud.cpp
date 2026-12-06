@@ -1,6 +1,7 @@
 #include "cloud.h"
 
 #include "audio.h"
+#include "response_client.h"
 #include "upload_stream.h"
 #include <ArduinoJson.h>
 #include <HTTPClient.h>
@@ -60,6 +61,34 @@ static bool connect(HTTPClient &http, WiFiClient &plain, WiFiClientSecure &tls,
   return true;
 }
 
+class BoundedStringStream : public Stream {
+public:
+  explicit BoundedStringStream(size_t limit) : limit(limit) {}
+  int available() override { return 0; }
+  int read() override { return -1; }
+  int peek() override { return -1; }
+  size_t readBytes(uint8_t *, size_t) override { return 0; }
+  size_t write(uint8_t byte) override { return write(&byte, 1); }
+  size_t write(const uint8_t *buf, size_t len) override {
+    if (!len) return 0;
+    if (overflowed || !buf || len > limit - body.length()) {
+      overflowed = true;
+      return 0;
+    }
+    if (!body.concat(reinterpret_cast<const char *>(buf), len)) {
+      overflowed = true;
+      return 0;
+    }
+    return len;
+  }
+
+  String body;
+  bool overflowed = false;
+
+private:
+  size_t limit;
+};
+
 static void accessFields(Event &event, const JsonDocument &doc) {
   event.remaining = doc["usage"]["remaining"] | -1;
   event.demo = doc["demo"] | false;
@@ -71,9 +100,10 @@ static void fetchAudio(const String &path) {
     emit({EventKind::Done});
     return;
   }
+  ResponseDeadline deadline;
+  ResponseClient<WiFiClient> client(deadline);
+  ResponseClient<WiFiClientSecure> tls(deadline);
   HTTPClient http;
-  WiFiClient client;
-  WiFiClientSecure tls;
   if (!connect(http, client, tls, path, 12000)) {
     error("连接已断开");
     return;
@@ -85,14 +115,20 @@ static void fetchAudio(const String &path) {
     emit({EventKind::Done});
     return;
   }
-  if (status != 200 || size <= 44 || size > 1920044) {
+  if (status != 200 || (size >= 0 && (size <= 44 || size > 1920044))) {
     http.end();
     error("语音暂时无法播放");
     return;
   }
   emit({EventKind::Speaking});
   Audio::startPlayback();
-  const bool played = Audio::play(http.getStream(), size, config->volume, cancelled);
+  // The vendor body reader polls while the connection is open. Bound stalls and
+  // cancellation for both fixed-length and chunked responses at the socket.
+  http.setTimeout(1000);
+  deadline.start(75000, &cancelled);
+  Audio::PlaybackSink sink(config->volume, cancelled);
+  const int written = http.writeToStream(&sink);
+  const bool played = written >= 44 && !deadline.interrupted() && sink.finish();
   Audio::stopPlayback();
   http.end();
   if (played || cancelled.load()) emit({EventKind::Done});
@@ -100,65 +136,81 @@ static void fetchAudio(const String &path) {
 }
 
 static void process(Job job) {
-  HTTPClient http;
-  WiFiClient client;
-  WiFiClientSecure tls;
-  const String path = job.wav ? String("/v1/turns?mode=") + modeName(job.mode) : "/v1/device";
-  if (!connect(http, client, tls, path, job.wav ? 60000 : 7000)) {
-    error("检查 Wi-Fi，等待设备联网", job.wav ? EventKind::Error : EventKind::StatusError);
-    return;
-  }
-  int status;
-  if (job.wav) {
-    http.addHeader("Content-Type", "audio/wav");
-    // The K10 secure client may write only one TLS record per write call.
-    // HTTPClient's Stream overload sends bounded blocks and retains Content-Length.
-    UploadStream upload(job.wav, job.size, cancelled);
-    status = http.sendRequest("POST", &upload, job.size);
-  } else {
-    status = http.GET();
-  }
-  const int size = http.getSize();
-  JsonDocument doc;
-  if (size > 0 && size < 8192) {
-    if (deserializeJson(doc, http.getString())) doc.clear();
-  }
-  http.end();
-  if (!job.wav) {
-    if (status == 200 && doc["usage"].is<JsonObject>()) {
-      Event event{EventKind::Status};
-      accessFields(event, doc);
-      emit(event);
-    } else error(errorText(status, doc["error"] | ""), EventKind::StatusError);
-    return;
-  }
-
-  if (cancelled.load()) {
+  if (job.wav && cancelled.load()) {
     emit({EventKind::Done});
     return;
   }
-  if (status != 200 || !doc["audio"].is<const char *>()) {
-    error(errorText(status, doc["error"] | ""));
-    return;
-  }
+  String audioPath;
+  {
+    ResponseDeadline deadline;
+    ResponseClient<WiFiClient> client(deadline);
+    ResponseClient<WiFiClientSecure> tls(deadline);
+    HTTPClient http;
+    const String path = job.wav ? String("/v1/turns?mode=") + modeName(job.mode) : "/v1/device";
+    if (!connect(http, client, tls, path, job.wav ? 60000 : 7000)) {
+      error("检查 Wi-Fi，等待设备联网", job.wav ? EventKind::Error : EventKind::StatusError);
+      return;
+    }
+    int status;
+    if (job.wav) {
+      http.addHeader("Content-Type", "audio/wav");
+      // The K10 secure client may write only one TLS record per write call.
+      // HTTPClient's Stream overload sends bounded blocks and retains Content-Length.
+      UploadStream upload(job.wav, job.size, cancelled);
+      status = http.sendRequest("POST", &upload, job.size);
+    } else {
+      status = http.GET();
+    }
+    const int size = http.getSize();
+    JsonDocument doc;
+    if (status > 0 && (size == -1 || (size > 0 && size <= 8192))) {
+      http.setTimeout(1000);
+      deadline.start(8000, job.wav ? &cancelled : nullptr);
+      BoundedStringStream body(8192);
+      const int written = http.writeToStream(&body);
+      if (written > 0 && !deadline.interrupted() && !body.overflowed && deserializeJson(doc, body.body)) doc.clear();
+    }
+    http.end();
+    if (!job.wav) {
+      if (status == 200 && doc["usage"].is<JsonObject>()) {
+        Event event{EventKind::Status};
+        accessFields(event, doc);
+        emit(event);
+      } else error(errorText(status, doc["error"] | ""), EventKind::StatusError);
+      return;
+    }
 
-  const String audioPath = doc["audio"].as<const char *>();
-  if (audioPath.length() != 52 || !audioPath.startsWith("/v1/turns/") || !audioPath.endsWith("/audio")) {
-    error("语音地址无效");
-    return;
-  }
-  for (size_t i = 10; i < 46; ++i) {
-    if (!isxdigit(static_cast<unsigned char>(audioPath[i])) && audioPath[i] != '-') {
+    if (cancelled.load()) {
+      emit({EventKind::Done});
+      return;
+    }
+    if (status != 200 || !doc["audio"].is<const char *>()) {
+      error(errorText(status, doc["error"] | ""));
+      return;
+    }
+
+    audioPath = doc["audio"].as<const char *>();
+    if (audioPath.length() != 52 || !audioPath.startsWith("/v1/turns/") || !audioPath.endsWith("/audio")) {
       error("语音地址无效");
       return;
     }
+    for (size_t i = 10; i < 46; ++i) {
+      if (!isxdigit(static_cast<unsigned char>(audioPath[i])) && audioPath[i] != '-') {
+        error("语音地址无效");
+        return;
+      }
+    }
+    if (cancelled.load()) {
+      emit({EventKind::Done});
+      return;
+    }
+    Event event{EventKind::Reply};
+    accessFields(event, doc);
+    strlcpy(event.input, doc["transcript"] | "", sizeof(event.input));
+    strlcpy(event.reply, doc["reply"] | "", sizeof(event.reply));
+    strlcpy(event.mood, doc["mood"] | "", sizeof(event.mood));
+    emit(event);
   }
-  Event event{EventKind::Reply};
-  accessFields(event, doc);
-  strlcpy(event.input, doc["transcript"] | "", sizeof(event.input));
-  strlcpy(event.reply, doc["reply"] | "", sizeof(event.reply));
-  strlcpy(event.mood, doc["mood"] | "", sizeof(event.mood));
-  emit(event);
   fetchAudio(audioPath);
 }
 

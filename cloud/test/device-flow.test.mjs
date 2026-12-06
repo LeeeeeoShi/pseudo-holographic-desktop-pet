@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createHmac } from "node:crypto";
 import { once } from "node:events";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 test("K10 HTTP contract: provider routing, playback, subscriptions and device isolation", async t => {
   const scratch = await mkdtemp(join(tmpdir(), "jianyao-check-"));
@@ -34,6 +36,7 @@ test("K10 HTTP contract: provider routing, playback, subscriptions and device is
   let failSpeech = false;
   let badSpeech = false;
   let blankChat = false;
+  let fencedChat = false;
   let asrText = "帮我练习英语";
   globalThis.fetch = async (url, options) => {
     try {
@@ -56,8 +59,9 @@ test("K10 HTTP contract: provider routing, playback, subscriptions and device is
         assert.equal(chat.messages.filter(msg => msg.role === "system").length, 1);
         assert.match(chat.messages[0].content, /JSON/);
         requests.push({ kind: "chat", chat });
+        const payload = JSON.stringify({ reply: "先练习自我介绍吧。", mood: "warm" });
         return Response.json({ choices: [{ message: {
-          content: blankChat ? " " : JSON.stringify({ reply: "先练习自我介绍吧。", mood: "warm" }),
+          content: blankChat ? " " : fencedChat ? "```json\n" + payload + "\n```" : payload,
         } }] });
       }
       if (url === "https://api.siliconflow.cn/v1/audio/speech") {
@@ -159,8 +163,31 @@ test("K10 HTTP contract: provider routing, playback, subscriptions and device is
   assert.deepEqual(await (await bill({ version: 1, plan: "free" })).json(), { applied: false });
   assert.equal((await status()).usage.plan, "agent");
   assert.equal((await turn("companion", "记住我的学习目标：练习英语口语")).status, 200);
+  assert.equal((await turn("companion", "请帮我记住我的偏好：是非判断题")).status, 200);
   assert.equal((await turn("companion", "我想开始练习")).status, 200);
-  assert.match(requests.filter(item => item.kind === "chat").at(-1).chat.messages[0].content, /练习英语口语/);
+  const agentContext = requests.filter(item => item.kind === "chat").at(-1).chat.messages[0].content;
+  assert.match(agentContext, /练习英语口语/);
+  assert.match(agentContext, /是非判断题/);
+
+  // Accept Content-Type parameters, chunked transfer encoding, and fenced JSON replies.
+  fencedChat = true;
+  const chunkedBody = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode('{"text":"'));
+      controller.enqueue(new TextEncoder().encode('chunked请求"}'));
+      controller.close();
+    },
+  });
+  const chunkedRes = await call("/v1/turns?mode=companion", {
+    method: "POST",
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+    body: chunkedBody,
+    duplex: "half",
+  });
+  assert.equal(chunkedRes.status, 200);
+  assert.equal((await chunkedRes.json()).reply, "先练习自我介绍吧。");
+  fencedChat = false;
+
   assert.equal((await call("/v1/data", { method: "DELETE" })).status, 200);
   assert.equal((await turn("companion", "我们聊过什么")).status, 200);
   const erased = requests.filter(item => item.kind === "chat").at(-1).chat.messages;
@@ -168,7 +195,11 @@ test("K10 HTTP contract: provider routing, playback, subscriptions and device is
   assert.equal(erased.length, 2);
   assert.equal((await call(firstTurn.audio)).status, 404);
 
-  assert.equal((await bill({ version: 3, expiresAt: Date.now() - 1000 })).status, 200);
+  execFileSync(process.execPath, [fileURLToPath(new URL("../admin.mjs", import.meta.url)), "plan", "first", "companion", "30"]);
+  assert.equal((await status()).usage.plan, "companion");
+  const expiry = await bill({ version: 3, expiresAt: Date.now() - 1000 });
+  assert.equal(expiry.status, 200);
+  assert.deepEqual(await expiry.json(), { applied: true });
   assert.equal((await status()).usage.plan, "free");
   const month = (await status()).usage.month;
   db.prepare("UPDATE usage SET used=30 WHERE device=? AND month=?").run("first", month);
