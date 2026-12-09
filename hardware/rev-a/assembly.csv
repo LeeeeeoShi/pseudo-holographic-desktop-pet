@@ -1,0 +1,90 @@
+Ref,Part,Footprint,Assembly face,Variant
+U1,ESP32-WROVER-E-N16R8,DeskPet:wrover,Back,Both
+C1,22u 10V X5R,Capacitor_SMD:C_0805_2012Metric,Back,Both
+C2,100n,Capacitor_SMD:C_0603_1608Metric,Back,Both
+R1,10k,Resistor_SMD:R_0603_1608Metric,Back,Both
+C3,1u,Capacitor_SMD:C_0603_1608Metric,Back,Both
+R2,10k,Resistor_SMD:R_0603_1608Metric,Back,Both
+R3,10k,Resistor_SMD:R_0603_1608Metric,Back,Both
+J6,3V3 UART pogo (EXT POWER),DeskPet:pogo6,Back,Both
+J2,2.8in SPI TFT module cable,Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical,Back,Both
+R4,10k,Resistor_SMD:R_0603_1608Metric,Back,Both
+C4,100n,Capacitor_SMD:C_0603_1608Metric,Back,Both
+R5,100R,Resistor_SMD:R_0603_1608Metric,Back,Both
+R6,100k,Resistor_SMD:R_0603_1608Metric,Back,Both
+C5,10u,Capacitor_SMD:C_0805_2012Metric,Back,Both
+U4,SPH0645LM4H-B,DeskPet:mic,Back,Both
+C6,100n,Capacitor_SMD:C_0603_1608Metric,Back,Both
+R7,100k,Resistor_SMD:R_0603_1608Metric,Back,Both
+U5,MAX98357AETE+T,Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm,Back,Both
+C7,10u 10V,Capacitor_SMD:C_0805_2012Metric,Back,Both
+C8,100n,Capacitor_SMD:C_0603_1608Metric,Back,Both
+R8,0R,Resistor_SMD:R_0603_1608Metric,Back,Both
+J3,8 ohm speaker (BTL),Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,Back,Both
+U2,ICM-42670-P,DeskPet:imu,Back,Both
+C9,100n,Capacitor_SMD:C_0603_1608Metric,Back,Both
+C10,100n,Capacitor_SMD:C_0603_1608Metric,Back,Both
+C11,2.2u,Capacitor_SMD:C_0603_1608Metric,Back,Both
+R9,4.7k,Resistor_SMD:R_0603_1608Metric,Back,Both
+R10,4.7k,Resistor_SMD:R_0603_1608Metric,Back,Both
+U3,VEML7700-TT,DeskPet:light,Front,Both
+C12,100n,Capacitor_SMD:C_0603_1608Metric,Back,Both
+U6,DRV5032AJDBZR,Package_TO_SOT_SMD:SOT-23,Back,Portable only
+C13,100n,Capacitor_SMD:C_0603_1608Metric,Back,Portable only
+R11,10k,Resistor_SMD:R_0603_1608Metric,Back,Both
+SW1,TALK 6mm,Button_Switch_THT:SW_PUSH_6mm,Front,Both
+R12,10k,Resistor_SMD:R_0603_1608Metric,Back,Both
+SW2,MODE 6mm,Button_Switch_THT:SW_PUSH_6mm,Front,Both
+R13,10k,Resistor_SMD:R_0603_1608Metric,Back,Both
+SW3,POWER 6mm,Button_Switch_THT:SW_PUSH_6mm,Front,Both
+R14,10k,Resistor_SMD:R_0603_1608Metric,Back,Both
+D1,STATUS 3mm LED,LED_THT:LED_D3.0mm,Front,Both
+D2,POWER 3mm LED,LED_THT:LED_D3.0mm,Front,Both
+R15,1k,Resistor_SMD:R_0603_1608Metric,Back,Both
+R16,1k,Resistor_SMD:R_0603_1608Metric,Back,Both
+J1,GCT USB4125-GF-A 5V ONLY,Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal,Back,Both
+R17,5.1k 1%,Resistor_SMD:R_0603_1608Metric,Back,Both
+R18,5.1k 1%,Resistor_SMD:R_0603_1608Metric,Back,Both
+F1,0.75A PTC,Fuse:Fuse_1812_4532Metric,Back,Both
+D3,5V ESD diode,Diode_SMD:D_SOD-123,Back,Both
+J5,Protected dock 5V,DeskPet:dock,Back,Portable only
+F2,0.75A PTC,Fuse:Fuse_1812_4532Metric,Back,Portable only
+D4,5V ESD diode,Diode_SMD:D_SOD-123,Back,Portable only
+U7,TPS2116DRLR,DeskPet:mux,Back,Both
+R19,316k 1%,Resistor_SMD:R_0603_1608Metric,Back,Both
+R20,100k 1%,Resistor_SMD:R_0603_1608Metric,Back,Both
+C14,1u,Capacitor_SMD:C_0603_1608Metric,Back,Both
+C15,1u,Capacitor_SMD:C_0603_1608Metric,Back,Portable only
+C16,10u,Capacitor_SMD:C_0805_2012Metric,Back,Both
+R21,0R USB-ONLY BYPASS,Resistor_SMD:R_1206_3216Metric,Back,Desktop only
+U8,BQ24074RGTR,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm,Back,Portable only
+J4,1S BAT / NTC / GND,Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,Back,Portable only
+R22,3.09k 1%,Resistor_SMD:R_0603_1608Metric,Back,Portable only
+R23,4.42k 1%,Resistor_SMD:R_0603_1608Metric,Back,Portable only
+R24,46.4k 1%,Resistor_SMD:R_0603_1608Metric,Back,Portable only
+C17,4.7u,Capacitor_SMD:C_0805_2012Metric,Back,Portable only
+C18,10u,Capacitor_SMD:C_0805_2012Metric,Back,Portable only
+C19,10u,Capacitor_SMD:C_0805_2012Metric,Back,Portable only
+R25,1M 1%,Resistor_SMD:R_0603_1608Metric,Back,Portable only
+R26,330k 1%,Resistor_SMD:R_0603_1608Metric,Back,Both
+C20,100n,Capacitor_SMD:C_0603_1608Metric,Back,Portable only
+TP5,CHG_N,DeskPet:tp,Back,PCB copper
+U9,TPS63070RNMR,DeskPet:buck,Back,Both
+L1,XFL4020-152ME 1.5uH,DeskPet:coil,Back,Both
+C21,10u X7R,Capacitor_SMD:C_0805_2012Metric,Back,Both
+C22,10u X7R,Capacitor_SMD:C_0805_2012Metric,Back,Both
+C23,10u X7R,Capacitor_SMD:C_0805_2012Metric,Back,Both
+C24,22u 16V X7R,Capacitor_SMD:C_1206_3216Metric,Back,Both
+C25,22u 16V X7R,Capacitor_SMD:C_1206_3216Metric,Back,Both
+C26,22u 16V X7R,Capacitor_SMD:C_1206_3216Metric,Back,Both
+C27,100n,Capacitor_SMD:C_0603_1608Metric,Back,Both
+R27,470k 1%,Resistor_SMD:R_0603_1608Metric,Back,Both
+R28,150k 1%,Resistor_SMD:R_0603_1608Metric,Back,Both
+TP1,VSYS,DeskPet:tp,Back,PCB copper
+TP2,+3V3,DeskPet:tp,Back,PCB copper
+TP3,GND,DeskPet:tp,Back,PCB copper
+TP4,5V_IN,DeskPet:tp,Back,PCB copper
+H1,M2.5 mounting hole,MountingHole:MountingHole_2.7mm_M2.5,Front,PCB drill
+H2,M2.5 mounting hole,MountingHole:MountingHole_2.7mm_M2.5,Front,PCB drill
+H3,M2.5 mounting hole,MountingHole:MountingHole_2.7mm_M2.5,Front,PCB drill
+H4,M2.5 mounting hole,MountingHole:MountingHole_2.7mm_M2.5,Front,PCB drill

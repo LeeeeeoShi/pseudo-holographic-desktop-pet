@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "filename": "deskpet-rev-a.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "meta": {
+        "version": 2
+      },
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.15,
+        "min_via_diameter": 0.55,
+        "min_through_hole_diameter": 0.3,
+        "min_copper_edge_clearance": 0.3,
+        "min_hole_clearance": 0.2
+      }
+    }
+  },
+  "net_settings": {
+    "meta": {
+      "version": 4
+    },
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.15,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "name": "Power",
+        "clearance": 0.15,
+        "track_width": 0.3,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "Power",
+        "pattern": "*+3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*VSYS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*5V_IN"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*USB5"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*DOCK5"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*BAT+"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*USB_RAW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*DOCK_RAW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*SPK_P"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*SPK_N"
+      }
+    ]
+  }
+}
