@@ -1,0 +1,34 @@
+References,Quantity,MPN,Manufacturer,Description,Specification,KiCad footprint,Assembly notes
+U1,1,ESP32-S31-WROOM-1-N16R16V,Espressif,主控,16 MB Flash / 16 MB PSRAM，18 × 25.5 mm,S31,WROOM-1 PCB antenna; exact ordering suffix
+"R1, R2, R14, R19, R20, R27, R28, R29, R31, R32, R33",11,RC0603FR-0710KL,Yageo,上拉,10 kΩ，1%，0603,R0603,"1%, 0.1 W class"
+"C1, C4, C5",3,CL10B105KA8NNNC,Samsung Electro-Mechanics,小容量去耦,1 µF，25 V X7R，0603,C0603,DC bias applies; confirm effective capacitance
+"C2, C6, C7, C8, C10, C15, C20",7,CL21B106KOQNNNE,Samsung Electro-Mechanics,电源去耦,10 µF，16 V X7R，0805,C0805,DC bias applies; confirm effective capacitance
+"C3, C9, C13, C14, C16, C17, C18, C19",8,CL10B104KB8NNNC,Samsung Electro-Mechanics,高频去耦,100 nF，50 V X7R，0603,C0603,DC bias applies; confirm effective capacitance
+J1,1,USB4105-GF-A,GCT,USB-C,GCT USB 2.0，16P,USB4105,SMT contacts and through-hole shell tabs; verify shell soldering
+"R10, R11",2,RC0603FR-075K1L,Yageo,USB CC,5.1 kΩ，1%，0603,R0603,"1%, 0.1 W class"
+U2,1,USBLC6-2SC6,STMicroelectronics,USB 数据,USB D± 静电阵列，SOT23-6,SOT23-6,
+"R12, R13",2,RC0603FR-0722RL,Yageo,USB 串阻,22 Ω，1%，0603,R0603,"1%, 0.1 W class"
+"F1, F2",2,0467.750NRHF,Littelfuse,输入保险,Littelfuse 750 mA，0603,FUSE0603,
+"D1, D2",2,SMF5.0A,Littelfuse,输入浪涌,Littelfuse 5 V 单向 TVS，SOD-123FL,SOD123,
+U3,1,TPS2116DRLR,Texas Instruments,双路输入,SOT-5X3-8 电源选择,MUX,
+"R15, R34, R36",3,RC0603FR-07100KL,Yageo,偏置与下拉,100 kΩ，1%，0603,R0603,"1%, 0.1 W class"
+U4,1,BQ24073RGTR,Texas Instruments,锂电充电,1S 4.20 V，VQFN-16,BQ24073,
+J3,1,SM03B-GHS-TB(LF)(SN),JST,电池座,JST GH，3P / 1.25 mm 侧插,GH3,"Pin 1 BAT+, pin 2 GND, pin 3 NTC"
+"R16, R25, R26",3,RC0603FR-074K7L,Yageo,I²C 与 ISET,4.7 kΩ，1%，0603,R0603,"1%, 0.1 W class"
+R17,1,RC0603FR-073K57L,Yageo,磁吸输入限流,3.57 kΩ，1%，0603,R0603,"1%, 0.1 W class"
+R18,1,RC0603FR-0747KL,Yageo,充电计时,47 kΩ，1%，0603,R0603,"1%, 0.1 W class"
+"R21, R22, R23",3,RT0603BRD07220KL,Yageo,电芯采样与稳压,220 kΩ，0.1%，0603,R0603,"0.1% precision, thin film, do not merge with 1% reel"
+U5,1,TPS63802DLAR,Texas Instruments,系统稳压,升降压标称 3.17 V，VSON-10,TPS63802,
+L1,1,XGL3014-471MEC,Coilcraft,升降压,Coilcraft 0.47 µH，3 × 3 mm,IND3,
+R24,1,RT0603BRD0741K2L,Yageo,稳压反馈下臂,41.2 kΩ，0.1%，0603,R0603,"0.1% precision, thin film, do not merge with 1% reel"
+"C11, C12",2,CL31A476MPHNNNE,Samsung Electro-Mechanics,稳压输出,47 µF，10 V X5R，1206,C1206,DC bias applies; confirm effective capacitance
+U6,1,LSM6DS3TR-C,STMicroelectronics,六轴 IMU,I²C，LGA-14 2.5 × 3 mm,IMU,
+"SW1, SW2, SW3",3,EVQP7J01P,Panasonic,实体键,Panasonic 1.6 N 侧按 SMT,EVQ,
+D3,1,LTST-C190KRKT,Lite-On,状态灯,红色 LED，0603,LED,
+"R30, R35",2,RC0603FR-071KL,Yageo,驱动限流,1 kΩ，1%，0603,R0603,"1%, 0.1 W class"
+J5,1,B9B-XH-A(LF)(SN),JST,方屏接口,JST XH 9P / 2.50 mm，带键位,XH9,"PTH/manual, keyed XH to 2.54 mm panel harness"
+U7,1,VEML7700-TT,Vishay,环境光,Vishay I²C 光感,LIGHT,
+U8,1,DRV5032AJDBZR,Texas Instruments,底座检测,TI 霍尔开关，SOT-23-3,SOT23,"Open-drain, fit R33 pullup"
+U9,1,SPH0655LM4H-1-8,Syntiant,麦克风,Syntiant，PDM 底进音,MIC,Bottom acoustic port; protect hole from paste
+U10,1,MAX98357AETE+T,Analog Devices,扬声器功放,ADI，I²S 单声道 TQFN-16,AMP,
+J6,1,SM02B-GHS-TB(LF)(SN),JST,喇叭座,JST GH，2P，8 Ω BTL,GH2,
