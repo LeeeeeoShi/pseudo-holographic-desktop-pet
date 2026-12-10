@@ -1,0 +1,20 @@
+{
+  "assembled_components": 86,
+  "smt_components": 85,
+  "assigned_pins": 353,
+  "this_unique": 39,
+  "other_unique": 39,
+  "common": 33,
+  "union": 45,
+  "before_common": 27,
+  "before_union": 39,
+  "shared_protection_mpn": [
+    "CL10B103KB8NNNC",
+    "RC0603FR-076K49L",
+    "RT0603BRD07113KL",
+    "RT0603BRD0734K8L",
+    "RT0603BRD07365KL",
+    "SMF12CA",
+    "TPS259470ARPWR"
+  ]
+}

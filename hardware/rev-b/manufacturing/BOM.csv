@@ -3,13 +3,13 @@ U1,1,ESP32-S31-WROOM-1-N16R16V,Espressif,主控,16 MB Flash / 16 MB PSRAM，18 �
 "R1, R2, R14, R19, R20, R27, R28, R29, R31, R32, R33",11,RC0603FR-0710KL,Yageo,上拉,10 kΩ，1%，0603,R0603,"1%, 0.1 W class"
 "C1, C4, C5",3,CL10B105KA8NNNC,Samsung Electro-Mechanics,小容量去耦,1 µF，25 V X7R，0603,C0603,DC bias applies; confirm effective capacitance
 "C2, C6, C7, C8, C10, C15, C20",7,CL21B106KOQNNNE,Samsung Electro-Mechanics,电源去耦,10 µF，16 V X7R，0805,C0805,DC bias applies; confirm effective capacitance
-"C3, C9, C13, C14, C16, C17, C18, C19",8,CL10B104KB8NNNC,Samsung Electro-Mechanics,高频去耦,100 nF，50 V X7R，0603,C0603,DC bias applies; confirm effective capacitance
+"C3, C9, C13, C14, C16, C17, C18, C19, C50, C52",10,CL10B104KB8NNNC,Samsung Electro-Mechanics,高频去耦,100 nF，50 V X7R，0603,C0603,DC bias applies; confirm effective capacitance
 J1,1,USB4105-GF-A,GCT,USB-C,GCT USB 2.0，16P,USB4105,SMT contacts and through-hole shell tabs; verify shell soldering
 "R10, R11",2,RC0603FR-075K1L,Yageo,USB CC,5.1 kΩ，1%，0603,R0603,"1%, 0.1 W class"
 U2,1,USBLC6-2SC6,STMicroelectronics,USB 数据,USB D± 静电阵列，SOT23-6,SOT23-6,
 "R12, R13",2,RC0603FR-0722RL,Yageo,USB 串阻,22 Ω，1%，0603,R0603,"1%, 0.1 W class"
 "F1, F2",2,0467.750NRHF,Littelfuse,输入保险,Littelfuse 750 mA，0603,FUSE0603,
-"D1, D2",2,SMF5.0A,Littelfuse,输入浪涌,Littelfuse 5 V 单向 TVS，SOD-123FL,SOD123,
+"D1, D2",2,SMF12CA,Littelfuse,Bidirectional input TVS,"12 V VRWM, 19.9 V at 10.1 A; SMF/SOD-123FL",SOD123,"Bidirectional. Fit after the corresponding input fuse, upstream of the eFuse."
 U3,1,TPS2116DRLR,Texas Instruments,双路输入,SOT-5X3-8 电源选择,MUX,
 "R15, R34, R36",3,RC0603FR-07100KL,Yageo,偏置与下拉,100 kΩ，1%，0603,R0603,"1%, 0.1 W class"
 U4,1,BQ24073RGTR,Texas Instruments,锂电充电,1S 4.20 V，VQFN-16,BQ24073,
@@ -32,3 +32,9 @@ U8,1,DRV5032AJDBZR,Texas Instruments,底座检测,TI 霍尔开关，SOT-23-3,SOT
 U9,1,SPH0655LM4H-1-8,Syntiant,麦克风,Syntiant，PDM 底进音,MIC,Bottom acoustic port; protect hole from paste
 U10,1,MAX98357AETE+T,Analog Devices,扬声器功放,ADI，I²S 单声道 TQFN-16,AMP,
 J6,1,SM02B-GHS-TB(LF)(SN),JST,喇叭座,JST GH，2P，8 Ω BTL,GH2,
+"U12, U13",2,TPS259470ARPWR,Texas Instruments,Reverse-blocking eFuse with adjustable UVLO/OVLO,2.7–23 V recommended input; VQFN-HR RPW0010A,RPW0010A,Use adjustable OVLO auto-retry version. Check stencil and pin 1.
+"R60, R64",2,RT0603BRD07365KL,Yageo,365 kΩ UVLO/OVLO ladder top,"0.1%, 25 ppm/°C, 0.1 W, 0603",R0603,Precision part.
+"R61, R65",2,RT0603BRD0734K8L,Yageo,34.8 kΩ UVLO/OVLO ladder middle,"0.1%, 25 ppm/°C, 0.1 W, 0603",R0603,Precision part.
+"R62, R66",2,RT0603BRD07113KL,Yageo,113 kΩ UVLO/OVLO ladder bottom,"0.1%, 25 ppm/°C, 0.1 W, 0603",R0603,Precision part.
+"R63, R67",2,RC0603FR-076K49L,Yageo,6.49 kΩ eFuse current limit,"1%, 0.1 W, 0603",R0603,Approx. 0.51 A typical active limit.
+"C51, C53",2,CL10B103KB8NNNC,Samsung Electro-Mechanics,10 nF eFuse slew capacitor,"50 V, X7R, ±10%, 0603",C0603,Nominal 0.2 V/ms.

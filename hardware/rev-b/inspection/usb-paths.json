@@ -1,0 +1,241 @@
+{
+  "usb_function": "USB 2.0 full-speed Serial/JTAG, S31 GPIO33 D- / GPIO34 D+",
+  "impedance_target_ohm": 90,
+  "copper_metrics_only": true,
+  "by_path": {
+    "DM": {
+      "A_to_bridge": {
+        "mm": 11.978,
+        "layers_mm": {
+          "F.Cu": 8.61,
+          "In2.Cu": 3.368
+        },
+        "widths_mm": {
+          "F.Cu": [
+            0.18
+          ],
+          "In2.Cu": [
+            0.18
+          ]
+        },
+        "layer_changes": [
+          {
+            "at_mm": [
+              108.2089,
+              109.1573
+            ],
+            "from": "F.Cu",
+            "to": "In2.Cu"
+          },
+          {
+            "at_mm": [
+              111.1,
+              110.3087
+            ],
+            "from": "In2.Cu",
+            "to": "F.Cu"
+          }
+        ]
+      },
+      "B_to_bridge": {
+        "mm": 9.345,
+        "layers_mm": {
+          "F.Cu": 5.977,
+          "In2.Cu": 3.368
+        },
+        "widths_mm": {
+          "F.Cu": [
+            0.18
+          ],
+          "In2.Cu": [
+            0.18
+          ]
+        },
+        "layer_changes": [
+          {
+            "at_mm": [
+              108.2089,
+              109.1573
+            ],
+            "from": "F.Cu",
+            "to": "In2.Cu"
+          },
+          {
+            "at_mm": [
+              111.1,
+              110.3087
+            ],
+            "from": "In2.Cu",
+            "to": "F.Cu"
+          }
+        ]
+      },
+      "bridge_to_series": {
+        "mm": 22.087,
+        "layers_mm": {
+          "F.Cu": 4.381,
+          "In2.Cu": 17.706
+        },
+        "widths_mm": {
+          "F.Cu": [
+            0.18
+          ],
+          "In2.Cu": [
+            0.18
+          ]
+        },
+        "layer_changes": [
+          {
+            "at_mm": [
+              115.39,
+              107.6
+            ],
+            "from": "F.Cu",
+            "to": "In2.Cu"
+          },
+          {
+            "at_mm": [
+              119.54,
+              91.75
+            ],
+            "from": "In2.Cu",
+            "to": "F.Cu"
+          }
+        ]
+      },
+      "series_to_mcu": {
+        "mm": 10.207,
+        "layers_mm": {
+          "F.Cu": 2.837,
+          "In2.Cu": 7.371
+        },
+        "widths_mm": {
+          "F.Cu": [
+            0.18
+          ],
+          "In2.Cu": [
+            0.18
+          ]
+        },
+        "layer_changes": [
+          {
+            "at_mm": [
+              117.3331,
+              88.13
+            ],
+            "from": "F.Cu",
+            "to": "In2.Cu"
+          },
+          {
+            "at_mm": [
+              123.4608,
+              91.1307
+            ],
+            "from": "In2.Cu",
+            "to": "F.Cu"
+          }
+        ]
+      }
+    },
+    "DP": {
+      "A_to_bridge": {
+        "mm": 12.723,
+        "layers_mm": {
+          "F.Cu": 12.723
+        },
+        "widths_mm": {
+          "F.Cu": [
+            0.16
+          ]
+        },
+        "layer_changes": []
+      },
+      "B_to_bridge": {
+        "mm": 14.63,
+        "layers_mm": {
+          "F.Cu": 14.63
+        },
+        "widths_mm": {
+          "F.Cu": [
+            0.16
+          ]
+        },
+        "layer_changes": []
+      },
+      "bridge_to_series": {
+        "mm": 22.31,
+        "layers_mm": {
+          "F.Cu": 4.691,
+          "In2.Cu": 17.619
+        },
+        "widths_mm": {
+          "F.Cu": [
+            0.18
+          ],
+          "In2.Cu": [
+            0.18
+          ]
+        },
+        "layer_changes": [
+          {
+            "at_mm": [
+              116.21,
+              107.6
+            ],
+            "from": "F.Cu",
+            "to": "In2.Cu"
+          },
+          {
+            "at_mm": [
+              120.36,
+              91.75
+            ],
+            "from": "In2.Cu",
+            "to": "F.Cu"
+          }
+        ]
+      },
+      "series_to_mcu": {
+        "mm": 8.016,
+        "layers_mm": {
+          "F.Cu": 4.458,
+          "In2.Cu": 3.558
+        },
+        "widths_mm": {
+          "F.Cu": [
+            0.18
+          ],
+          "In2.Cu": [
+            0.18
+          ]
+        },
+        "layer_changes": [
+          {
+            "at_mm": [
+              117.4791,
+              91.07
+            ],
+            "from": "F.Cu",
+            "to": "In2.Cu"
+          },
+          {
+            "at_mm": [
+              121.0374,
+              91.07
+            ],
+            "from": "In2.Cu",
+            "to": "F.Cu"
+          }
+        ]
+      }
+    }
+  },
+  "complete_paths_mm": {
+    "ADM": 44.272,
+    "BDM": 41.639,
+    "ADP": 43.049,
+    "BDP": 44.956,
+    "A_delta_mm": 1.223,
+    "B_delta_mm": 3.317
+  }
+}

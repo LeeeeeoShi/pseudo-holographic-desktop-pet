@@ -16,3 +16,5 @@ The libraries are provided in the hope that they will be useful, but are provide
 
 The KiCad libraries are compiled by the KiCad community - if you find an error in the library data, please help the community and contribute a fix!
 The S31 land pattern is adapted from [Espressif KiCad Libraries](https://github.com/espressif/kicad-libraries/tree/d5b68fd). JST land patterns are adapted from the [KiCad footprint library under its library license](https://www.kicad.org/libraries/license/).
+
+The RPW0010A footprint follows the recommended land and stencil pattern in the [TI TPS25947 data sheet](https://www.ti.com/lit/ds/symlink/tps25947.pdf).

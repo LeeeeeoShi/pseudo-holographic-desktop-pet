@@ -1,7 +1,7 @@
 {
   "F.Cu": {
     "file": "desk-pet-s31-rev-b-F_Cu.gtl",
-    "objects": 1327,
+    "objects": 1603,
     "extent_mm": [
       [
         101.52499999999999,
@@ -15,7 +15,7 @@
   },
   "In1.Cu": {
     "file": "desk-pet-s31-rev-b-In1_Cu.g1",
-    "objects": 128,
+    "objects": 138,
     "extent_mm": [
       [
         100.3005,
@@ -29,7 +29,7 @@
   },
   "In2.Cu": {
     "file": "desk-pet-s31-rev-b-In2_Cu.g2",
-    "objects": 265,
+    "objects": 329,
     "extent_mm": [
       [
         101.52499999999999,
@@ -43,7 +43,7 @@
   },
   "B.Cu": {
     "file": "desk-pet-s31-rev-b-B_Cu.gbl",
-    "objects": 219,
+    "objects": 246,
     "extent_mm": [
       [
         101.52499999999999,
@@ -57,7 +57,7 @@
   },
   "F.Mask": {
     "file": "desk-pet-s31-rev-b-F_Mask.gts",
-    "objects": 332,
+    "objects": 384,
     "extent_mm": [
       [
         101.52499999999999,
@@ -85,7 +85,7 @@
   },
   "F.Silk": {
     "file": "desk-pet-s31-rev-b-F_Silkscreen.gto",
-    "objects": 675,
+    "objects": 731,
     "extent_mm": [
       [
         101.52499999999999,
@@ -99,7 +99,7 @@
   },
   "B.Silk": {
     "file": "desk-pet-s31-rev-b-B_Silkscreen.gbo",
-    "objects": 476,
+    "objects": 481,
     "extent_mm": [
       [
         101.52499999999999,
@@ -113,7 +113,7 @@
   },
   "F.Paste": {
     "file": "desk-pet-s31-rev-b-F_Paste.gtp",
-    "objects": 309,
+    "objects": 365,
     "extent_mm": [
       [
         103.30000000000001,
@@ -146,7 +146,7 @@
   },
   "PTH": {
     "file": "desk-pet-s31-rev-b-PTH.drl",
-    "objects": 127,
+    "objects": 137,
     "extent_mm": [
       [
         101.72500000000001,

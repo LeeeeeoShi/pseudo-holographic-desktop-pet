@@ -1,19 +1,20 @@
-# 伪全息桌宠 Rev B P1 出板前检查
+# 伪全息桌宠 Rev B P2 出板前检查
 
-**记录日期 2026-12-11。工程评审，制板放行保留。** 已核对源文件、修正 PCB、校对 CAM。审核结果分为图纸验证、外部确认和阻塞。暂未取得板厂阻抗复算、最终机壳、样件和上电数据。
+**记录日期 2026-12-11。工程评审，待实物和板厂参数确认。** 已核对源文件、修正 PCB、校对 CAM。审核结果分为图纸验证、外部确认和阻塞。暂未取得板厂阻抗复算、最终机壳、样件和上电数据。
 
 ## 一 · 原理图、器件和电源
 
 - 核对 S31 61 端子和中心地焊盘、BQ24073 RGT 16+EP、TPS2116 DRL 8、TPS63802 DLA 10、LSM6DS3TR-C 14、USB4105 翻转触点、JST 脚序与板上焊盘。所有装件有位号与订货料号，电阻规格及容差、MLCC 材质与耐压、厂商写入 [装配清单](manufacturing/BOM.csv)。贴片库还需工厂确认真料轮廓、锡膏与包装旋转。[S31 模组数据表](https://documentation.espressif.com/esp32-s31-wroom-1_wroom-1u_datasheet_en.pdf) · [GCT USB4105](https://gct.co/connector/usb4105) · [ST 六轴 IMU](https://www.st.com/en/mems-and-sensors/lsm6ds3tr-c.html)
-- 拓扑逐网核对。USB 与磁吸各有 0.75 A 串联保险及单向 TVS，两输入经 MUX 互斥接入 PowerPath。只插 USB 时采用 100 mA。磁吸 ISET 4.7 kΩ 对应电芯典型 189 mA，ILIM 3.57 kΩ 对应总输入典型 427 mA。47 kΩ 安全定时典型约 6.3 h。带 NTC 的受保护 1S 4.20 V 电芯和有电电池的 USB 烧录条件写入装配说明。
-- **共用电源阻塞。** TPS2116 的推荐供电上限 5.5 V，绝对上限 6 V。当前 SMF5.0A 的钳位额定高于这个上限，负向输入也无可承诺的板上反接保护。原设计需要限压、限流、防反接的受控 5 V 底座与正常 5 V USB 源。USB 或磁吸误接、过压和热插拔浪涌需通过板端 OVP／防反设计或对配套输入做夹紧和故障验证。这项不能由 ERC 或保险丝额定电流代替。[TI TPS2116 数据表](https://www.ti.com/lit/ds/symlink/tps2116.pdf) · [TI BQ2407x 数据表](https://www.ti.com/lit/ds/symlink/bq24074.pdf) · [Littelfuse SMF5.0A](https://www.littelfuse.com/products/tvs-diodes/surface-mount/smf/smf5-0a.aspx)
+- USB-C VBUS 与磁吸 5 V 各自经过 0.75 A 保险丝、SMF12CA 双向 TVS 和 TPS259470ARPWR（U12/U13），再进入原 TPS2116 电源 MUX 与 BQ24073 PowerPath。eFuse 负责过压关断、软启动、反接与输出到输入的反向电流阻断。U2 USB 数据 ESD 的 VBUS 参考改接受保护的 USB_5V。原有 MUX 选择、USB 100 mA 模式和磁吸充电设定保留。磁吸 ISET 4.7 kΩ 对应电芯典型约 189 mA，ILIM 3.57 kΩ 对应输入典型约 427 mA。 [TI eFuse 数据表](https://www.ti.com/lit/ds/symlink/tps25947.pdf) · [TI 电源 MUX](https://www.ti.com/lit/ds/symlink/tps2116.pdf)
+- 每路统一使用 365 kΩ、34.8 kΩ、113 kΩ 的 0.1% 阈值梯形网络。过压上升关断典型值 5.45 V。按 TI 比较器极限、两输入各 ±0.1 µA 漏电和每只电阻 ±0.35%（含额定误差及温漂预算）估算，上升关断约 5.26–5.66 V，回落恢复约 4.78–5.17 V。若故障消失后电源仍高于恢复阈值，拔插电源恢复。持续过压与快速插入对开关电源的响应不同，首板用示波器核对 TPS2116 输入峰值低于 6.0 V。
+- 每路 6.49 kΩ 设置约 0.51 A 典型 eFuse 限流，10 nF 设置约 0.2 V/ms 的软启动（约 25 ms 典型爬升至 5 V）。入口双向 TVS 工作反向耐压 12 V，标称最高钳位 19.9 V @ 10.1 A，主要吸收入口正瞬态。磁吸的持续 −5 V 反接由 eFuse 阻断。按器件规格，负输入边界由 −15 V 和 VOUT − 21 V 中较高者决定，负尖峰仍要实测。日常输入为 5 V，未声明支持 9 V/12 V 充电。 [Littelfuse SMF12CA 数据表](https://www.littelfuse.com/assetdocs/tvs-diodes-smf-datasheet?assetguid=7eb8a5b6-bdd0-4561-8f19-0c3cc6f9b2af)
 - GPIO 信号跑在 VDD_3V17，5 V 只在输入功率域。ADC 由 220 kΩ 对分到最高约 2.1 V。反馈 220 kΩ／41.2 kΩ 设定约 3.17 V。检查 EN 上拉和 RC、IO61 上拉与工装拉低、IO60 模组默认状态、各稳压使能。I²C 4.7 kΩ 上拉，UART 为机内 3.17 V TTL，SPI 无 CAN 终端。未用或保留功能脚用原理图显式 No Connect，接地与电源脚对照规格书。H1/H2 等机械孔无电气符号。
 - AGND 和功率 GND 就近接同一参考地，L2 保持连续。BQ、电感及稳压器所需的本地电容已装配。两颗 47 µF 要以实际偏压、温度和偏差确认有效电容合计至少 22 µF，并测 S31 射频负载下电压不低于 3.00 V，圆屏接口不过 3.30 V。没有板载晶振需要跨板布线。[TI TPS63802 数据表](https://www.ti.com/lit/ds/symlink/tps63802.pdf)
 - J5 接 MSP2807 候选 SPI 屏。3.3 V 输入方式需按该屏模组图短接其自带 J1，当前供电约 3.17 V，须实物确认余量后锁供货版。SPH0655 PDM 底音孔预计使用 0.85 mm 金属化接地孔。MAX98357A 为 8 Ω BTL 输出，喇叭两端均不可接地。
 
 ## 二 · 网表与同步
 
-KiCad 10.0.8 ERC、DRC、未连通与图板一致性以本次 [ERC](inspection/kicad-erc.json) 和 [DRC](inspection/kicad-drc.json) 为准。独立导出 XML 网表，逐一对比 PCB 的位号、引脚号和网络。核对 VDD_3V17、VSYS、BAT、GND、两路 5 V、SCL/SDA、显示时钟、USB 焊桥两侧以及 J3 极性。两处短接焊桥没有量产贴片料号。各自装配统计为 72 件。
+KiCad 10.0.8 ERC、DRC、未连通与图板一致性以本次 [ERC](inspection/kicad-erc.json) 和 [DRC](inspection/kicad-drc.json) 为准。独立导出 XML 网表，逐一对比 PCB 的位号、引脚号和网络。核对 VDD_3V17、VSYS、BAT、GND、两路 5 V、SCL/SDA、显示时钟、USB 焊桥两侧以及 J3 极性。两处短接焊桥没有量产贴片料号。装配 86 件，SMT 坐标 85 件。独立网表逐脚对比通过，共 353 个引脚网络记录。两板共用 33 种精确订货料号，合并去重共 45 种。重叠率按交集／并集计算，由 69.2% 提至 73.3%。
 
 ## 三 · 布局与电气区域
 
@@ -25,17 +26,20 @@ KiCad 10.0.8 ERC、DRC、未连通与图板一致性以本次 [ERC](inspection/k
 
 - 成品图纸信号最窄约 0.160 mm，常规最小间距设为 0.15 mm。主要供电线可以安全加宽的段已加宽，最大约 0.50 mm，暂按外层 1 oz、内层 0.5 oz FR-4 报价。狭脚颈缩和可用过孔按实际选定叠层与负载核对，尚未有载流与压降实测。SW_L1/SW_L2 约 2.71／2.71 mm，两者都在顶层，未换层。
 - 所有信号过孔是贯穿孔，内径 0.30 mm，外径 0.55／0.60 mm。默认双面盖油，JP、TP 和磁吸触点独立开窗。L2 地铜已重铺并删除孤立岛，地回流不靠分割地返流。核对去耦焊盘、模拟的走线、音频 PWM 隔离和转换路径，在样机确认共存噪声与输出纹波。背光或扬声器的功率回路使用短线。
-- **USB 差分是放行项。** 将焊桥到 22 Ω 阻尼电阻之间的主要服务段移至 L3，使用完整 L2 地作参考。此段 D−/D+ 分别约 17.71／17.62 mm，长度差约 0.09 mm，入层和出层附近加接地回流孔。J1 至 ESD 的接头翻转并线以及 MCU 端扇出仍须按最终叠层对实物验证。 工厂以 90 Ω ±10% 为目标，按实际材料、介质厚度及位于 L1/L3 的参考结构复算。下表是各网络铜段总长，端口处正反插支路也计入；这些数值不代替通道电长度或阻抗报告。[乐鑫布局指南](https://documentation.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s31/pcb-layout-design.html) · [嘉立创阻抗计算器](https://jlcpcb.com/pcb-impedance-calculator)
+- **USB 链路**。从 Type-C 正反插触点逐段追到 S31。保留 L3 并行服务段并优化 Type-C 到保护器附近的 D+ 走线。 模组 GPIO33 / GPIO34 分别接 USB Serial/JTAG 的 D− / D+。两处焊桥默认开路。USB 连接器翻转触点的并接、ESD 保护和扇出按下表逐段复核。工厂按实际材料和板厚复算 90 Ω ±10%。表中长度为压缩到各段的 PCB 铜线中心线估计，焊盘连接长度、过孔垂直长度与电气传播需结合叠层确认。 [USB 全链路测量](inspection/usb-paths.json) · [乐鑫固件烧录接线](https://docs.espressif.com/projects/esp-techpedia/en/latest/esp-friends/get-started/try-firmware/try-firmware-hardware/esp32s31.html) · [乐鑫布线指南](https://documentation.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s31/pcb-layout-design.html)
 
-| D− / D+ 网络 | D− 总长 mm | D+ 总长 mm | 总长差 mm | 过孔数 − / + |
+| 路径 | D− mm | D+ mm | 长度差 mm | 换层 − / + |
 |---|---:|---:|---:|---:|
-| PORT_DM / PORT_DP | 13.03 | 17.96 | 4.93 | 2 / 2 |
-| SERVICE_DM / SERVICE_DP | 22.67 | 23.19 | 0.52 | 2 / 2 |
-| USB_DM_CPU / USB_DP_CPU | 10.21 | 8.02 | 2.19 | 2 / 2 |
+| Type-C A 面至焊桥 | 11.978 | 12.723 | 0.745 | 2 / 0 |
+| Type-C B 面至焊桥 | 9.345 | 14.630 | 5.285 | 2 / 0 |
+| 焊桥至 22 Ω 串阻 | 22.087 | 22.310 | 0.223 | 2 / 2 |
+| 22 Ω 串阻至模组 | 10.207 | 8.016 | 2.191 | 2 / 2 |
+
+全链路按正反插分别计算。A 面长差 1.223 mm（P1 1.617 mm），B 面长差 3.317 mm（P1 4.521 mm）。
 
 ## 五 · 规则与铜面 DRC
 
-项目设置最小 0.30 mm 铜到板边。独立几何复核的最小顶／内层走线到板边为 0.868 mm，单焊盘最小 0.550 mm，过孔最小 1.196 mm。KiCad 重新填地后按该规则全量复查。ERC、DRC、未连通与图板差异均为 0。0.30 mm 内径的过孔适用常规等级，连线和焊接良率仍由厂家实配确认。[嘉立创制板能力](https://jlcpcb.com/capabilities/Capabilities?type=1)
+项目设置最小 0.30 mm 铜到板边。独立几何复核的最小走线、焊盘、过孔到板边分别为 0.868 mm、0.550 mm、1.196 mm。KiCad 重新填地后按该规则全量复查。ERC、DRC、未连通与图板差异均为 0。0.30 mm 内径的过孔适用常规等级，连线和焊接良率仍由厂家实配确认。[嘉立创制板能力](https://jlcpcb.com/capabilities/Capabilities?type=1)
 
 ## 六 · 丝印与可读性
 
@@ -71,7 +75,7 @@ Gerber 评审包含 4 个铜层、双面阻焊和丝印、正面锡膏、轮廓�
 
 ## 十 · 上电与最终放行
 
-1. 有限流可记录的 5 V 台架，单独测 USB、磁吸、两路同插和掉电，核对无回灌、无超额浪涌、充电终止与热保护。并确认反接与输入过压处理。
+1. 有限流可记录的 5 V 台架，单独测 USB、磁吸、两路同插和掉电，核对无回灌、无超额浪涌、充电终止与热保护。对两路分别测试升降压切断与恢复、USB 和磁吸两路同插回灌、磁吸 −5 V 反接，以及 5 V 稳态切换至故障电压时 TPS2116 端电压峰值。
 2. 测 3.17 V 电源启动、弱电池下峰值、屏与射频并行、充电状态 LED 和传感器噪声。USB 常开与两个焊桥短接均做正反插，烧录后确认恢复开路。
 3. 首板实测蓝牙耳机直连、音频及重连，核对键位、键帽手感、磁吸接触与板壳 3D。与供应商核验屏、电芯和配套线束。
-4. 已复核设计文件和生产输出。制造放行仍取决于 USB、电源输入保护、最终机壳和样机的上述验证。
+4. 已复核设计文件和生产输出。制板放行前仍须确认板厂阻抗叠层、最终结构、充电故障瞬态和 USB 正反插实测，以及样机的蓝牙耳机直连。

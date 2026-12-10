@@ -1,5 +1,5 @@
 Drill report for desk-pet-s31-rev-b.kicad_pcb
-Created on 2026-12-11T00:21:00
+Created on 2026-12-11T06:52:35
 
 Copper Layer Stackup:
     =============================================================
@@ -12,12 +12,12 @@ Copper Layer Stackup:
 Drill file 'desk-pet-s31-rev-b-PTH.drl' contains
     plated through holes:
     =============================================================
-    T1  0.300mm  0.0118"  (113 holes))
+    T1  0.300mm  0.0118"  (123 holes))
     T2  0.600mm  0.0236"  (4 holes)  (with 4 slots)
     T3  0.850mm  0.0335"  (1 hole)
     T4  0.950mm  0.0374"  (9 holes))
 
-    Total plated holes count 127
+    Total plated holes count 137
 
 
 Drill file 'desk-pet-s31-rev-b-NPTH.drl' contains
