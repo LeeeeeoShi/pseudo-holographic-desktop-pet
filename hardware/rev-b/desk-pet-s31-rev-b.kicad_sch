@@ -1,7 +1,7 @@
 (kicad_sch (version 20211123) (generator eeschema)
   (uuid ca26068d-a6e3-5dd0-9f57-fadd5de548b5)
   (paper "A1")
-  (title_block (title "Desktop Pet | S31 Rev B") (rev "P2 Engineering review"))
+  (title_block (title "Desktop Pet | S31 Rev B") (rev "P3 Engineering review"))
   (lib_symbols
 (symbol "BoardParts:U1" (pin_names (offset 0.65)) (in_bom yes) (on_board yes)
 (property "Reference" "U" (id 0) (at 0 42.14 0) (effects (font (size 1 1))))

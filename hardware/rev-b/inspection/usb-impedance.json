@@ -1,0 +1,113 @@
+{
+  "stackup_id": "JLC04161H-2116",
+  "finished_thickness_nominal_mm": 1.6,
+  "material": "NP-155F",
+  "external_copper_mm": 0.035,
+  "internal_copper_mm": 0.0152,
+  "prepreg_each_mm": 0.1164,
+  "core_mm": 1.265,
+  "calculator": "https://jlcpcb.com/pcb-impedance-calculator/",
+  "calculator_requested_differential_ohm": 90,
+  "acceptance_ohms": [
+    81,
+    99
+  ],
+  "inner_jlc_solution": {
+    "routing": "L3",
+    "references": [
+      "L2",
+      "L4"
+    ],
+    "width_mm": 0.1494,
+    "input_gap_mm": 0.2
+  },
+  "outer_jlc_solution_if_edge_coupled": {
+    "routing": "L1",
+    "references": [
+      "L2"
+    ],
+    "width_mm": 0.1753,
+    "input_gap_mm": 0.2
+  },
+  "board_inner_nominal_width_mm": 0.15,
+  "board_inner_nominal_gap_mm": 0.2,
+  "qualification": "90 ohm applies to coupled L3 service trunk with both reference planes. Connector reversal branches, via/bridge pad escapes and module fan-out are discontinuities. Factory coupon TDR pending.",
+  "L3_trunk": {
+    "D-": {
+      "trace_width_mm": 0.15,
+      "entire_mm": 17.725,
+      "paired_nonlaunch_mm": 15.525,
+      "central_gap_min_mm": 0.2,
+      "central_gap_median_mm": 0.2,
+      "central_gap_max_mm": 0.2268,
+      "reference_trace_centerline_coverage_pct": {
+        "B.Cu": 100.0,
+        "In1.Cu": 100.0
+      },
+      "reference_copper_coverage_pct": {
+        "B.Cu": 100.0,
+        "In1.Cu": 100.0
+      },
+      "reference_copper_coverage_with_0p23mm_edge_margin_pct": {
+        "B.Cu": 99.356,
+        "In1.Cu": 98.909
+      }
+    },
+    "D+": {
+      "trace_width_mm": 0.15,
+      "entire_mm": 17.645,
+      "paired_nonlaunch_mm": 15.445,
+      "central_gap_min_mm": 0.2,
+      "central_gap_median_mm": 0.2,
+      "central_gap_max_mm": 0.22641,
+      "reference_trace_centerline_coverage_pct": {
+        "B.Cu": 100.0,
+        "In1.Cu": 100.0
+      },
+      "reference_copper_coverage_pct": {
+        "B.Cu": 100.0,
+        "In1.Cu": 100.0
+      },
+      "reference_copper_coverage_with_0p23mm_edge_margin_pct": {
+        "B.Cu": 98.969,
+        "In1.Cu": 98.362
+      }
+    }
+  },
+  "length_measurement_excludes_vertical_vias": true,
+  "GND_stitches_nearest_to_each_launch_mm": [
+    [
+      [
+        1.082,
+        [
+          114.9,
+          107
+        ]
+      ],
+      [
+        1.141,
+        [
+          114.666,
+          107.726
+        ]
+      ]
+    ],
+    [
+      [
+        0.949,
+        [
+          120.25,
+          92.65
+        ]
+      ],
+      [
+        1.848,
+        [
+          119.95,
+          93.598
+        ]
+      ]
+    ]
+  ],
+  "B_Cu_ground_zone_count": 2
+}

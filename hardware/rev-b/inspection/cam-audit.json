@@ -1,7 +1,7 @@
 {
   "F.Cu": {
     "file": "desk-pet-s31-rev-b-F_Cu.gtl",
-    "objects": 1603,
+    "objects": 1616,
     "extent_mm": [
       [
         101.52499999999999,
@@ -15,7 +15,7 @@
   },
   "In1.Cu": {
     "file": "desk-pet-s31-rev-b-In1_Cu.g1",
-    "objects": 138,
+    "objects": 147,
     "extent_mm": [
       [
         100.3005,
@@ -29,7 +29,7 @@
   },
   "In2.Cu": {
     "file": "desk-pet-s31-rev-b-In2_Cu.g2",
-    "objects": 329,
+    "objects": 352,
     "extent_mm": [
       [
         101.52499999999999,
@@ -43,7 +43,7 @@
   },
   "B.Cu": {
     "file": "desk-pet-s31-rev-b-B_Cu.gbl",
-    "objects": 246,
+    "objects": 261,
     "extent_mm": [
       [
         101.52499999999999,
@@ -85,7 +85,7 @@
   },
   "F.Silk": {
     "file": "desk-pet-s31-rev-b-F_Silkscreen.gto",
-    "objects": 731,
+    "objects": 734,
     "extent_mm": [
       [
         101.52499999999999,
@@ -99,7 +99,7 @@
   },
   "B.Silk": {
     "file": "desk-pet-s31-rev-b-B_Silkscreen.gbo",
-    "objects": 481,
+    "objects": 487,
     "extent_mm": [
       [
         101.52499999999999,
@@ -146,7 +146,7 @@
   },
   "PTH": {
     "file": "desk-pet-s31-rev-b-PTH.drl",
-    "objects": 137,
+    "objects": 146,
     "extent_mm": [
       [
         101.72500000000001,

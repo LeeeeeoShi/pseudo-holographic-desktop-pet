@@ -2,13 +2,13 @@
 <export version="E">
   <design>
     <source>./desk-pet-s31-rev-b.kicad_sch</source>
-    <date>2026-12-11T06:52:33</date>
+    <date>2026-12-11T19:47:12</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>Desktop Pet | S31 Rev B</title>
         <company/>
-        <rev>P2 Engineering review</rev>
+        <rev>P3 Engineering review</rev>
         <date/>
         <source>desk-pet-s31-rev-b.kicad_sch</source>
         <comment number="1" value=""/>
@@ -3928,11 +3928,11 @@
       <node ref="U6" pin="14" pinfunction="SDA_14" pintype="passive"/>
       <node ref="U7" pin="4" pinfunction="SDA_4" pintype="passive"/>
     </net>
-    <net code="47" name="SERVICE_DM" class="Default">
+    <net code="47" name="SERVICE_DM" class="USB L3 90 ohm,Default">
       <node ref="JP1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R12" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="48" name="SERVICE_DP" class="Default">
+    <net code="48" name="SERVICE_DP" class="USB L3 90 ohm,Default">
       <node ref="JP2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R13" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
