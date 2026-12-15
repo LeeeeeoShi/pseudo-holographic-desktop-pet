@@ -1,0 +1,67 @@
+[
+  {
+    "product": "deskpet",
+    "netlist_checks": "pass",
+    "USB_bridge_power": "VSYS -> TPS63802 VDD_3V17 -> Q5 (USB presence controlled) -> CH343K VDD5/V3. VIO directly on VDD_3V17. All loads inside U4 input regulation.",
+    "U4_programmed_input_mA_min_typ_max": [
+      297.92572017382736,
+      345.0226244343891,
+      393.07098130627537
+    ],
+    "P14_overcurrent_trip_mA_at_25C_min_typ_max": [
+      471.2871287128712,
+      559.9999999999999,
+      650.5050505050505
+    ],
+    "P14_min_trip_minus_U4_max_mA": 78.21614740659584,
+    "USB_500mA_continuous_budget_remaining_for_upstream_circuits_mA": 106.92901869372463,
+    "USB_budget_limitations": [
+      "Upstream protection IQ/TVS leakage current maximum across temperature still needs confirmation",
+      "P14 OCP is a fault trip with blanking/hiccup; it is not a continuous 500mA USB current regulator",
+      "No host enumeration/suspend policy yet: this is not USB100 or USB-suspend compliance",
+      "Batteryless firmware startup/flash peak-load testing still required"
+    ],
+    "Q6_gate_V_at_USB_4p35_to_6p18_Rtol1pct": [
+      2.15325,
+      3.1209
+    ],
+    "magnetic_reverse_reasoning": [
+      "Normal isolated source: positive through Q2/U13/OR; current returns GND -> D7 anode -> D7 cathode -> raw negative",
+      "Reversed shared-ground source: raw negative is +5V and raw positive is external ground; D7 reverse biased, no direct +5V to USB-ground wire",
+      "Reversed isolated source: positive-PMOS body diode blocks negative raw-positive; return diode alone cannot form a DC loop",
+      "Finite leakage, hot-plug stored energy, incorrect magnet alignment, TVS-fuse energy and full-temperature behavior remain to verify"
+    ],
+    "magnetic_drop_at_25C_datasheet_V_max_at_100mA": 0.26,
+    "magnetic_drop_at_25C_datasheet_V_max_at_700mA": 0.33,
+    "magnetic_drop_limitations": "Values are for exact Nexperia PMEG3010ER. They exclude other series parts and are not full-temperature limits. DPM/low-input charging must be tested.",
+    "UART_isolation": "CH343 documented independent VIO power domain: VIO stays on MCU rail. Datasheet section 5.2 states no VIO reverse current into VDD5/V3 when both are at 0V. No redundant external buffers/LDO.",
+    "UART_unverified": [
+      "VDD_3V17 regulation/PFM ripple/droop including Q5 drop must stay within CH343 3.0-3.6V supply range",
+      "Measure VDD5/V3 discharge and backflow at USB unplug; assess all DTR/RTS retained states and reset behavior"
+    ],
+    "UART_source": "https://www.wch.cn/downloads/CH343DS1_PDF.html",
+    "jumper_logical_truth_table": [
+      {
+        "JP1": 0,
+        "JP2": 0,
+        "complete_pair": false
+      },
+      {
+        "JP1": 0,
+        "JP2": 1,
+        "complete_pair": false
+      },
+      {
+        "JP1": 1,
+        "JP2": 0,
+        "complete_pair": false
+      },
+      {
+        "JP1": 1,
+        "JP2": 1,
+        "complete_pair": true
+      }
+    ],
+    "approved_for_manufacture": false
+  }
+]

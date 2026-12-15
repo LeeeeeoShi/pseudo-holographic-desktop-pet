@@ -1,12 +1,15 @@
 {
-  "five_each_board_cash_reference": 1173.5365000000002,
-  "twenty_each_board_cash_reference": 4006.8780000000006,
-  "formula_count": 2286,
-  "native_hyperlinks": 47,
-  "battery_quantities": [
-    10,
-    40
-  ],
+  "file_sha256": "82a101e440e83151a356a6932ba98399babb6d936521b02f7b06c8bed32dba91",
+  "five_each_board_cash_reference": 1176.1965,
+  "twenty_each_board_cash_reference": 4013.858,
+  "formula_count": 2322,
+  "native_hyperlinks": 48,
+  "coverage": {
+    "badge": 112,
+    "dock": 9,
+    "deskpet": 121
+  },
   "independent_check": "PASS",
-  "complete_budget": "待核价"
+  "complete_budget": "待核价",
+  "old_missing_vs_zero_test": "Previous stage tested input distinction; no new scenario execution claimed"
 }

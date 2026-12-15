@@ -1,0 +1,31 @@
+{
+  "board": "deskpet",
+  "added_or_replaced": [
+    "R91",
+    "R92"
+  ],
+  "initial_geometric_positions": [
+    {
+      "ref": "R91",
+      "x": 118.1,
+      "y": 116.0
+    },
+    {
+      "ref": "R92",
+      "x": 139.7,
+      "y": 127.0
+    }
+  ],
+  "changed_pad_nets": [
+    [
+      "R14",
+      "1",
+      "VSYS",
+      "CHG_IN"
+    ]
+  ],
+  "removed_copper": {},
+  "retained_copper_count": 1430,
+  "manufacturing_release": false,
+  "removed_refs": []
+}

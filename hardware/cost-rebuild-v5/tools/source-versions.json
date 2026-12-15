@@ -1,0 +1,7 @@
+{
+  "source_sha256": {
+    "verify_input_paths.py": "732a16309b1d43eccb89718f7d7b32e5b6e99470afa2a29a17a5f1e3ee1aeb4e",
+    "verify_batteryless_startup.py": "adaff30e6d37b5146f93ca1f69748d26cd36536a438bad8cbd3a34e1f6e6db6c"
+  },
+  "adaptation": "Only product loop, netlist location and output location changed for this independent repository. Electrical assertions and equations retained."
+}

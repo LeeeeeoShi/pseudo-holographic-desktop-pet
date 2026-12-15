@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/shizhongxun/Desktop/二项式/outputs/01a25fcd-e266-7ee1-976e-33428aa6105d/KiCad_降本候选_不可打板/mcu-study/V5_合流工作_不可打板/deskpet/work.kicad_sch</source>
-    <date>2026-12-16T02:09:54</date>
+    <date>2026-12-16T07:14:18</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -1338,7 +1338,7 @@
       </units>
     </comp>
     <comp ref="R14">
-      <value>100k</value>
+      <value>10k 1%</value>
       <footprint>BoardParts:R0603</footprint>
       <fields>
         <field name="LCSC">C25804</field>
@@ -1367,15 +1367,15 @@
       <value>4.7k 1%</value>
       <footprint>BoardParts:R0603</footprint>
       <fields>
-        <field name="LCSC">C25803</field>
-        <field name="MPN">0603WAF1003T5E</field>
+        <field name="LCSC">C23162</field>
+        <field name="MPN">0603WAF4701T5E</field>
         <field name="Footprint">BoardParts:R0603</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="BoardParts" part="R15" description=""/>
-      <property name="LCSC" value="C25803"/>
-      <property name="MPN" value="0603WAF1003T5E"/>
+      <property name="LCSC" value="C23162"/>
+      <property name="MPN" value="0603WAF4701T5E"/>
       <property name="Sheetname" value="work"/>
       <property name="Sheetfile" value="work.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
@@ -2256,6 +2256,62 @@
       <property name="Sheetfile" value="work.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>18cd715c-dcc4-4211-9bb3-62539cb66d11</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R91">
+      <value>10k 1%</value>
+      <footprint>BoardParts:R0603</footprint>
+      <fields>
+        <field name="MPN">0603WAF1002T5E</field>
+        <field name="LCSC">C25804</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="Footprint">BoardParts:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BoardParts" part="R1" description=""/>
+      <property name="MPN" value="0603WAF1002T5E"/>
+      <property name="LCSC" value="C25804"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="Sheetname" value="work"/>
+      <property name="Sheetfile" value="work.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1bbde841-0432-4dac-90c3-93d3ac9cee66</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R92">
+      <value>100k</value>
+      <footprint>BoardParts:R0603</footprint>
+      <fields>
+        <field name="MPN">0603WAF1003T5E</field>
+        <field name="LCSC">C25803</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="Footprint">BoardParts:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BoardParts" part="R1" description=""/>
+      <property name="MPN" value="0603WAF1003T5E"/>
+      <property name="LCSC" value="C25803"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="Sheetname" value="work"/>
+      <property name="Sheetfile" value="work.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fe1ba0ba-2d41-4b6a-99ba-46bb2ea6f185</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4312,6 +4368,7 @@
     </net>
     <net code="3" name="BACKLIGHT" class="Default">
       <node ref="J5" pin="8" pinfunction="LED_8" pintype="passive"/>
+      <node ref="R92" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="10" pinfunction="DAC_1_ADC2_CH8_GPIO25_10" pintype="bidirectional"/>
     </net>
     <net code="4" name="BAT" class="Default">
@@ -4383,6 +4440,7 @@
     </net>
     <net code="17" name="CHG_IN" class="Default">
       <node ref="C6" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R14" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R15" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U3" pin="5" pinfunction="OUT2_5" pintype="passive"/>
       <node ref="U3" pin="6" pinfunction="OUT2_6" pintype="passive"/>
@@ -4450,6 +4508,7 @@
     </net>
     <net code="29" name="EN2" class="Default">
       <node ref="R14" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R91" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U4" pin="5" pinfunction="EN2_5" pintype="passive"/>
     </net>
     <net code="30" name="EXP_INT" class="Default">
@@ -4526,6 +4585,8 @@
       <node ref="R85" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R88" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R90" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R91" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R92" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="SW1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="SW2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="SW3" pin="2" pinfunction="2_2" pintype="passive"/>
@@ -4834,7 +4895,6 @@
       <node ref="C10" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C54" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C8" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="R14" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R76" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R77" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R79" pin="1" pinfunction="1_1" pintype="passive"/>

@@ -16,7 +16,7 @@
       "ERC": 0,
       "DRC_geometry_errors": 0,
       "DRC_warnings": 95,
-      "unconnected": 108,
+      "unconnected": 109,
       "schematic_parity": 0,
       "warning_types": {
         "track_dangling": 21,
@@ -28,8 +28,8 @@
         "silk_over_copper": 25
       },
       "active_sha256": {
-        "work.kicad_sch": "e8a2b7fcd0da89c034f2b1192d267a4e9996202c17efdfb88ad82995772171b3",
-        "work.kicad_pcb": "98fb5b0cc128f94e4e74ea2fab7a41ff296a794a7749285ed5b0da18fd8e2ad3",
+        "work.kicad_sch": "eabc697e1a027bdaf85777422e553210c35edd2118426c841aeeb8d5c6a93a94",
+        "work.kicad_pcb": "b57705e085079f22af2516efca59da8fc2c3a763ada87934ada4b5911e8be1b0",
         "work.kicad_pro": "3714b2b766b10f24e673c4debe6ef0a67d64fe11639fc825a9cd081d75a45c51",
         "BoardParts.kicad_sym": "2ca816b01e79d5d2b83fe4d9d583673bf9c72d9b7c898e5e292642969d2adcdd"
       }
@@ -38,7 +38,7 @@
       "ERC": 0,
       "DRC_geometry_errors": 0,
       "DRC_warnings": 59,
-      "unconnected": 94,
+      "unconnected": 98,
       "schematic_parity": 0,
       "warning_types": {
         "track_dangling": 11,
@@ -49,8 +49,8 @@
         "silk_over_copper": 4
       },
       "active_sha256": {
-        "work.kicad_sch": "80f66bab365fe10a9e1011a1d15c9a4835ef5768e7c537aeb952a011fbd8f1bd",
-        "work.kicad_pcb": "66622c19b385a8c7f526d615a7b512b65ee1a10be8da180c2af6fa09adf67377",
+        "work.kicad_sch": "11a690b637fb95d8b1b5ba2fae58a14ab24897a25d6c0ce070751a6c2ea290f2",
+        "work.kicad_pcb": "3ed7f3a83b7a56c862a4687f0dccb3a7a72b3a0f3ec034c05d24fac2c7a14c27",
         "work.kicad_pro": "3714b2b766b10f24e673c4debe6ef0a67d64fe11639fc825a9cd081d75a45c51",
         "BoardParts.kicad_sym": "e490a70544ba0e6f1f5139a69b8497fa9bd90be50eb6cf650876c9230dc348cf"
       }
@@ -65,6 +65,7 @@
     "TVS/fuse energy, magnetic diode leakage/drop/thermal/hot-plug review",
     "True courtyard/assembly review and remaining routing",
     "Screen price/availability, final battery specification, complete China prices and accessories",
-    "Final stackup/USB 90ohm, breakaway panel, full firmware, EDA conversion, factory files and orders"
+    "Final stackup/USB 90ohm, breakaway panel, full firmware, EDA conversion, factory files and orders",
+    "Deskpet MSP2807 documented VCC minimum 3.3V but J5 currently on nominal 3.17V; fix rail/module selection and voltage corners before release"
   ]
 }

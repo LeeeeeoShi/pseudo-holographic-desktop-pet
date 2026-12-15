@@ -1,7 +1,3 @@
-Found 59 violations
-Found 94 unconnected items
-Found 0 schematic parity issues
-Saved DRC Report to hardware/cost-rebuild-v5/checks/mainboard/packaged-drc.json
 Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 19: invalid attribute 'xsi:nil'
 Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 20: invalid constant used :
 Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/48-guessfamily.conf", line 23: invalid constant used : monospace
@@ -47,3 +43,7 @@ Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/49-sansserif.conf", line 18:
 Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/49-sansserif.conf", line 26: invalid constant used : monospace
 Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/49-sansserif.conf", line 34: invalid constant used : emoji
 Fontconfig warning: "/opt/homebrew/etc/fonts/conf.d/49-sansserif.conf", line 42: invalid constant used : math
+Found 59 violations
+Found 98 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to checks/mainboard/packaged-drc.json

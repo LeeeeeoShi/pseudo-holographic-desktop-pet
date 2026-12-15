@@ -1112,7 +1112,6 @@
       "footprint": "R0603",
       "values": [
         "10k",
-        "100k",
         "10k 1%"
       ],
       "refs": {
@@ -1133,6 +1132,7 @@
           "R79",
           "R80",
           "R85",
+          "R91",
           "R101",
           "R102"
         ],
@@ -1156,15 +1156,16 @@
           "R79",
           "R80",
           "R85",
+          "R91",
           "R100",
           "R101",
           "R102"
         ]
       },
       "qty": {
-        "badge": 18,
+        "badge": 19,
         "dock": 0,
-        "deskpet": 21
+        "deskpet": 22
       },
       "purchase": true,
       "tiers_cny_reference": [
@@ -1260,45 +1261,25 @@
     },
     {
       "id": "P023",
-      "mpn": "0603WAF1003T5E",
-      "lcsc": "C25803",
+      "mpn": "0603WAF4701T5E",
+      "lcsc": "C23162",
       "footprint": "R0603",
       "values": [
-        "4.7k 1%",
-        "100k"
+        "4.7k 1%"
       ],
       "refs": {
         "badge": [
-          "R15",
-          "R33",
-          "R35",
-          "R36",
-          "R72",
-          "R82",
-          "R83",
-          "R84",
-          "R86",
-          "R87",
-          "R88"
+          "R15"
         ],
         "dock": [],
         "deskpet": [
-          "R15",
-          "R34",
-          "R36",
-          "R72",
-          "R82",
-          "R83",
-          "R84",
-          "R86",
-          "R87",
-          "R88"
+          "R15"
         ]
       },
       "qty": {
-        "badge": 11,
+        "badge": 1,
         "dock": 0,
-        "deskpet": 10
+        "deskpet": 1
       },
       "purchase": true,
       "tiers_cny_reference": [],
@@ -1308,7 +1289,7 @@
       "stock_status": "未复核当前库存",
       "price_status": "待核价",
       "source": "LCSC国际站API 2026-12-15 USD×7.2",
-      "url": "https://www.lcsc.com/product-detail/C25803.html",
+      "url": "https://www.lcsc.com/product-detail/C23162.html",
       "note": "4.7k I2C上拉"
     },
     {
@@ -1622,6 +1603,78 @@
     },
     {
       "id": "P031",
+      "mpn": "0603WAF1003T5E",
+      "lcsc": "C25803",
+      "footprint": "R0603",
+      "values": [
+        "100k"
+      ],
+      "refs": {
+        "badge": [
+          "R33",
+          "R35",
+          "R36",
+          "R72",
+          "R82",
+          "R83",
+          "R84",
+          "R86",
+          "R87",
+          "R88"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R34",
+          "R36",
+          "R72",
+          "R82",
+          "R83",
+          "R84",
+          "R86",
+          "R87",
+          "R88",
+          "R92"
+        ]
+      },
+      "qty": {
+        "badge": 10,
+        "dock": 0,
+        "deskpet": 10
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          100,
+          0.0144
+        ],
+        [
+          1000,
+          0.0115
+        ],
+        [
+          5000,
+          0.0101
+        ],
+        [
+          10000,
+          0.0086
+        ],
+        [
+          50000,
+          0.0079
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": 8905900,
+      "stock_status": "未复核当前库存",
+      "price_status": "历史汇率折算参考，非人民币现价",
+      "source": "LCSC国际站API 2026-12-15 USD×7.2",
+      "url": "https://www.lcsc.com/product-detail/C25803.html",
+      "note": "100k ±1%"
+    },
+    {
+      "id": "P032",
       "mpn": "RC0603FR-07100RL",
       "lcsc": "C105588",
       "footprint": "R0603",
@@ -1673,7 +1726,7 @@
       "note": "100R"
     },
     {
-      "id": "P032",
+      "id": "P033",
       "mpn": "RC0603FR-071R8L",
       "lcsc": "C245933",
       "footprint": "R0603",
@@ -1729,7 +1782,7 @@
       "note": "1.8R 背光采样"
     },
     {
-      "id": "P033",
+      "id": "P034",
       "mpn": "22k 1%",
       "lcsc": "",
       "footprint": "R0603",
@@ -1762,7 +1815,7 @@
       "note": ""
     },
     {
-      "id": "P034",
+      "id": "P035",
       "mpn": "39k 1%",
       "lcsc": "",
       "footprint": "R0603",
@@ -1795,7 +1848,7 @@
       "note": ""
     },
     {
-      "id": "P035",
+      "id": "P036",
       "mpn": "EVQP7J01P",
       "lcsc": "C2828254",
       "footprint": "EVQ",
@@ -1856,7 +1909,7 @@
       "note": "侧按/功能键"
     },
     {
-      "id": "P036",
+      "id": "P037",
       "mpn": "PCB焊盘，不单独采购",
       "lcsc": "",
       "footprint": "TEST1",
@@ -1900,7 +1953,7 @@
       "note": "磁铁、弹簧针等另列，不与裸焊盘重复采购"
     },
     {
-      "id": "P037",
+      "id": "P038",
       "mpn": "ESP32-WROVER-E-N16R8",
       "lcsc": "C529589",
       "footprint": "WROVER_E",
@@ -1950,7 +2003,7 @@
       "note": "经典蓝牙A2DP+8MB PSRAM；历史CNY 10+¥31.78，国际站折¥37.9偏保守"
     },
     {
-      "id": "P038",
+      "id": "P039",
       "mpn": "USBLC6-2SC6",
       "lcsc": "C7519",
       "footprint": "SOT23-6",
@@ -2008,7 +2061,7 @@
       "note": "USB ESD，VBUS脚改接VDD_3V17"
     },
     {
-      "id": "P039",
+      "id": "P040",
       "mpn": "MX5050S3028A2",
       "lcsc": "C51892073",
       "footprint": "SOIC8_39",
@@ -2066,7 +2119,7 @@
       "note": "双路理想二极管OR，4-24V，30V瞬态"
     },
     {
-      "id": "P040",
+      "id": "P041",
       "mpn": "BQ24073RGTR",
       "lcsc": "C15220",
       "footprint": "BQ24073",
@@ -2116,7 +2169,7 @@
       "note": "双输入OR后充电/电源路径，USB500固定限流；立创现货5155，10+¥9.06/30+¥8.02（淘宝旧观察¥3.86，明显更低但需验真，未按淘宝价计）"
     },
     {
-      "id": "P041",
+      "id": "P042",
       "mpn": "TPS63802DLAR",
       "lcsc": "C2845237",
       "footprint": "TPS63802",
@@ -2174,7 +2227,7 @@
       "note": "3.3V升降压 2A"
     },
     {
-      "id": "P042",
+      "id": "P043",
       "mpn": "QMI8658C",
       "lcsc": "C2842151",
       "footprint": "IMU",
@@ -2220,7 +2273,7 @@
       "note": "六轴IMU QST；国际站库存0(需国内核现货)，30+ USD0.9822×7.2≈¥7.07；LSM6DS3TR-C(C967633 历史¥8.06)为替代"
     },
     {
-      "id": "P043",
+      "id": "P044",
       "mpn": "TLV75528PDBVR",
       "lcsc": "C2868951",
       "footprint": "SOT23-5",
@@ -2276,7 +2329,7 @@
       "note": "2.8V LDO供屏；国际站库存0，历史代购¥2.40"
     },
     {
-      "id": "P044",
+      "id": "P045",
       "mpn": "TLV9001IDBVR",
       "lcsc": "C398363",
       "footprint": "SOT23-5",
@@ -2332,7 +2385,7 @@
       "note": "吧唧背光采样运放"
     },
     {
-      "id": "P045",
+      "id": "P046",
       "mpn": "P14C3ND",
       "lcsc": "C7465129",
       "footprint": "DFN8_2x2_EP",
@@ -2414,7 +2467,7 @@
       }
     },
     {
-      "id": "P046",
+      "id": "P047",
       "mpn": "TLV7032DDFR",
       "lcsc": "C2871498",
       "footprint": "TSOT23_8",
@@ -2455,7 +2508,7 @@
       }
     },
     {
-      "id": "P047",
+      "id": "P048",
       "mpn": "CH343K",
       "lcsc": "C5832295",
       "footprint": "SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm",
@@ -2513,7 +2566,7 @@
       "note": "USB-UART桥，改3.3V供电(U15)"
     },
     {
-      "id": "P048",
+      "id": "P049",
       "mpn": "CPG-05-TH-B",
       "lcsc": "待确认",
       "footprint": "POGO_CPG05",
@@ -2546,7 +2599,7 @@
       "note": "底座弹簧针×3(3mm间距仅2有效针)；需询价/替代料"
     },
     {
-      "id": "P049",
+      "id": "P050",
       "mpn": "PCB焊盘，不单独采购",
       "lcsc": "",
       "footprint": "MAG2",
@@ -2582,7 +2635,7 @@
       "note": "磁铁、弹簧针等另列，不与裸焊盘重复采购"
     },
     {
-      "id": "P050",
+      "id": "P051",
       "mpn": "B9B-XH-A(LF)(SN)",
       "lcsc": "C157966",
       "footprint": "XH9",
@@ -2638,7 +2691,7 @@
       "note": "桌宠屏幕座"
     },
     {
-      "id": "P051",
+      "id": "P052",
       "mpn": "SM02B-GHS-TB(LF)(SN)",
       "lcsc": "C189893",
       "footprint": "GH2",
@@ -2694,7 +2747,7 @@
       "note": "桌宠扬声器座"
     },
     {
-      "id": "P052",
+      "id": "P053",
       "mpn": "VEML7700-TT",
       "lcsc": "C1850416",
       "footprint": "LIGHT",
@@ -2750,7 +2803,7 @@
       "note": "环境光传感器"
     },
     {
-      "id": "P053",
+      "id": "P054",
       "mpn": "DRV5032AJDBZR",
       "lcsc": "C266120",
       "footprint": "SOT23",
@@ -2806,7 +2859,7 @@
       "note": "霍尔底座检测"
     },
     {
-      "id": "P054",
+      "id": "P055",
       "mpn": "SPH0655LM4H-1-8",
       "lcsc": "C22376158",
       "footprint": "MIC",
@@ -2862,7 +2915,7 @@
       "note": "PDM MEMS麦克风"
     },
     {
-      "id": "P055",
+      "id": "P056",
       "mpn": "MAX98357AETE+T",
       "lcsc": "C910544",
       "footprint": "AMP",
@@ -2918,7 +2971,7 @@
       "note": "I2S D类功放"
     },
     {
-      "id": "P056",
+      "id": "P057",
       "mpn": "XL9555",
       "lcsc": "C609791",
       "footprint": "TSSOP-24_4.4x7.8mm_P0.65mm",
@@ -3068,6 +3121,7 @@
       "R87",
       "R88",
       "R90",
+      "R91",
       "R101",
       "R102",
       "SW1",
@@ -3195,6 +3249,8 @@
       "R87",
       "R88",
       "R90",
+      "R91",
+      "R92",
       "R100",
       "R101",
       "R102",

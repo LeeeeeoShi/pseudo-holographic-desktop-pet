@@ -3078,6 +3078,133 @@
 		)
 		(embedded_fonts no)
 	)
+	(footprint "BoardParts:R0603"
+		(layer "F.Cu")
+		(uuid "3890a4ff-80df-4b4d-af89-f167da0a9f58")
+		(at 118.1 114)
+		(property "Reference" "R91"
+			(at 0 -1.05 0)
+			(layer "F.Fab")
+			(uuid "47aa3615-1c90-4d58-a29f-c104b331174a")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "10k 1%"
+			(at 0 1.1 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "936ae57d-c9be-433c-ba2f-a8bd070952cb")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f24b0d48-915c-406f-9434-b32a526cb0d8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a58519a1-a231-4ab1-bf69-c856cf111abb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bb5af880-7303-457d-a8a4-5392f3f26eb3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5b435ec6-8f66-46a1-bf90-ddb8e2559fd6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f850b07e-9193-412c-9258-bab8f7852af5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/1bbde841-0432-4dac-90c3-93d3ac9cee66")
+		(sheetfile "work.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.45 -0.7)
+			(end 1.45 0.7)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "38daedc7-1b82-4dd8-9338-82dabcbdc4d9")
+		)
+		(fp_rect
+			(start -0.8 -0.4)
+			(end 0.8 0.4)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "dfe83e63-c46a-4806-8b79-e1102bdf39a4")
+		)
+		(pad "1" smd rect
+			(at -0.8 0)
+			(size 0.8 0.9)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "EN2")
+			(uuid "1e53f17f-fc05-4d06-bd71-b4832d563aa3")
+		)
+		(pad "2" smd rect
+			(at 0.8 0)
+			(size 0.8 0.9)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "82829902-4bd4-4b16-a1c8-e69ebba5cfd9")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "BoardParts:C0603"
 		(layer "F.Cu")
 		(uuid "3a3de30a-d073-591f-bb45-47e9845e9851")
@@ -3708,6 +3835,133 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "BoardParts:R0603"
+		(layer "F.Cu")
+		(uuid "452fe191-f97f-4c43-8fa6-c5a005f45b4b")
+		(at 136.7 127.5)
+		(property "Reference" "R92"
+			(at 0 -1.05 0)
+			(layer "F.Fab")
+			(uuid "d8a8923b-a8ec-4afd-aa51-31f72dd9de80")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 0 1.1 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "57c45142-1c0c-4606-aae5-f48ccb6dc8c1")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e50128cc-9c5a-42cf-83d4-d2575109d719")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3d695310-4308-4751-8cea-ad3cd4b88d31")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "785c8c29-00f8-43e0-91ec-f33928e6b5b7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7297f232-584d-44e4-b674-e41504f31dff")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "cf89036d-5be3-41ce-8377-b0825073e726")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/fe1ba0ba-2d41-4b6a-99ba-46bb2ea6f185")
+		(sheetfile "work.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.45 -0.7)
+			(end 1.45 0.7)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "08f74ed2-b81d-4506-b9b1-c03d6bb29398")
+		)
+		(fp_rect
+			(start -0.8 -0.4)
+			(end 0.8 0.4)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "67ca5e05-05a0-4436-81bc-bb7544e5a918")
+		)
+		(pad "1" smd rect
+			(at -0.8 0)
+			(size 0.8 0.9)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "BACKLIGHT")
+			(uuid "e1c1f76a-dcf7-4a2e-b699-166ee695418b")
+		)
+		(pad "2" smd rect
+			(at 0.8 0)
+			(size 0.8 0.9)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "7ab5813b-c022-464f-af6f-e3ba1b89ef1a")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "BoardParts:C0603"
 		(layer "F.Cu")
@@ -7769,7 +8023,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k 1%"
 			(at 0 1.1 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7857,7 +8111,7 @@
 			(at -0.8 0)
 			(size 0.8 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "VSYS")
+			(net "CHG_IN")
 			(uuid "da8a46af-804b-5467-bac0-8da61e405cb6")
 		)
 		(pad "2" smd rect
@@ -12528,7 +12782,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C23162"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12540,7 +12794,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1003T5E"
+		(property "MPN" "0603WAF4701T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22985,6 +23239,46 @@
 		(uuid "fb585f07-0617-58e1-95d6-7da13a12ee31")
 	)
 	(segment
+		(start 122.25 87.425)
+		(end 124.4634 87.425)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "BACKLIGHT")
+		(uuid "2a02b57b-f80d-4ec5-9c8e-18e8d07c2dc2")
+	)
+	(segment
+		(start 124.4634 87.425)
+		(end 142.6014 105.563)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "BACKLIGHT")
+		(uuid "c4e17bac-a555-4683-91d5-8cbf302a5781")
+	)
+	(via
+		(at 142.6014 105.563)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "BACKLIGHT")
+		(uuid "01535b6b-5568-4b90-9c8e-4c32dd6b227d")
+	)
+	(segment
+		(start 142.6014 105.563)
+		(end 157.2 120.1616)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "BACKLIGHT")
+		(uuid "4a0d0802-92a0-4d5d-871e-5f208f03a845")
+	)
+	(segment
+		(start 157.2 120.1616)
+		(end 157.2 127)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "BACKLIGHT")
+		(uuid "bbd85e5a-ed51-4ddb-9bed-7b4ea5a00022")
+	)
+	(segment
 		(start 125.425 85.175)
 		(end 123.925 83.675)
 		(width 0.15)
@@ -26047,46 +26341,6 @@
 		(layer "In2.Cu")
 		(net "LCD_SCK")
 		(uuid "eb0ed87e-6851-4c01-979c-51f9124cbfd1")
-	)
-	(segment
-		(start 122.25 87.425)
-		(end 124.4634 87.425)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "BACKLIGHT")
-		(uuid "2a02b57b-f80d-4ec5-9c8e-18e8d07c2dc2")
-	)
-	(segment
-		(start 124.4634 87.425)
-		(end 142.6014 105.563)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "BACKLIGHT")
-		(uuid "c4e17bac-a555-4683-91d5-8cbf302a5781")
-	)
-	(via
-		(at 142.6014 105.563)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "BACKLIGHT")
-		(uuid "01535b6b-5568-4b90-9c8e-4c32dd6b227d")
-	)
-	(segment
-		(start 142.6014 105.563)
-		(end 157.2 120.1616)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "BACKLIGHT")
-		(uuid "4a0d0802-92a0-4d5d-871e-5f208f03a845")
-	)
-	(segment
-		(start 157.2 120.1616)
-		(end 157.2 127)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "BACKLIGHT")
-		(uuid "bbd85e5a-ed51-4ddb-9bed-7b4ea5a00022")
 	)
 	(segment
 		(start 144.0856 88.2189)
