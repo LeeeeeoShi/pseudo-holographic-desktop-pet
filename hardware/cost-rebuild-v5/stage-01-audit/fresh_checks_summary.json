@@ -1,0 +1,143 @@
+{
+  "V3_badge": {
+    "erc": {
+      "returncode": 0,
+      "seconds": 1.74,
+      "violations": 0
+    },
+    "netlist": {
+      "returncode": 0,
+      "seconds": 1.08
+    },
+    "drc": {
+      "returncode": 0,
+      "seconds": 2.75,
+      "errors": 0,
+      "warnings": 58,
+      "unconnected": 5,
+      "parity": 0,
+      "ignored": 0
+    }
+  },
+  "V3_deskpet": {
+    "erc": {
+      "returncode": 0,
+      "seconds": 1.74,
+      "violations": 0
+    },
+    "netlist": {
+      "returncode": 0,
+      "seconds": 1.1
+    },
+    "drc": {
+      "returncode": 0,
+      "seconds": 2.76,
+      "errors": 0,
+      "warnings": 34,
+      "unconnected": 0,
+      "parity": 0,
+      "ignored": 0
+    }
+  },
+  "V3_dock": {
+    "erc": {
+      "returncode": 0,
+      "seconds": 0.77,
+      "violations": 0
+    },
+    "netlist": {
+      "returncode": 0,
+      "seconds": 0.89
+    },
+    "drc": {
+      "returncode": 0,
+      "seconds": 1.59,
+      "errors": 0,
+      "warnings": 0,
+      "unconnected": 0,
+      "parity": 0,
+      "ignored": 0
+    }
+  },
+  "V4_badge": {
+    "erc": {
+      "returncode": 0,
+      "seconds": 0.86,
+      "violations": 0
+    },
+    "netlist": {
+      "returncode": 0,
+      "seconds": 0.96
+    },
+    "drc": {
+      "returncode": 0,
+      "seconds": 2.08,
+      "errors": 21,
+      "warnings": 60,
+      "unconnected": 39,
+      "parity": 86,
+      "ignored": 0
+    }
+  },
+  "V4_deskpet": {
+    "erc": {
+      "returncode": 0,
+      "seconds": 0.99,
+      "violations": 0
+    },
+    "netlist": {
+      "returncode": 0,
+      "seconds": 1.01
+    },
+    "drc": {
+      "returncode": 0,
+      "seconds": 2.11,
+      "errors": 10,
+      "warnings": 41,
+      "unconnected": 15,
+      "parity": 86,
+      "ignored": 0
+    }
+  },
+  "P0": {
+    "erc": {
+      "returncode": 0,
+      "seconds": 0.99,
+      "violations": 0
+    },
+    "netlist": {
+      "returncode": 0,
+      "seconds": 0.98
+    },
+    "drc": {
+      "returncode": 0,
+      "seconds": 2.34,
+      "errors": 0,
+      "warnings": 60,
+      "unconnected": 1,
+      "parity": 0,
+      "ignored": 0
+    }
+  },
+  "P1": {
+    "erc": {
+      "returncode": 0,
+      "seconds": 1.04,
+      "violations": 0
+    },
+    "netlist": {
+      "returncode": 0,
+      "seconds": 0.87
+    },
+    "drc": {
+      "returncode": 0,
+      "seconds": 1.7,
+      "errors": 0,
+      "warnings": 60,
+      "unconnected": 1,
+      "parity": 0,
+      "ignored": 0
+    }
+  },
+  "source_unchanged": true
+}

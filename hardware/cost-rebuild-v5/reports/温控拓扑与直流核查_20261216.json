@@ -1,0 +1,306 @@
+[
+  {
+    "product": "badge",
+    "netlist_topology_checks": "pass",
+    "resistors_ohm": {
+      "R15": 4700.0,
+      "R16": 8660.0,
+      "R18": 68100.0,
+      "R76": 22000.0,
+      "R77": 39000.0,
+      "R78": 10000.0,
+      "R79": 10000.0,
+      "R80": 10000.0,
+      "R83": 100000.0,
+      "R84": 100000.0,
+      "R85": 10000.0
+    },
+    "ICHG_mA": [
+      91.1211,
+      102.7714,
+      113.7238
+    ],
+    "TMR_resistor_min_max_ohm": [
+      67419.0,
+      68781.0
+    ],
+    "timer_h": [
+      6.7419,
+      9.08,
+      11.4635
+    ],
+    "trip_C_with_explicit_25mV_model": {
+      "hot": [
+        37.774,
+        43.611
+      ],
+      "cold": [
+        3.986,
+        7.807
+      ]
+    },
+    "CE_default_V_under_stress_assumption": [
+      2.106,
+      4.2309
+    ],
+    "logic_truth_table": [
+      {
+        "hot_ok": false,
+        "cold_ok": false,
+        "charge_enable": false
+      },
+      {
+        "hot_ok": false,
+        "cold_ok": true,
+        "charge_enable": false
+      },
+      {
+        "hot_ok": true,
+        "cold_ok": false,
+        "charge_enable": false
+      },
+      {
+        "hot_ok": true,
+        "cold_ok": true,
+        "charge_enable": true
+      }
+    ],
+    "fault_dc_model": [
+      {
+        "VSYS_V": 0,
+        "state": "NTC_short",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 0,
+        "state": "NTC_open",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 0,
+        "state": "25C_nominal",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 1,
+        "state": "NTC_short",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 1,
+        "state": "NTC_open",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 1,
+        "state": "25C_nominal",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 1.5,
+        "state": "NTC_short",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 1.5,
+        "state": "NTC_open",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 1.5,
+        "state": "25C_nominal",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 3,
+        "state": "NTC_short",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 3,
+        "state": "NTC_open",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 3,
+        "state": "25C_nominal",
+        "charge_enable_dc_model": true
+      },
+      {
+        "VSYS_V": 4.5,
+        "state": "NTC_short",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 4.5,
+        "state": "NTC_open",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 4.5,
+        "state": "25C_nominal",
+        "charge_enable_dc_model": true
+      }
+    ],
+    "mcu_mapping_unchanged": true,
+    "unverified": [
+      "Input bias maximum is not specified in chosen comparator table; 50nA allowance needs review/measurement",
+      "POR/transient and MOS off-state leakage under comparator VOL need circuit/bench validation",
+      "Final battery supplier R-T/current/charge curves not yet selected",
+      "Complete input OVP, reverse, USB current/bridge isolation, PCB sync, cost and all manufacturing checks remain incomplete"
+    ],
+    "approved_for_manufacture": false
+  },
+  {
+    "product": "deskpet",
+    "netlist_topology_checks": "pass",
+    "resistors_ohm": {
+      "R15": 4700.0,
+      "R16": 8660.0,
+      "R18": 68100.0,
+      "R76": 22000.0,
+      "R77": 39000.0,
+      "R78": 10000.0,
+      "R79": 10000.0,
+      "R80": 10000.0,
+      "R83": 100000.0,
+      "R84": 100000.0,
+      "R85": 10000.0
+    },
+    "ICHG_mA": [
+      91.1211,
+      102.7714,
+      113.7238
+    ],
+    "TMR_resistor_min_max_ohm": [
+      67419.0,
+      68781.0
+    ],
+    "timer_h": [
+      6.7419,
+      9.08,
+      11.4635
+    ],
+    "trip_C_with_explicit_25mV_model": {
+      "hot": [
+        37.774,
+        43.611
+      ],
+      "cold": [
+        3.986,
+        7.807
+      ]
+    },
+    "CE_default_V_under_stress_assumption": [
+      2.106,
+      4.2309
+    ],
+    "logic_truth_table": [
+      {
+        "hot_ok": false,
+        "cold_ok": false,
+        "charge_enable": false
+      },
+      {
+        "hot_ok": false,
+        "cold_ok": true,
+        "charge_enable": false
+      },
+      {
+        "hot_ok": true,
+        "cold_ok": false,
+        "charge_enable": false
+      },
+      {
+        "hot_ok": true,
+        "cold_ok": true,
+        "charge_enable": true
+      }
+    ],
+    "fault_dc_model": [
+      {
+        "VSYS_V": 0,
+        "state": "NTC_short",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 0,
+        "state": "NTC_open",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 0,
+        "state": "25C_nominal",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 1,
+        "state": "NTC_short",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 1,
+        "state": "NTC_open",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 1,
+        "state": "25C_nominal",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 1.5,
+        "state": "NTC_short",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 1.5,
+        "state": "NTC_open",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 1.5,
+        "state": "25C_nominal",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 3,
+        "state": "NTC_short",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 3,
+        "state": "NTC_open",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 3,
+        "state": "25C_nominal",
+        "charge_enable_dc_model": true
+      },
+      {
+        "VSYS_V": 4.5,
+        "state": "NTC_short",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 4.5,
+        "state": "NTC_open",
+        "charge_enable_dc_model": false
+      },
+      {
+        "VSYS_V": 4.5,
+        "state": "25C_nominal",
+        "charge_enable_dc_model": true
+      }
+    ],
+    "mcu_mapping_unchanged": true,
+    "unverified": [
+      "Input bias maximum is not specified in chosen comparator table; 50nA allowance needs review/measurement",
+      "POR/transient and MOS off-state leakage under comparator VOL need circuit/bench validation",
+      "Final battery supplier R-T/current/charge curves not yet selected",
+      "Complete input OVP, reverse, USB current/bridge isolation, PCB sync, cost and all manufacturing checks remain incomplete"
+    ],
+    "approved_for_manufacture": false
+  }
+]

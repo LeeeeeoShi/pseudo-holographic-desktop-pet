@@ -1,0 +1,236 @@
+[
+  {
+    "id": "A01",
+    "severity": "阻止出板",
+    "title": "V4图板未合流",
+    "finding": "两主板各86项parity；PCB仍为旧基线，不能用于制造。",
+    "evidence": "fresh_checks_summary.json",
+    "required_fix": "保留V3有效布线，在独立V5中按修正原理图同步；parity=0。",
+    "status": "待处理"
+  },
+  {
+    "id": "A02",
+    "severity": "电源必须修改",
+    "title": "USB整口限流计算漏支路",
+    "finding": "实际USB_5V含U15.2；U15/CH343支路在BQ的IN限流之外。500mA仅限制BQ IN，不是整口上限。",
+    "evidence": "V4_netlist: USB_5V / CHG_IN；v4_power_calc.py supply_budget",
+    "required_fix": "重构桥供电或增加覆盖所有支路的总输入控制，并核算器件静态与浪涌。",
+    "status": "待处理"
+  },
+  {
+    "id": "A03",
+    "severity": "电源必须修改",
+    "title": "未配置/挂起电流行为未实现",
+    "finding": "EN1固定上拉、EN2接地，只实现USB500；没有与主机状态/电源能力关联。JP断开也不会枚举。",
+    "evidence": "V4_netlist EN1；apply_power_v4.py",
+    "required_fix": "明确USB-C/传统USB供电能力检测、默认/挂起状态及硬件和固件控制，不假设插座能无条件提供500mA。",
+    "status": "待处理"
+  },
+  {
+    "id": "A04",
+    "severity": "电源必须修改",
+    "title": "磁吸共地反插仍可能外部短路",
+    "finding": "J2负极直接GND，正极MOS不能断开磁吸负极到USB地的路径；原报告亦承认。",
+    "evidence": "V4_netlist J2 / Q2；V4电源报告残余风险",
+    "required_fix": "在两触点/回流与结构上形成可证明的防反方案；检查USB同时连接、同源/异源及错位。",
+    "status": "待处理"
+  },
+  {
+    "id": "A05",
+    "severity": "电源必须修改",
+    "title": "断电USB桥输入仍受MCU驱动",
+    "finding": "U21.9直接接MCU UART_TX；桥供电仅USB有效时存在；没有USB独立检测与硬件隔离，软件未实现。",
+    "evidence": "V4_netlist UART_TX / BRIDGE_3V3",
+    "required_fix": "消除桥断电时数据/控制脚注入，包括MCU启动ROM阶段，不能仅在应用启动后拉低。",
+    "status": "待处理"
+  },
+  {
+    "id": "A06",
+    "severity": "计算及参数必须修改",
+    "title": "充电电流最坏角错误",
+    "finding": "脚本对所有K_ISET均除以R×1.01。正确8.66k±1%直流范围为91.12/102.77/113.72mA，不是91.1/101.8/111.5。",
+    "evidence": "scripts/v4_power_calc.py charger section",
+    "required_fix": "分别使用最大/标称/最小电阻计算，并重新核电芯与NTC；加入可独立复算的检查。",
+    "status": "待处理"
+  },
+  {
+    "id": "A07",
+    "severity": "参数必须修改",
+    "title": "TMR电阻越出资料范围",
+    "finding": "R18=72k±1%最坏72.72k，超过手册72k上限；脚本没有电阻容差检查。",
+    "evidence": "BQ24073 RevN recommended RTMR 18-72k；V4 R18",
+    "required_fix": "选择容差后仍在有效范围的阻值；根据实际电池充电曲线复核计时，不把t_min>6h当CC+CV证明。",
+    "status": "待处理"
+  },
+  {
+    "id": "A08",
+    "severity": "温控必须复核",
+    "title": "运放型号与计算依据不一致",
+    "finding": "原理图U14为TLV9002IDR；BOM采购MSKSEMI TLV9002IDR-MS。该厂资料1mV为典型，最大3mV，原温控脚本完全未计Vos/偏置/漂移。",
+    "evidence": "build_bom_v4.py U14；MSKSEMI TLV900x-MS资料",
+    "required_fix": "绑定真实厂家型号并计入保证极限；补输出摆幅、二极管压降和CE逻辑余量。",
+    "status": "待处理"
+  },
+  {
+    "id": "A09",
+    "severity": "温控必须修改",
+    "title": "温控失电默认态不能证明安全",
+    "finding": "内部TS被固定10k，CE经100k下拉默认使能；U14由3.3V供电。3.3V未建立/欠压/故障时不能凭ERC证明停充。",
+    "evidence": "V4_netlist R15 / TS_FIXED / U14.8",
+    "required_fix": "设计温控失电/NTC开短路的停充状态与恢复，并检查上电次序及滞回。",
+    "status": "待处理"
+  },
+  {
+    "id": "A10",
+    "severity": "过压尚未放行",
+    "title": "OVP全温与瞬态上界缺失",
+    "finding": "P14 5.82-6.18V为25°C表值；50ns仅典型，且测试CIN=CL=0pF。0.22V静态余量不是全工况保证。",
+    "evidence": "P14C3Nx Rev3.1 page4；V4计算",
+    "required_fix": "取得所需保证范围或改变耐压/保护设计；纳入输入斜率、实际电容、负载和恢复。",
+    "status": "待处理"
+  },
+  {
+    "id": "A11",
+    "severity": "保护尚未放行",
+    "title": "TVS/保险/MOS夹紧未协调",
+    "finding": "将脉冲钳位19.9V直接用于连续故障及低电流稳压管钳位，未计算持续故障能量、保险断开及实际VGS。",
+    "evidence": "v4_power_calc.py reverse_pfet",
+    "required_fix": "按已定义的输入故障范围复核持续与瞬态，不把200W脉冲额定当连续功耗。",
+    "status": "待处理"
+  },
+  {
+    "id": "A12",
+    "severity": "V3旧方案不可直接沿用",
+    "title": "反接控制脚分压建议被破坏",
+    "finding": "V3新上臂14.3k明显低于TI反接输入拉高电阻≥350k建议；原先已记录的反接/高压条件未解决。",
+    "evidence": "V3 R60/R64；TPS25947 RevC abs max note2",
+    "required_fix": "不把OV静态窗口改善视为整套保护通过；修正或随新电源替换。",
+    "status": "待处理"
+  },
+  {
+    "id": "A13",
+    "severity": "ERC覆盖不足",
+    "title": "新增IC引脚全部passive",
+    "finding": "新电源U12/U13/U3/U14/U15网表共37个相关引脚均passive或passive+NC，ERC不能发现供电缺驱动及输出冲突等。",
+    "evidence": "schtool.py make_box_lib；audit-netlist.xml",
+    "required_fix": "按真实功能修正符号类型，对CH343 3.3V模式单独处理，再跑ERC。",
+    "status": "待处理"
+  },
+  {
+    "id": "A14",
+    "severity": "封装待核",
+    "title": "P14额外EP连接未见明确依据",
+    "finding": "自制符号添加9号EP接GND，通用DFN8 EP0.8×1.6；手册引脚表只定义1-8，未在当前资料中确认EP网络及推荐焊盘。",
+    "evidence": "V4 BoardParts:DFN8_2x2_EP；P14 datasheet pin definitions",
+    "required_fix": "依据原厂封装/引脚说明确认EP功能和焊盘，不自行假设接地。",
+    "status": "待处理"
+  },
+  {
+    "id": "A15",
+    "severity": "制造/装配待修",
+    "title": "零DRC部分来自courtyard收缩或缺定义",
+    "finding": "两款规则、严重度和exclusions与原基线相同；但吧唧缩小多个外框，桌宠34个缺外框，未完成实体外形审查。",
+    "evidence": "native_inventory.json；V3报告阶段1",
+    "required_fix": "据实际器件本体、引脚、焊接余量补库级外框，逐一解决新暴露碰撞。",
+    "status": "待处理"
+  },
+  {
+    "id": "A16",
+    "severity": "工艺待修",
+    "title": "存在普通过孔落入焊盘",
+    "finding": "保守bbox检查在吧唧16处、桌宠6处命中，含既有及新增；J4.5/USBLC6等需逐项核实真实相交与焊接工艺。",
+    "evidence": "native_inventory.json via_in_pad",
+    "required_fix": "除经论证的特殊工艺外移出SMD焊盘；不能因DRC允许就默认无需塞孔/填孔。",
+    "status": "待处理"
+  },
+  {
+    "id": "A17",
+    "severity": "USB必须重布",
+    "title": "差分链路层/长度/孔数不对称",
+    "finding": "吧唧PORT_DP F层无孔，PORT_DM跨In2有2孔；桌宠PORT_DP/DM分别2/4孔，SERVICE也非成对布线，阻抗未核。",
+    "evidence": "native_inventory.json usb",
+    "required_fix": "按最终叠层整链路成对重布，检查分支、JP、ESD、过渡及参考地。",
+    "status": "待处理"
+  },
+  {
+    "id": "A18",
+    "severity": "信号布局需优化",
+    "title": "部分新线路绕行较长",
+    "finding": "桌宠PDM_DATA全网铜长145.97mm/9孔，CLK71.18mm/2孔；吧唧UART_TX112.55mm/3孔。总长含分支，不是端到端时延。",
+    "evidence": "native_inventory.json usb",
+    "required_fix": "结合实际频率/驱动/参考地复核；优先靠近相关器件重布，不能仅凭连通下结论。",
+    "status": "待处理"
+  },
+  {
+    "id": "A19",
+    "severity": "结构资料不一致",
+    "title": "磁吸间距报告3.0mm与PCB3.3mm不符",
+    "finding": "吧唧MAG6前三个实际焊盘中心为92.5/95.8/99.1mm，即3.3mm；结构/BOM写3.0mm。",
+    "evidence": "native_inventory.json J2；V4结构报告",
+    "required_fix": "以最终触点/弹簧针图纸统一PCB、底座、模型、BOM，并剔除不用的历史触点。",
+    "status": "待处理"
+  },
+  {
+    "id": "A20",
+    "severity": "结构未实施",
+    "title": "电池及后壳仅文档决定",
+    "finding": "模块厚度冲突未用更新模型解决；603040三线NTC带保护包无最终供应商SKU，容量与允许电流不能泛化。",
+    "evidence": "V4结构与电池报告",
+    "required_fix": "落实模型和真实可买电池规格，核对外形、线序、NTC曲线与温度/倍率。",
+    "status": "待处理"
+  },
+  {
+    "id": "A21",
+    "severity": "采购未完成",
+    "title": "国际站折算不是国内可买报价",
+    "finding": "多数价格为USD×7.2；来源记录中QMI/P14/TLV75528库存0，BOM仍标已核价折算，不等于可采购。",
+    "evidence": "bom_audit.json unavailable_rows",
+    "required_fix": "逐项核对中国立创/淘宝实际可买规格、数量、库存和运费；历史价格与折算价分开。",
+    "status": "待处理"
+  },
+  {
+    "id": "A22",
+    "severity": "Excel必须修正",
+    "title": "表头与金额口径不一致",
+    "finding": "费用汇总B/C表头为5台现金/20台单价，但数值分别为吧唧/桌宠单价；板级20台金额列实际仅p×单台用量。",
+    "evidence": "build_workbook.py board_sheet / summary；bom_audit.json",
+    "required_fix": "正确区分产品、场景、单台与批量金额并用公式关联；修正后独立复算。",
+    "status": "待处理"
+  },
+  {
+    "id": "A23",
+    "severity": "Excel必须修正",
+    "title": "静态快照无计算关联和采购链接",
+    "finding": "两份工作簿公式数均0、原生链接数0；价格改动不会自动更新汇总。V4图外两款共用材料的5/20台金额只乘5/20，未体现两款各5/20。",
+    "evidence": "bom_audit.json workbooks；build_workbook.py items",
+    "required_fix": "建立可追溯输入和公式；图外共同材料分别列产品需求；加入真实采购链接及未知项提示。",
+    "status": "待处理"
+  },
+  {
+    "id": "A24",
+    "severity": "交付尚未完成",
+    "title": "固件/拼板/EDA/制造/订单未闭环",
+    "finding": "完整产品固件、真实音源、最终结构、拼板、EDA转换、制造包和新版订单均未完成。",
+    "evidence": "最新交接文档；目录与报告",
+    "required_fix": "按计划继续；首板测试不提前标通过；不付款/不取消旧单。",
+    "status": "待处理"
+  },
+  {
+    "id": "A25",
+    "severity": "文档必须更正",
+    "title": "新交接V4错误级计数与JSON不符",
+    "finding": "81/51是违规总数；错误级实际21/10，parity另各86。P0警告复跑60。",
+    "evidence": "fresh_checks_summary.json",
+    "required_fix": "统一errors/warnings/unconnected/parity分列，不能混为一个错误数。",
+    "status": "待处理"
+  },
+  {
+    "id": "A26",
+    "severity": "测试计划必须更正",
+    "title": "首板测试电压/NTC及断言不严谨",
+    "finding": "慢扫4.5→5.5V无法触发5.82–6.18V门限；定时写略；NTC部分温度阻值与B3435近似不一致，整口≤500断言也需改。",
+    "evidence": "V4结构与首板测试清单",
+    "required_fix": "按修正设计给出测试输入、量测点、限流、期望范围与停止条件。",
+    "status": "待处理"
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-16",
+  "stage_01_review": "completed; findings recorded, not fabrication approval",
+  "stage_02_power": "in progress; not approved",
+  "requirements": {
+    "batteryless_USB_flashing": true,
+    "pay": false,
+    "cancel_existing_orders": false,
+    "submit_old_P3": false,
+    "mainboards_separate": true,
+    "badge_4layer_mm": 1.0,
+    "deskpet_4layer_mm": 1.6
+  },
+  "current_checks": {
+    "badge": {
+      "ERC": 0,
+      "DRC_geometry_errors": 0,
+      "DRC_warnings": 95,
+      "unconnected": 108,
+      "schematic_parity": 0,
+      "warning_types": {
+        "track_dangling": 21,
+        "via_dangling": 4,
+        "track_not_centered_on_via": 3,
+        "missing_courtyard": 32,
+        "silk_edge_clearance": 3,
+        "silk_overlap": 7,
+        "silk_over_copper": 25
+      },
+      "active_sha256": {
+        "work.kicad_sch": "e8a2b7fcd0da89c034f2b1192d267a4e9996202c17efdfb88ad82995772171b3",
+        "work.kicad_pcb": "98fb5b0cc128f94e4e74ea2fab7a41ff296a794a7749285ed5b0da18fd8e2ad3",
+        "work.kicad_pro": "3714b2b766b10f24e673c4debe6ef0a67d64fe11639fc825a9cd081d75a45c51",
+        "BoardParts.kicad_sym": "2ca816b01e79d5d2b83fe4d9d583673bf9c72d9b7c898e5e292642969d2adcdd"
+      }
+    },
+    "deskpet": {
+      "ERC": 0,
+      "DRC_geometry_errors": 0,
+      "DRC_warnings": 59,
+      "unconnected": 94,
+      "schematic_parity": 0,
+      "warning_types": {
+        "track_dangling": 11,
+        "via_dangling": 4,
+        "track_not_centered_on_via": 1,
+        "missing_courtyard": 37,
+        "silk_overlap": 2,
+        "silk_over_copper": 4
+      },
+      "active_sha256": {
+        "work.kicad_sch": "80f66bab365fe10a9e1011a1d15c9a4835ef5768e7c537aeb952a011fbd8f1bd",
+        "work.kicad_pcb": "66622c19b385a8c7f526d615a7b512b65ee1a10be8da180c2af6fa09adf67377",
+        "work.kicad_pro": "3714b2b766b10f24e673c4debe6ef0a67d64fe11639fc825a9cd081d75a45c51",
+        "BoardParts.kicad_sym": "e490a70544ba0e6f1f5139a69b8497fa9bd90be50eb6cf650876c9230dc348cf"
+      }
+    }
+  },
+  "upstream_source_hashes_unchanged": true,
+  "upstream_fingerprint_count": 19,
+  "manufacturing_release": false,
+  "blocking_items": [
+    "USB unconfigured/suspend input-current policy and batteryless startup not closed",
+    "P14 exact exposed-pad geometry/electrical connection and OVP full-temperature/transient review",
+    "TVS/fuse energy, magnetic diode leakage/drop/thermal/hot-plug review",
+    "True courtyard/assembly review and remaining routing",
+    "Screen price/availability, final battery specification, complete China prices and accessories",
+    "Final stackup/USB 90ohm, breakaway panel, full firmware, EDA conversion, factory files and orders"
+  ]
+}
