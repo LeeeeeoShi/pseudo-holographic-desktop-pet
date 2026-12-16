@@ -1,0 +1,526 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T06:41:42",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "work.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint TP2",
+                    "pos": {
+                        "x": 109.0,
+                        "y": 129.0
+                    },
+                    "uuid": "1bdab156-0c95-5928-a659-b99e95e48644"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint H4",
+                    "pos": {
+                        "x": 158.5,
+                        "y": 159.5
+                    },
+                    "uuid": "1f39acb4-8653-5656-9fc2-776fd7035468"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint D3",
+                    "pos": {
+                        "x": 121.8,
+                        "y": 160.75
+                    },
+                    "uuid": "24d88600-b243-5b1a-bee5-974c09dd0d1f"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 106.0,
+                        "y": 132.0
+                    },
+                    "uuid": "2677c444-97ca-5ca3-881e-357e6feb026b"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint U7",
+                    "pos": {
+                        "x": 155.9,
+                        "y": 151.9
+                    },
+                    "uuid": "2c55dc98-6004-5faa-9a2a-06491d8e186e"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint JP2",
+                    "pos": {
+                        "x": 114.5,
+                        "y": 111.1
+                    },
+                    "uuid": "2e2e526d-c6b0-5490-b646-6da07e59379c"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint Q101",
+                    "pos": {
+                        "x": 108.0,
+                        "y": 93.5
+                    },
+                    "uuid": "2ebc3399-4ae1-482b-be50-3c333ef1a4b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint U6",
+                    "pos": {
+                        "x": 140.8,
+                        "y": 115.7
+                    },
+                    "uuid": "4a58eba1-df86-5866-b5b5-5a0fe4b2e3e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint D6",
+                    "pos": {
+                        "x": 130.0,
+                        "y": 147.0
+                    },
+                    "uuid": "4f9c22a1-ef59-48f3-bdaf-b9f078a7cb99"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint U8",
+                    "pos": {
+                        "x": 146.1,
+                        "y": 146.3
+                    },
+                    "uuid": "511a2d70-f1fe-59fa-9065-c5823dd5de89"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint U10",
+                    "pos": {
+                        "x": 153.0,
+                        "y": 113.5
+                    },
+                    "uuid": "5c0e0e25-5888-5f15-85c6-424603998898"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint TP3",
+                    "pos": {
+                        "x": 111.0,
+                        "y": 129.0
+                    },
+                    "uuid": "5d1d0e4c-c2e5-5fc0-9ec0-703bff7f67c2"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint Q6",
+                    "pos": {
+                        "x": 115.5,
+                        "y": 91.0
+                    },
+                    "uuid": "5fe39366-fafe-46eb-9ee5-4d54c7a5643b"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 105.05,
+                        "y": 117.7
+                    },
+                    "uuid": "64f2401e-08d3-54df-8c9b-7be1c23835ce"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint U5",
+                    "pos": {
+                        "x": 118.7,
+                        "y": 101.5
+                    },
+                    "uuid": "6e4e296e-f536-5766-83bc-4c028ce2630e"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint H1",
+                    "pos": {
+                        "x": 103.5,
+                        "y": 78.5
+                    },
+                    "uuid": "83e62351-bc0e-5462-89de-66385a1a4b3a"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint H3",
+                    "pos": {
+                        "x": 103.5,
+                        "y": 159.5
+                    },
+                    "uuid": "869b369d-2d57-563f-831a-ad7a334a0918"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 111.1,
+                        "y": 110.0
+                    },
+                    "uuid": "9023840b-3207-533e-b6ca-e5fe1d9cf577"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint Q2",
+                    "pos": {
+                        "x": 130.0,
+                        "y": 142.5
+                    },
+                    "uuid": "91eec676-347f-4bce-a0fc-5700c6c117ba"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint J4",
+                    "pos": {
+                        "x": 149.0,
+                        "y": 104.0
+                    },
+                    "uuid": "95fa5248-59d7-59d5-a692-351fb6fed1ed"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint TP1",
+                    "pos": {
+                        "x": 149.0,
+                        "y": 94.0
+                    },
+                    "uuid": "9be32c13-b846-5547-abba-49a9f8260451"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint H2",
+                    "pos": {
+                        "x": 158.5,
+                        "y": 78.5
+                    },
+                    "uuid": "a0c5ebc0-63b0-514c-b632-cfa735ad6e90"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 139.7,
+                        "y": 127.0
+                    },
+                    "uuid": "a4038365-9048-53c5-8690-b3a54d41cbe8"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint J6",
+                    "pos": {
+                        "x": 158.75,
+                        "y": 113.15
+                    },
+                    "uuid": "a6ceca99-120b-5f51-b32c-a5b1b435ed94"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint U9",
+                    "pos": {
+                        "x": 107.8,
+                        "y": 151.0
+                    },
+                    "uuid": "b4ccc4af-d793-5997-8dcd-5c2bcdbe36dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint Q4",
+                    "pos": {
+                        "x": 118.0,
+                        "y": 140.5
+                    },
+                    "uuid": "c4f8d487-99ec-4a16-80e4-b6b54c5ef3e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 103.5,
+                        "y": 110.0
+                    },
+                    "uuid": "c6bba36a-05aa-5bb9-a995-e43c52dfe631"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint Q3",
+                    "pos": {
+                        "x": 114.5,
+                        "y": 140.0
+                    },
+                    "uuid": "c7a0c567-96ee-4c0d-9311-76246c36999b"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint Q5",
+                    "pos": {
+                        "x": 115.5,
+                        "y": 87.5
+                    },
+                    "uuid": "ce692180-9ee4-486b-95c5-b4f89c134340"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint JP1",
+                    "pos": {
+                        "x": 114.5,
+                        "y": 108.9
+                    },
+                    "uuid": "d9a80480-38fe-5408-992a-edeb569dd334"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint D2",
+                    "pos": {
+                        "x": 136.8,
+                        "y": 142.45
+                    },
+                    "uuid": "ddd7614e-bee6-5e57-b501-ed86c8bc612e"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint Q102",
+                    "pos": {
+                        "x": 102.5,
+                        "y": 96.0
+                    },
+                    "uuid": "e405be18-b8c3-458e-be93-8d57a4ec4a39"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint U4",
+                    "pos": {
+                        "x": 115.0,
+                        "y": 132.0
+                    },
+                    "uuid": "fb911bef-f67d-5ffe-b6ad-f8421887316d"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 129.5,
+                        "y": 146.3
+                    },
+                    "uuid": "b04c3942-f7cb-5f96-8b37-5ca109b8a0b4"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        }
+    ]
+}
