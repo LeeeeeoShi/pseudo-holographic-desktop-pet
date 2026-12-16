@@ -8,4 +8,5 @@
   (pad "1" smd rect (at -1.8 -0.72 0) (size 1.4 1.05) (layers "F.Cu" "F.Mask" "F.Paste") (tstamp 1af6127e-151a-51e1-8176-336df1e2243a))
   (pad "2" smd rect (at 1.8 0.72 0) (size 1.4 1.05) (layers "F.Cu" "F.Mask" "F.Paste") (tstamp edeaaf3e-c317-549c-a50c-43e9cc8ce95f))
   (pad "2" smd rect (at -1.8 0.72 0) (size 1.4 1.05) (layers "F.Cu" "F.Mask" "F.Paste") (tstamp b688d5d0-fc06-5fea-a486-6e04a2ac56ed))
+  (fp_rect (start -2.75 -1.7) (end 2.75 1.7) (layer "F.CrtYd") (width 0.05) (fill none))
 )

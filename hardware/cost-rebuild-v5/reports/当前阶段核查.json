@@ -2,48 +2,17 @@
   "badge": {
     "ERC": 0,
     "DRC_errors": 0,
-    "opens": 6,
+    "opens": 0,
     "parity": 0,
     "warnings": {
-      "track_dangling": 2,
-      "via_dangling": 1,
-      "track_not_centered_on_via": 8,
-      "missing_courtyard": 32,
-      "silk_edge_clearance": 3,
-      "silk_overlap": 5,
-      "silk_over_copper": 24
+      "missing_courtyard": 32
     },
-    "open_pairs": [
-      [
-        "Track [DOCK_FUSED] on F.Cu, length 0.6364 mm",
-        "Pad 1 [DOCK_FUSED] of C52 on F.Cu"
-      ],
-      [
-        "Pad 11 [SDA] of U1 on B.Cu",
-        "Track [SDA] on F.Cu, length 0.6517 mm"
-      ],
-      [
-        "Pad 2 [INPUT_OK_N] of R19 on F.Cu",
-        "Pad 7 [INPUT_OK_N] of U4 on F.Cu"
-      ],
-      [
-        "Track [INPUT_OK_N] on B.Cu, length 2.9500 mm",
-        "Pad 7 [INPUT_OK_N] of U4 on F.Cu"
-      ],
-      [
-        "Track [EN] on B.Cu, length 0.4031 mm",
-        "Pad 5 [EN] of J4 on F.Cu"
-      ],
-      [
-        "Pad 4 [BRIDGE_3V3] of U21 on B.Cu",
-        "Track [BRIDGE_3V3] on B.Cu, length 1.7000 mm"
-      ]
-    ],
+    "open_pairs": [],
     "netlist_refs": 116,
     "sha256": {
-      "work.kicad_sch": "7e0c004403cf56df5340688ae9a18b330f8288ee10316e175eabbc46b61e1bac",
+      "work.kicad_sch": "04c43a6d14550790cfab9814637ecc133dc37872a58148a59cc63e7b34931adb",
       "work.kicad_pro": "3714b2b766b10f24e673c4debe6ef0a67d64fe11639fc825a9cd081d75a45c51",
-      "work.kicad_pcb": "0014f737f7941147f4d64d0103f8da6fb2a1e99607b7e4198a3a8f1704c2ebe0"
+      "work.kicad_pcb": "3c4eeb3e63d487cd42d520e37ef1cc8b3b7699d73cab0a43bcf04135de4a486f"
     },
     "release": false
   },
@@ -56,9 +25,9 @@
     "open_pairs": [],
     "netlist_refs": 9,
     "sha256": {
-      "work.kicad_sch": "e88cbfafe8bd2d0dbc5c096434e90c9894382dce2649749858e2b75a17b2f4e7",
+      "work.kicad_sch": "0b5ff72c4fd2be336da5ed11c5c71fed8fd5ccb22d55f0c70389ab5c18b03876",
       "work.kicad_pro": "a2dd0b015742d37fc2200d0fbda4ffb110632eda5057273418871262c6be5316",
-      "work.kicad_pcb": "daf99eff2ba07121ef631c918ecb97fc31903ced7e6e39f2b9aad8de02a03d20"
+      "work.kicad_pcb": "3449e80d0cba26e71382a8619ce58ddb993d12ab18dbb862883602ffdc8b822c"
     },
     "release": false
   },
@@ -68,18 +37,15 @@
     "opens": 0,
     "parity": 0,
     "warnings": {
-      "track_not_centered_on_via": 2,
-      "missing_courtyard": 37,
-      "silk_overlap": 2,
-      "silk_over_copper": 6
+      "missing_courtyard": 34
     },
     "open_pairs": [],
     "netlist_refs": 133,
     "sha256": {
-      "work.kicad_sch": "7ed810e8bbb0b913a1fb1e674bedfe3f61e73131ed4e69794e37e42751ee6082",
+      "work.kicad_sch": "89a060ce71422ac83f7e284604a2077c4c710c2cb4922397aadbb3e9925473fb",
       "work.kicad_pro": "3714b2b766b10f24e673c4debe6ef0a67d64fe11639fc825a9cd081d75a45c51",
       "work.kicad_dru": "4755aaddb3419527ad6e7561dc42192ecb240a8a572acab2a9716a118a688fab",
-      "work.kicad_pcb": "a1bdc439a29f7629d467226e772362db73e9d756df822b31564a2350cf2e53fa"
+      "work.kicad_pcb": "c8ec9fb80390c4a10838ac7297f0ac46117f206338a094bb50f4d70a65aeff74"
     },
     "release": false
   }

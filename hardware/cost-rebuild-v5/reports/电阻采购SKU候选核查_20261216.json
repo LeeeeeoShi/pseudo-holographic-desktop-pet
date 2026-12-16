@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-16",
+  "scope": "V5 schematic resistor values; source BOM remains unchanged until candidate stock and cart pricing are confirmed",
+  "status": "candidate only, not procurement release",
+  "candidates": [
+    {
+      "value": "4.42kΩ ±1%",
+      "footprint": "0603",
+      "refs": {"badge": ["R17"], "deskpet": ["R17"]},
+      "total_units": 2,
+      "candidate_mpn": "RCA034K42FLF",
+      "lcsc": "C22356383",
+      "electrical": {"power_mW": 100, "tolerance_percent": 1, "working_voltage_V": 75, "tcr_ppm_per_C": 100},
+      "price_observation_cny": {"100_plus": 0.0077, "1000_plus": 0.0059},
+      "stock_observation": {"quantity": 2600, "minimum_order": 100, "source_checked": "LCSC page search snapshot"},
+      "source": "https://item.szlcsc.com/23789827.html",
+      "decision": "parameter-matched candidate; confirm current domestic cart stock and price"
+    },
+    {
+      "value": "68.1kΩ ±1%",
+      "footprint": "0603",
+      "refs": {"badge": ["R18", "R96"], "deskpet": ["R18", "R96"]},
+      "total_units": 4,
+      "candidate_mpn": "FRC0603F6812TS",
+      "lcsc": "C2933251",
+      "electrical": {"power_mW": 100, "tolerance_percent": 1, "working_voltage_V": 75, "tcr_ppm_per_C": 100},
+      "price_observation_cny": {"public_page_starting_price": 0.0058},
+      "stock_observation": {"conflict": [100, 310000], "source_checked": "LCSC image/search pages report materially different inventory"},
+      "source": "https://www.lcsc.com/product-detail/C2933251.html",
+      "decision": "parameter-matched candidate; unresolved inventory conflict, do not mark as available"
+    },
+    {
+      "value": "22kΩ ±1%",
+      "footprint": "0603",
+      "refs": {"badge": ["R76"], "deskpet": ["R76"]},
+      "total_units": 2,
+      "candidate_mpn": "RI0603L2202FT",
+      "lcsc": "C55585279",
+      "electrical": {"power_mW": 100, "tolerance_percent": 1, "working_voltage_V": 75, "tcr_ppm_per_C": 100},
+      "price_observation_cny": {"100_plus_original": 0.0154, "100_plus_discount": 0.01463, "1000_plus_original": 0.0116, "1000_plus_discount": 0.01102},
+      "stock_observation": {"quantity": 13600, "minimum_order": 100, "source_checked": "LCSC page search snapshot"},
+      "source": "https://item.szlcsc.com/59652367.html",
+      "decision": "parameter-matched candidate; verify stock and cart price"
+    },
+    {
+      "value": "39kΩ ±1%",
+      "footprint": "0603",
+      "refs": {"badge": ["R77"], "deskpet": ["R77"]},
+      "total_units": 2,
+      "candidate_mpn": "RMS06FT3902",
+      "lcsc": "C912112",
+      "electrical": {"power_mW": 100, "tolerance_percent": 1, "working_voltage_V": 50, "tcr_ppm_per_C": 100},
+      "price_observation_cny": {"100_plus": 0.0135, "1000_plus": 0.0102},
+      "stock_observation": {"quantity": 900, "minimum_order": 100, "source_checked": "LCSC page search snapshot"},
+      "source": "https://item.szlcsc.com/982123.html",
+      "decision": "parameter-matched candidate; verify stock and cart price"
+    }
+  ],
+  "unresolved": [
+    {
+      "value": "8.66kΩ ±1%",
+      "footprint": "0603",
+      "refs": {"badge": ["R16"], "deskpet": ["R16"]},
+      "total_units": 2,
+      "status": "exact candidate SKU, stock, and price not confirmed"
+    },
+    {
+      "value": "220kΩ ±1%",
+      "footprint": "0603",
+      "refs": {"badge": ["R21", "R22"], "deskpet": ["R21", "R22"]},
+      "total_units": 4,
+      "status": "exact candidate SKU, stock, and price not confirmed"
+    }
+  ],
+  "manufacturing_release": false
+}

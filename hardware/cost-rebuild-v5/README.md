@@ -2,15 +2,15 @@
 
 **尚未放行，禁止下单。** 两款使用独立主板。此处保留本产品的可编辑 KiCad 工程以及两款的合并采购核算。
 
-[主板工程](candidate/mainboard/work.kicad_pro) · [归档后复跑 DRC](checks/mainboard/packaged-drc.json) · [归档后复跑 ERC](checks/mainboard/packaged-erc.json) · [未连接明细及文件指纹](checks/mainboard/packaged-check-summary.json)
+[主板工程](candidate/mainboard/work.kicad_pro) · [本批 DRC](checks/mainboard/packaged-drc.json) · [本批 ERC](checks/mainboard/packaged-erc.json) · [未连接明细及文件指纹](checks/mainboard/packaged-check-summary.json)
 
 J5 给 MSP2807 模块单独供电，PWM 标称约 4.56 V。屏幕模组 J1 必须保持断开，确保板载稳压器工作。主板 JP1 和 JP2 另用于烧录。
 
 ## 检查结果
 
-KiCad 10.0.8 重新铺铜并核对图板。ERC 0，DRC 几何错误 0，未连接 0，警告 47，图板差异 0。检查没有降低规则等级。缺少封装外框、丝印和过孔对中问题仍须处理。禁止以此认定装配及制造通过。
+KiCad 10.0.8 重新铺铜并核对图板。ERC 0，DRC 几何错误 0，未连接 0，警告 34，图板差异 0。检查没有降低规则等级。本批剩余警告均为缺少封装外框，实际装配仍须核实。禁止以此认定装配及制造通过。
 
-[本轮 BOM 和成本表](reports/吧唧桌宠_V5_BOM与费用_待核价_20261216.xlsx)覆盖三份网表。国际站价格和历史换算只供估算，电池自购仍计入。5 台和 20 台支出分别核算，量产单台不分摊一次性钢网。未知项不能按免费处理。
+[本轮 BOM 和成本表](reports/吧唧桌宠_V5_BOM与费用_待核价_20261217.xlsx)覆盖三份网表。国际站价格和历史换算只供估算，电池自购仍计入。5 台和 20 台支出分别核算，量产单台不分摊一次性钢网。未知项不能按免费处理。
 
 ## 电源和 USB
 
@@ -20,4 +20,4 @@ USB-C 与磁吸输入经各自保险和保护、MX5050 合路、SGM2521A 及 BQ2
 - [温控与定时计算](reports/温控拓扑与直流核查_20261216.json)包含假设。需核实电池温度曲线、反接和反灌、磁吸低压余量、上电及瞬态保护。
 - [首板测试](reports/首板测试矩阵_未执行.md)尚未执行。USB 90 Ω 实际叠层、天线、装配和嘉立创导入仍需复核。未生成制造包，未提交或支付订单。
 
-历史记录位于 stage-01-audit，当前检查以 checks 下 packaged 文件为准。
+[USB 分段铜线与过孔数据](reports/deskpet-usb-geometry.json)只反映实际图形，尚未确认阻抗。历史记录位于 stage-01-audit，当前检查以 checks 下 packaged 文件为准。

@@ -12,7 +12,7 @@
   (generator eeschema)
   (uuid ca26068d-a6e3-5dd0-9f57-fadd5de548b5)
   (paper "A0")
-  (title_block (title "Desktop Pet | S31 Rev B") (rev "P3 Engineering review"))
+  (title_block (title "Desktop Pet | S31 Rev B") (rev "V5 WIP"))
   (lib_symbols (symbol "BoardParts:U1" (pin_names (offset 0.7)) (in_bom yes) (on_board yes)
 (property "Reference" "U" (id 0) (at 0 22.32 0) (effects (font (size 1 1))))
 (property "Value" "ESP32-WROVER-E-N16R8" (id 1) (at 0 -22.32 0) (effects (font (size 1 1))))

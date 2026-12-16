@@ -9,7 +9,7 @@
 	(paper "A4")
 	(title_block
 		(title "Desktop Pet | S31 Rev B")
-		(rev "P3 Engineering review")
+		(rev "V5 WIP")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -296,6 +296,17 @@
 		(sheetfile "work.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.75 -1.7)
+			(end 2.75 1.7)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "8dcf9ec8-414e-4fbf-86da-627f960f0261")
+		)
 		(fp_rect
 			(start -2.35 -1.45)
 			(end 2.35 1.45)
@@ -5976,6 +5987,17 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
+			(start -2.75 -1.7)
+			(end 2.75 1.7)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "a8078c34-744b-4346-95a3-6600e9fbbb01")
+		)
+		(fp_rect
 			(start -2.35 -1.45)
 			(end 2.35 1.45)
 			(stroke
@@ -9977,7 +9999,7 @@
 		(descr "TSOT, 8 Pin (https://www.jedec.org/sites/default/files/docs/MO-193D.pdf variant BA)")
 		(tags "TSOT TO_SOT_SMD")
 		(property "Reference" "U14"
-			(at 0 -2.4 0)
+			(at -1.9 -2.9 0)
 			(layer "F.SilkS")
 			(uuid "ca43b62f-75f9-47bb-b21f-53144cde3d5c")
 			(effects
@@ -13559,6 +13581,17 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
+			(start -2.75 -1.7)
+			(end 2.75 1.7)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "3db377be-655d-4055-a439-b5d2e29098d9")
+		)
+		(fp_rect
 			(start -2.35 -1.45)
 			(end 2.35 1.45)
 			(stroke
@@ -14538,7 +14571,7 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U12"
-			(at 0 -3.4 0)
+			(at 0 -5.2 0)
 			(layer "F.SilkS")
 			(uuid "f1e06bec-d0c9-442a-a940-93ae32fea873")
 			(effects
@@ -15047,7 +15080,7 @@
 		(descr "SSOP, 10 Pin (http://download.py32.org/%E6%95%B0%E6%8D%AE%E6%89%8B%E5%86%8C/zh-CN/PY32F002A%20%E7%B3%BB%E5%88%97%E6%95%B0%E6%8D%AE%E6%89%8B%E5%86%8C_Rev1.0.pdf#page=44)")
 		(tags "SSOP SO ESSOP-10")
 		(property "Reference" "U21"
-			(at -1 4 0)
+			(at -5.2 3.5 0)
 			(layer "F.SilkS")
 			(uuid "4fddf86a-a06f-4d14-85f1-7a498e28ab99")
 			(effects
@@ -15742,7 +15775,7 @@
 		(descr "SOT, 6 Pin (https://www.jedec.org/system/files/docs/MO-293B.pdf)")
 		(tags "SOT TO_SOT_SMD JEDEC-MO-293-UAAD Texas-DRL-6")
 		(property "Reference" "U22"
-			(at 0 -1.65 0)
+			(at -6 -1.1 0)
 			(layer "F.SilkS")
 			(uuid "64d05482-a0a6-4bb3-922c-b9046501f709")
 			(effects
@@ -16821,6 +16854,39 @@
 		(layer "Edge.Cuts")
 		(uuid "39f4ea46-4006-5f98-8db2-79df90322c05")
 	)
+	(gr_rect
+		(start 111.4 159.3)
+		(end 116.6 162.7)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "895f783e-fbf5-46ca-97a5-6d4a4e2c2962")
+	)
+	(gr_rect
+		(start 127.4 159.3)
+		(end 132.6 162.7)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "29cef7ef-20ee-4dfc-b639-235136a44697")
+	)
+	(gr_rect
+		(start 143.4 159.3)
+		(end 148.6 162.7)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "2eee0510-5cc3-4a39-87ac-a5749192a222")
+	)
 	(gr_text "JP1 + JP2 FLASH"
 		(at 120 112.55 0)
 		(layer "F.SilkS")
@@ -16877,7 +16943,7 @@
 		)
 	)
 	(gr_text "VSYS"
-		(at 112.15 126 0)
+		(at 122.4 149.399999 0)
 		(layer "F.SilkS")
 		(uuid "1a5e3cb4-8dd9-5029-b396-43b3f72b4494")
 		(effects
@@ -16888,7 +16954,7 @@
 		)
 	)
 	(gr_text "GND"
-		(at 112.9 128.9 0)
+		(at 124 151.2 0)
 		(layer "F.SilkS")
 		(uuid "5865a258-5a48-5490-9b59-f0fe26e1e6d2")
 		(effects
@@ -16944,7 +17010,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "2026-12-11"
+	(gr_text "2026-12-17"
 		(at 131 123 0)
 		(layer "B.SilkS")
 		(uuid "5e0af17f-a8a8-559c-ab82-ba278dbed673")
@@ -16968,7 +17034,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "DESK PET REV B P3"
+	(gr_text "DESK PET V5"
 		(at 131 120 0)
 		(layer "B.SilkS")
 		(uuid "38b8c831-5e13-5b4e-9f9c-f6fffefa1fd7")
@@ -17918,7 +17984,7 @@
 	)
 	(segment
 		(start 140.65 136.1333)
-		(end 136.8 139.9833)
+		(end 136.8 139.76)
 		(width 0.28)
 		(layer "F.Cu")
 		(net "GND")
@@ -23923,7 +23989,7 @@
 		(uuid "07ee16b0-fd7b-48d0-b9e5-c7e601a19d98")
 	)
 	(segment
-		(start 109 129.949999)
+		(start 109 129.9635)
 		(end 109 131.8)
 		(width 0.32)
 		(layer "B.Cu")

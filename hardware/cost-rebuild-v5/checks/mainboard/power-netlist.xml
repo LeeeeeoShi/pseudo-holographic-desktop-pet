@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/Users/shizhongxun/Desktop/二项式/outputs/01a25fcd-e266-7ee1-976e-33428aa6105d/KiCad_降本候选_不可打板/mcu-study/V5_合流工作_不可打板/deskpet/work.kicad_sch</source>
-    <date>2026-12-16T19:22:33</date>
+    <source>/Users/shizhongxun/Desktop/二项式/outputs/01a25fcd-e266-7ee1-976e-33428aa6105d/KiCad_降本候选_不可打板/mcu-study/V5_合流工作_不可打板/closeout/deskpet/work.kicad_sch</source>
+    <date>2026-12-17T00:28:30</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>Desktop Pet | S31 Rev B</title>
         <company/>
-        <rev>P3 Engineering review</rev>
+        <rev>V5 WIP</rev>
         <date/>
         <source>work.kicad_sch</source>
         <comment number="1" value=""/>
