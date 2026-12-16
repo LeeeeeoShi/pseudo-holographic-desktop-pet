@@ -6,7 +6,7 @@ import re, json
 ROOT = Path(__file__).resolve().parent.parent
 results = []
 for name in ['deskpet']:
-    root = E.parse(ROOT/'checks/mainboard/input-path-netlist.xml').getroot()
+    root = E.parse(ROOT/'checks/mainboard/power-netlist.xml').getroot()
     comps = {c.get('ref'): c for c in root.findall('./components/comp')}
     pn = {(p.get('ref'), p.get('pin')): n.get('name')
           for n in root.findall('./nets/net') for p in n.findall('node')}
@@ -45,7 +45,7 @@ for name in ['deskpet']:
         'EN2_available_current_at_1p4V_uA': available_at_VIH*1e6,
         'EN2_threshold_sink_max_uA': 10,
         'EN2_unloaded_upper_bound_at_CHG_IN_6p18_V': max_unloaded_voltage,
-        'input_condition': 'BQ IN within its guaranteed operating range; protected steady-state CHG_IN assumed <=6.18V. This does not approve the P14 full-temperature/transient bounds.',
+        'input_condition': 'BQ IN within its guaranteed operating range; protected steady-state CHG_IN assumed <=6.18V. This does not approve the SGM2521A full-temperature/transient bounds.',
         'backlight_default': 'external 100k pull-down, independent of application firmware',
         'resistor_MPN_value_checked_refs': checked,
         'not_measured': ['batteryless USB enumeration/ROM entry/full flash/readback',

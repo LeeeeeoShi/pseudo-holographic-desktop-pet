@@ -1,7 +1,21 @@
 {
   "ERC": 0,
-  "DRC_geometry_errors": 0,
-  "warnings": 59,
-  "unconnected": 98,
-  "schematic_parity": 0
+  "DRC_errors": 0,
+  "opens": 0,
+  "parity": 0,
+  "warnings": {
+    "track_not_centered_on_via": 2,
+    "missing_courtyard": 37,
+    "silk_overlap": 2,
+    "silk_over_copper": 6
+  },
+  "open_pairs": [],
+  "netlist_refs": 133,
+  "sha256": {
+    "work.kicad_sch": "7ed810e8bbb0b913a1fb1e674bedfe3f61e73131ed4e69794e37e42751ee6082",
+    "work.kicad_pro": "3714b2b766b10f24e673c4debe6ef0a67d64fe11639fc825a9cd081d75a45c51",
+    "work.kicad_dru": "4755aaddb3419527ad6e7561dc42192ecb240a8a572acab2a9716a118a688fab",
+    "work.kicad_pcb": "a1bdc439a29f7629d467226e772362db73e9d756df822b31564a2350cf2e53fa"
+  },
+  "release": false
 }

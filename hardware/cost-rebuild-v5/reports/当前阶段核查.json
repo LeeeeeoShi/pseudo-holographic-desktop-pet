@@ -1,71 +1,86 @@
 {
-  "date": "2026-12-16",
-  "stage_01_review": "completed; findings recorded, not fabrication approval",
-  "stage_02_power": "in progress; not approved",
-  "requirements": {
-    "batteryless_USB_flashing": true,
-    "pay": false,
-    "cancel_existing_orders": false,
-    "submit_old_P3": false,
-    "mainboards_separate": true,
-    "badge_4layer_mm": 1.0,
-    "deskpet_4layer_mm": 1.6
-  },
-  "current_checks": {
-    "badge": {
-      "ERC": 0,
-      "DRC_geometry_errors": 0,
-      "DRC_warnings": 95,
-      "unconnected": 109,
-      "schematic_parity": 0,
-      "warning_types": {
-        "track_dangling": 21,
-        "via_dangling": 4,
-        "track_not_centered_on_via": 3,
-        "missing_courtyard": 32,
-        "silk_edge_clearance": 3,
-        "silk_overlap": 7,
-        "silk_over_copper": 25
-      },
-      "active_sha256": {
-        "work.kicad_sch": "eabc697e1a027bdaf85777422e553210c35edd2118426c841aeeb8d5c6a93a94",
-        "work.kicad_pcb": "b57705e085079f22af2516efca59da8fc2c3a763ada87934ada4b5911e8be1b0",
-        "work.kicad_pro": "3714b2b766b10f24e673c4debe6ef0a67d64fe11639fc825a9cd081d75a45c51",
-        "BoardParts.kicad_sym": "2ca816b01e79d5d2b83fe4d9d583673bf9c72d9b7c898e5e292642969d2adcdd"
-      }
+  "badge": {
+    "ERC": 0,
+    "DRC_errors": 0,
+    "opens": 6,
+    "parity": 0,
+    "warnings": {
+      "track_dangling": 2,
+      "via_dangling": 1,
+      "track_not_centered_on_via": 8,
+      "missing_courtyard": 32,
+      "silk_edge_clearance": 3,
+      "silk_overlap": 5,
+      "silk_over_copper": 24
     },
-    "deskpet": {
-      "ERC": 0,
-      "DRC_geometry_errors": 0,
-      "DRC_warnings": 59,
-      "unconnected": 98,
-      "schematic_parity": 0,
-      "warning_types": {
-        "track_dangling": 11,
-        "via_dangling": 4,
-        "track_not_centered_on_via": 1,
-        "missing_courtyard": 37,
-        "silk_overlap": 2,
-        "silk_over_copper": 4
-      },
-      "active_sha256": {
-        "work.kicad_sch": "11a690b637fb95d8b1b5ba2fae58a14ab24897a25d6c0ce070751a6c2ea290f2",
-        "work.kicad_pcb": "3ed7f3a83b7a56c862a4687f0dccb3a7a72b3a0f3ec034c05d24fac2c7a14c27",
-        "work.kicad_pro": "3714b2b766b10f24e673c4debe6ef0a67d64fe11639fc825a9cd081d75a45c51",
-        "BoardParts.kicad_sym": "e490a70544ba0e6f1f5139a69b8497fa9bd90be50eb6cf650876c9230dc348cf"
-      }
-    }
+    "open_pairs": [
+      [
+        "Track [DOCK_FUSED] on F.Cu, length 0.6364 mm",
+        "Pad 1 [DOCK_FUSED] of C52 on F.Cu"
+      ],
+      [
+        "Pad 11 [SDA] of U1 on B.Cu",
+        "Track [SDA] on F.Cu, length 0.6517 mm"
+      ],
+      [
+        "Pad 2 [INPUT_OK_N] of R19 on F.Cu",
+        "Pad 7 [INPUT_OK_N] of U4 on F.Cu"
+      ],
+      [
+        "Track [INPUT_OK_N] on B.Cu, length 2.9500 mm",
+        "Pad 7 [INPUT_OK_N] of U4 on F.Cu"
+      ],
+      [
+        "Track [EN] on B.Cu, length 0.4031 mm",
+        "Pad 5 [EN] of J4 on F.Cu"
+      ],
+      [
+        "Pad 4 [BRIDGE_3V3] of U21 on B.Cu",
+        "Track [BRIDGE_3V3] on B.Cu, length 1.7000 mm"
+      ]
+    ],
+    "netlist_refs": 116,
+    "sha256": {
+      "work.kicad_sch": "7e0c004403cf56df5340688ae9a18b330f8288ee10316e175eabbc46b61e1bac",
+      "work.kicad_pro": "3714b2b766b10f24e673c4debe6ef0a67d64fe11639fc825a9cd081d75a45c51",
+      "work.kicad_pcb": "0014f737f7941147f4d64d0103f8da6fb2a1e99607b7e4198a3a8f1704c2ebe0"
+    },
+    "release": false
   },
-  "upstream_source_hashes_unchanged": true,
-  "upstream_fingerprint_count": 19,
-  "manufacturing_release": false,
-  "blocking_items": [
-    "USB unconfigured/suspend input-current policy and batteryless startup not closed",
-    "P14 exact exposed-pad geometry/electrical connection and OVP full-temperature/transient review",
-    "TVS/fuse energy, magnetic diode leakage/drop/thermal/hot-plug review",
-    "True courtyard/assembly review and remaining routing",
-    "Screen price/availability, final battery specification, complete China prices and accessories",
-    "Final stackup/USB 90ohm, breakaway panel, full firmware, EDA conversion, factory files and orders",
-    "Deskpet MSP2807 documented VCC minimum 3.3V but J5 currently on nominal 3.17V; fix rail/module selection and voltage corners before release"
-  ]
+  "badge-dock": {
+    "ERC": 0,
+    "DRC_errors": 0,
+    "opens": 0,
+    "parity": 0,
+    "warnings": {},
+    "open_pairs": [],
+    "netlist_refs": 9,
+    "sha256": {
+      "work.kicad_sch": "e88cbfafe8bd2d0dbc5c096434e90c9894382dce2649749858e2b75a17b2f4e7",
+      "work.kicad_pro": "a2dd0b015742d37fc2200d0fbda4ffb110632eda5057273418871262c6be5316",
+      "work.kicad_pcb": "daf99eff2ba07121ef631c918ecb97fc31903ced7e6e39f2b9aad8de02a03d20"
+    },
+    "release": false
+  },
+  "deskpet": {
+    "ERC": 0,
+    "DRC_errors": 0,
+    "opens": 0,
+    "parity": 0,
+    "warnings": {
+      "track_not_centered_on_via": 2,
+      "missing_courtyard": 37,
+      "silk_overlap": 2,
+      "silk_over_copper": 6
+    },
+    "open_pairs": [],
+    "netlist_refs": 133,
+    "sha256": {
+      "work.kicad_sch": "7ed810e8bbb0b913a1fb1e674bedfe3f61e73131ed4e69794e37e42751ee6082",
+      "work.kicad_pro": "3714b2b766b10f24e673c4debe6ef0a67d64fe11639fc825a9cd081d75a45c51",
+      "work.kicad_dru": "4755aaddb3419527ad6e7561dc42192ecb240a8a572acab2a9716a118a688fab",
+      "work.kicad_pcb": "a1bdc439a29f7629d467226e772362db73e9d756df822b31564a2350cf2e53fa"
+    },
+    "release": false
+  }
 }

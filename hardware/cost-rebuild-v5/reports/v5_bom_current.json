@@ -62,11 +62,29 @@
       "moq": 10,
       "multiple": 10,
       "stock_observation": 4749030,
-      "stock_status": "未复核当前库存",
+      "stock_status": "当前库存未取得",
       "price_status": "历史汇率折算参考，非人民币现价",
       "source": "LCSC国际站API 2026-12-15 USD×7.2",
       "url": "https://www.lcsc.com/product-detail/C29936.html",
-      "note": "1uF 25V/10V"
+      "note": "1uF 25V/10V",
+      "current_web_observation": {
+        "checked": "2026-12-16",
+        "source": "https://www.lcsc.com/product-detail/C29936.html",
+        "mpn": "CL10B105KA8NNNC",
+        "tiers": [
+          [
+            10,
+            0.0214
+          ],
+          [
+            100,
+            0.0165
+          ]
+        ],
+        "currency": "USD",
+        "moq": 10,
+        "multiple": 10
+      }
     },
     {
       "id": "P002",
@@ -92,13 +110,16 @@
           "C8",
           "C10",
           "C15",
-          "C20"
+          "C20",
+          "C59",
+          "C60",
+          "C61"
         ]
       },
       "qty": {
         "badge": 5,
         "dock": 0,
-        "deskpet": 7
+        "deskpet": 10
       },
       "purchase": true,
       "tiers_cny_reference": [
@@ -153,6 +174,7 @@
           "C14",
           "C17",
           "C50",
+          "C51",
           "C52",
           "C55"
         ],
@@ -167,15 +189,17 @@
           "C18",
           "C19",
           "C50",
+          "C51",
           "C52",
           "C55",
+          "C58",
           "C100"
         ]
       },
       "qty": {
-        "badge": 8,
+        "badge": 9,
         "dock": 0,
-        "deskpet": 12
+        "deskpet": 14
       },
       "purchase": true,
       "tiers_cny_reference": [
@@ -275,6 +299,66 @@
     },
     {
       "id": "P005",
+      "mpn": "CL10C331JB8NNNC",
+      "lcsc": "C1664",
+      "footprint": "C0603",
+      "values": [
+        "330p 50V 5%"
+      ],
+      "refs": {
+        "badge": [
+          "C56"
+        ],
+        "dock": [],
+        "deskpet": [
+          "C56"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          50,
+          0.1296
+        ],
+        [
+          500,
+          0.10296
+        ]
+      ],
+      "moq": 50,
+      "multiple": 50,
+      "stock_observation": null,
+      "stock_status": "当前库存未取得",
+      "price_status": "国际站美元按7.2估算，国内价待核",
+      "source": "https://www.lcsc.com/product-detail/C1664.html",
+      "url": "https://www.lcsc.com/product-detail/C1664.html",
+      "note": "",
+      "current_web_observation": {
+        "checked": "2026-12-16",
+        "source": "https://www.lcsc.com/product-detail/C1664.html",
+        "mpn": "CL10C331JB8NNNC",
+        "tiers": [
+          [
+            50,
+            0.018
+          ],
+          [
+            500,
+            0.0143
+          ]
+        ],
+        "currency": "USD",
+        "moq": 50,
+        "multiple": 50
+      }
+    },
+    {
+      "id": "P006",
       "mpn": "CC0603KRX7R9BB104",
       "lcsc": "C14663",
       "footprint": "C0603",
@@ -303,17 +387,17 @@
       },
       "purchase": true,
       "tiers_cny_reference": [],
-      "moq": 100,
-      "multiple": 100,
-      "stock_observation": 2014300,
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
       "stock_status": "未复核当前库存",
       "price_status": "待核价",
-      "source": "LCSC国际站API 2026-12-15 USD×7.2",
+      "source": "待核对立创中国",
       "url": "https://www.lcsc.com/product-detail/C14663.html",
-      "note": "BOM统一为C1591 50V"
+      "note": ""
     },
     {
-      "id": "P006",
+      "id": "P007",
       "mpn": "SMF12CA",
       "lcsc": "C1851360",
       "footprint": "SOD123",
@@ -375,7 +459,7 @@
       "note": "双向TVS 12V 200W 钳位~19.9V"
     },
     {
-      "id": "P007",
+      "id": "P008",
       "mpn": "LTST-C190KRKT",
       "lcsc": "C94869",
       "footprint": "LED",
@@ -433,7 +517,7 @@
       "note": "状态LED"
     },
     {
-      "id": "P008",
+      "id": "P009",
       "mpn": "BZT52C6V2",
       "lcsc": "待确认",
       "footprint": "SOD123",
@@ -462,11 +546,11 @@
       "stock_status": "未复核当前库存",
       "price_status": "待核价",
       "source": "未核价",
-      "url": "https://www.lcsc.com/product-detail/待确认.html",
+      "url": "",
       "note": "6.2V栅源钳位稳压管"
     },
     {
-      "id": "P009",
+      "id": "P010",
       "mpn": "PMEG3010ER,115",
       "lcsc": "C456106",
       "footprint": "PMEG3010ER_SOD123W",
@@ -488,17 +572,31 @@
         "deskpet": 1
       },
       "purchase": true,
-      "tiers_cny_reference": [],
+      "tiers_cny_reference": [
+        [
+          5,
+          2.20536
+        ],
+        [
+          50,
+          1.73808
+        ],
+        [
+          150,
+          1.53792
+        ]
+      ],
       "moq": 5,
       "multiple": 5,
       "stock_observation": null,
       "stock_status": "库存冲突，待订单页核对",
-      "price_status": "待核价",
-      "source": "待核对立创中国",
+      "price_status": "国际站美元按7.2估算，国内价待核",
+      "source": "https://www.lcsc.com/product-detail/C456106.html",
       "url": "https://www.lcsc.com/product-detail/C456106.html",
-      "note": "",
+      "note": "详情页和图片页库存不一致，需订单页复核",
       "current_web_observation": {
         "checked": "2026-12-16",
+        "source": "https://www.lcsc.com/product-detail/C456106.html",
         "mpn": "PMEG3010ER,115",
         "stock": [
           3085,
@@ -521,12 +619,11 @@
         ],
         "moq": 5,
         "multiple": 5,
-        "source": "https://www.lcsc.com/product-detail/C456106.html",
         "note": "详情页和图片页库存不一致，需订单页复核"
       }
     },
     {
-      "id": "P010",
+      "id": "P011",
       "mpn": "0467.750NRHF",
       "lcsc": "C206991",
       "footprint": "FUSE0603",
@@ -588,7 +685,7 @@
       "note": "0.75A保险丝"
     },
     {
-      "id": "P011",
+      "id": "P012",
       "mpn": "HC-TYPE-C-16P-012B",
       "lcsc": "C55014000",
       "footprint": "HC_TYPE_C_16P_012B",
@@ -648,7 +745,7 @@
       "note": "USB-C充电+烧录口"
     },
     {
-      "id": "P012",
+      "id": "P013",
       "mpn": "PCB焊盘，不单独采购",
       "lcsc": "",
       "footprint": "MAG6",
@@ -684,7 +781,7 @@
       "note": "磁铁、弹簧针等另列，不与裸焊盘重复采购"
     },
     {
-      "id": "P013",
+      "id": "P014",
       "mpn": "SM03B-GHS-TB(LF)(SN)",
       "lcsc": "C514175",
       "footprint": "GH3",
@@ -742,7 +839,7 @@
       "note": "电池座 1=BAT 2=GND 3=NTC"
     },
     {
-      "id": "P014",
+      "id": "P015",
       "mpn": "PCB焊盘，不单独采购",
       "lcsc": "",
       "footprint": "HDR6",
@@ -780,7 +877,7 @@
       "note": "磁铁、弹簧针等另列，不与裸焊盘重复采购"
     },
     {
-      "id": "P015",
+      "id": "P016",
       "mpn": "FH12-16S-0.5SH",
       "lcsc": "C596731",
       "footprint": "FPC16",
@@ -836,7 +933,7 @@
       "note": "吧唧屏幕FPC"
     },
     {
-      "id": "P016",
+      "id": "P017",
       "mpn": "PCB焊盘，不单独采购",
       "lcsc": "",
       "footprint": "OPEN_SERVICE",
@@ -877,7 +974,7 @@
       "note": "磁铁、弹簧针等另列，不与裸焊盘重复采购"
     },
     {
-      "id": "P017",
+      "id": "P018",
       "mpn": "PTHS252010-R47M",
       "lcsc": "C49333067",
       "footprint": "PTHS252010",
@@ -935,7 +1032,7 @@
       "note": "TPS63802电感"
     },
     {
-      "id": "P018",
+      "id": "P019",
       "mpn": "AO3400A",
       "lcsc": "C20917",
       "footprint": "SOT23",
@@ -998,7 +1095,7 @@
       "note": "背光NMOS"
     },
     {
-      "id": "P019",
+      "id": "P020",
       "mpn": "AO3401A",
       "lcsc": "C15127",
       "footprint": "SOT23",
@@ -1046,7 +1143,7 @@
       "note": "P沟道-30V VGS±12V 磁吸反接保护；库存51万+"
     },
     {
-      "id": "P020",
+      "id": "P021",
       "mpn": "MMBT3904",
       "lcsc": "C20526",
       "footprint": "SOT23",
@@ -1106,7 +1203,7 @@
       "note": "自动复位/BOOT"
     },
     {
-      "id": "P021",
+      "id": "P022",
       "mpn": "0603WAF1002T5E",
       "lcsc": "C25804",
       "footprint": "R0603",
@@ -1125,8 +1222,6 @@
           "R28",
           "R31",
           "R32",
-          "R70",
-          "R71",
           "R75",
           "R78",
           "R79",
@@ -1149,8 +1244,6 @@
           "R31",
           "R32",
           "R33",
-          "R70",
-          "R71",
           "R75",
           "R78",
           "R79",
@@ -1163,9 +1256,9 @@
         ]
       },
       "qty": {
-        "badge": 19,
+        "badge": 17,
         "dock": 0,
-        "deskpet": 22
+        "deskpet": 20
       },
       "purchase": true,
       "tiers_cny_reference": [
@@ -1200,7 +1293,7 @@
       "note": "10k ±1%"
     },
     {
-      "id": "P022",
+      "id": "P023",
       "mpn": "RC0603FR-075K1L",
       "lcsc": "C105580",
       "footprint": "R0603",
@@ -1260,7 +1353,7 @@
       "note": "5.1k ±1%（CC/R70/R71）"
     },
     {
-      "id": "P023",
+      "id": "P024",
       "mpn": "0603WAF4701T5E",
       "lcsc": "C23162",
       "footprint": "R0603",
@@ -1283,17 +1376,17 @@
       },
       "purchase": true,
       "tiers_cny_reference": [],
-      "moq": 100,
-      "multiple": 100,
-      "stock_observation": 8063300,
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
       "stock_status": "未复核当前库存",
       "price_status": "待核价",
-      "source": "LCSC国际站API 2026-12-15 USD×7.2",
+      "source": "待核对立创中国",
       "url": "https://www.lcsc.com/product-detail/C23162.html",
-      "note": "4.7k I2C上拉"
+      "note": ""
     },
     {
-      "id": "P024",
+      "id": "P025",
       "mpn": "0603 1% 8.66k 1%",
       "lcsc": "待确认",
       "footprint": "R0603",
@@ -1322,11 +1415,11 @@
       "stock_status": "未复核当前库存",
       "price_status": "待核价",
       "source": "未核价",
-      "url": "https://www.lcsc.com/product-detail/待确认.html",
+      "url": "",
       "note": "新增/沿用阻值，需绑定具体立创编号；单价与C98220(10k,C98220 ¥0.012)同档，暂未计入已确认合计"
     },
     {
-      "id": "P025",
+      "id": "P026",
       "mpn": "4.42k 1%",
       "lcsc": "",
       "footprint": "R0603",
@@ -1359,7 +1452,7 @@
       "note": ""
     },
     {
-      "id": "P026",
+      "id": "P027",
       "mpn": "68.1k 1%",
       "lcsc": "",
       "footprint": "R0603",
@@ -1368,17 +1461,19 @@
       ],
       "refs": {
         "badge": [
-          "R18"
+          "R18",
+          "R96"
         ],
         "dock": [],
         "deskpet": [
-          "R18"
+          "R18",
+          "R96"
         ]
       },
       "qty": {
-        "badge": 1,
+        "badge": 2,
         "dock": 0,
-        "deskpet": 1
+        "deskpet": 2
       },
       "purchase": true,
       "tiers_cny_reference": [],
@@ -1392,7 +1487,7 @@
       "note": ""
     },
     {
-      "id": "P027",
+      "id": "P028",
       "mpn": "0603 1% 220k",
       "lcsc": "待确认",
       "footprint": "R0603",
@@ -1402,20 +1497,18 @@
       "refs": {
         "badge": [
           "R21",
-          "R22",
-          "R23"
+          "R22"
         ],
         "dock": [],
         "deskpet": [
           "R21",
-          "R22",
-          "R23"
+          "R22"
         ]
       },
       "qty": {
-        "badge": 3,
+        "badge": 2,
         "dock": 0,
-        "deskpet": 3
+        "deskpet": 2
       },
       "purchase": true,
       "tiers_cny_reference": [],
@@ -1425,11 +1518,75 @@
       "stock_status": "未复核当前库存",
       "price_status": "待核价",
       "source": "未核价",
-      "url": "https://www.lcsc.com/product-detail/待确认.html",
+      "url": "",
       "note": "新增/沿用阻值，需绑定具体立创编号；单价与C98220(10k,C98220 ¥0.012)同档，暂未计入已确认合计"
     },
     {
-      "id": "P028",
+      "id": "P029",
+      "mpn": "RT0603BRD07220KL",
+      "lcsc": "C861231",
+      "footprint": "R0603",
+      "values": [
+        "220k 0.1%"
+      ],
+      "refs": {
+        "badge": [
+          "R23",
+          "R95"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R23",
+          "R95",
+          "R97"
+        ]
+      },
+      "qty": {
+        "badge": 2,
+        "dock": 0,
+        "deskpet": 3
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          10,
+          0.38304
+        ],
+        [
+          100,
+          0.324
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "国际站库存观察，非中国站确认",
+      "price_status": "国际站美元按7.2估算，国内价待核",
+      "source": "https://item.szlcsc.com/921569.html",
+      "url": "https://www.lcsc.com/product-detail/C861231.html",
+      "note": "",
+      "current_web_observation": {
+        "checked": "2026-12-16",
+        "source": "https://item.szlcsc.com/921569.html",
+        "mpn": "RT0603BRD07220KL",
+        "stock": [
+          16430
+        ],
+        "currency": "USD",
+        "tiers": [
+          [
+            10,
+            0.0532
+          ],
+          [
+            100,
+            0.045
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P030",
       "mpn": "RT0603BRD0741K2L",
       "lcsc": "C705776",
       "footprint": "R0603",
@@ -1487,7 +1644,7 @@
       "note": "41.2k 0.1% FB"
     },
     {
-      "id": "P029",
+      "id": "P031",
       "mpn": "RC0603FR-074K7L",
       "lcsc": "C99782",
       "footprint": "R0603",
@@ -1547,7 +1704,7 @@
       "note": "4.7k I2C上拉"
     },
     {
-      "id": "P030",
+      "id": "P032",
       "mpn": "RC0603FR-071KL",
       "lcsc": "C22548",
       "footprint": "R0603",
@@ -1602,7 +1759,7 @@
       "note": "1k"
     },
     {
-      "id": "P031",
+      "id": "P033",
       "mpn": "0603WAF1003T5E",
       "lcsc": "C25803",
       "footprint": "R0603",
@@ -1620,7 +1777,9 @@
           "R84",
           "R86",
           "R87",
-          "R88"
+          "R88",
+          "R93",
+          "R94"
         ],
         "dock": [],
         "deskpet": [
@@ -1633,13 +1792,15 @@
           "R86",
           "R87",
           "R88",
-          "R92"
+          "R92",
+          "R93",
+          "R94"
         ]
       },
       "qty": {
-        "badge": 10,
+        "badge": 12,
         "dock": 0,
-        "deskpet": 10
+        "deskpet": 12
       },
       "purchase": true,
       "tiers_cny_reference": [
@@ -1674,7 +1835,7 @@
       "note": "100k ±1%"
     },
     {
-      "id": "P032",
+      "id": "P034",
       "mpn": "RC0603FR-07100RL",
       "lcsc": "C105588",
       "footprint": "R0603",
@@ -1726,7 +1887,7 @@
       "note": "100R"
     },
     {
-      "id": "P033",
+      "id": "P035",
       "mpn": "RC0603FR-071R8L",
       "lcsc": "C245933",
       "footprint": "R0603",
@@ -1782,7 +1943,46 @@
       "note": "1.8R 背光采样"
     },
     {
-      "id": "P034",
+      "id": "P036",
+      "mpn": "0603WAF9532T5E",
+      "lcsc": "C23267",
+      "footprint": "R0603",
+      "values": [
+        "95.3k 1%"
+      ],
+      "refs": {
+        "badge": [
+          "R70"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R70"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "当前库存未取得",
+      "price_status": "待核价",
+      "source": "待核对立创中国",
+      "url": "https://www.lcsc.com/product-detail/C23267.html",
+      "note": "95.3kΩ ±1% 100mW，待核国内MOQ、价格",
+      "current_web_observation": {
+        "checked": "2026-12-16",
+        "source": "https://www.lcsc.com/product-detail/C23267.html",
+        "mpn": "0603WAF9532T5E",
+        "note": "95.3kΩ ±1% 100mW，待核国内MOQ、价格"
+      }
+    },
+    {
+      "id": "P037",
       "mpn": "22k 1%",
       "lcsc": "",
       "footprint": "R0603",
@@ -1815,7 +2015,7 @@
       "note": ""
     },
     {
-      "id": "P035",
+      "id": "P038",
       "mpn": "39k 1%",
       "lcsc": "",
       "footprint": "R0603",
@@ -1848,7 +2048,7 @@
       "note": ""
     },
     {
-      "id": "P036",
+      "id": "P039",
       "mpn": "EVQP7J01P",
       "lcsc": "C2828254",
       "footprint": "EVQ",
@@ -1909,7 +2109,7 @@
       "note": "侧按/功能键"
     },
     {
-      "id": "P037",
+      "id": "P040",
       "mpn": "PCB焊盘，不单独采购",
       "lcsc": "",
       "footprint": "TEST1",
@@ -1953,7 +2153,7 @@
       "note": "磁铁、弹簧针等另列，不与裸焊盘重复采购"
     },
     {
-      "id": "P038",
+      "id": "P041",
       "mpn": "ESP32-WROVER-E-N16R8",
       "lcsc": "C529589",
       "footprint": "WROVER_E",
@@ -2003,7 +2203,7 @@
       "note": "经典蓝牙A2DP+8MB PSRAM；历史CNY 10+¥31.78，国际站折¥37.9偏保守"
     },
     {
-      "id": "P039",
+      "id": "P042",
       "mpn": "USBLC6-2SC6",
       "lcsc": "C7519",
       "footprint": "SOT23-6",
@@ -2061,7 +2261,7 @@
       "note": "USB ESD，VBUS脚改接VDD_3V17"
     },
     {
-      "id": "P040",
+      "id": "P043",
       "mpn": "MX5050S3028A2",
       "lcsc": "C51892073",
       "footprint": "SOIC8_39",
@@ -2119,7 +2319,7 @@
       "note": "双路理想二极管OR，4-24V，30V瞬态"
     },
     {
-      "id": "P041",
+      "id": "P044",
       "mpn": "BQ24073RGTR",
       "lcsc": "C15220",
       "footprint": "BQ24073",
@@ -2169,7 +2369,7 @@
       "note": "双输入OR后充电/电源路径，USB500固定限流；立创现货5155，10+¥9.06/30+¥8.02（淘宝旧观察¥3.86，明显更低但需验真，未按淘宝价计）"
     },
     {
-      "id": "P042",
+      "id": "P045",
       "mpn": "TPS63802DLAR",
       "lcsc": "C2845237",
       "footprint": "TPS63802",
@@ -2227,7 +2427,7 @@
       "note": "3.3V升降压 2A"
     },
     {
-      "id": "P043",
+      "id": "P046",
       "mpn": "QMI8658C",
       "lcsc": "C2842151",
       "footprint": "IMU",
@@ -2273,7 +2473,7 @@
       "note": "六轴IMU QST；国际站库存0(需国内核现货)，30+ USD0.9822×7.2≈¥7.07；LSM6DS3TR-C(C967633 历史¥8.06)为替代"
     },
     {
-      "id": "P044",
+      "id": "P047",
       "mpn": "TLV75528PDBVR",
       "lcsc": "C2868951",
       "footprint": "SOT23-5",
@@ -2329,7 +2529,7 @@
       "note": "2.8V LDO供屏；国际站库存0，历史代购¥2.40"
     },
     {
-      "id": "P045",
+      "id": "P048",
       "mpn": "TLV9001IDBVR",
       "lcsc": "C398363",
       "footprint": "SOT23-5",
@@ -2385,89 +2585,84 @@
       "note": "吧唧背光采样运放"
     },
     {
-      "id": "P046",
-      "mpn": "P14C3ND",
-      "lcsc": "C7465129",
-      "footprint": "DFN8_2x2_EP",
+      "id": "P049",
+      "mpn": "SGM2521AYS8G/TR",
+      "lcsc": "C5153387",
+      "footprint": "SGM2521A_SOIC8",
       "values": [
-        "P14C3ND"
+        "SGM2521AYS8G/TR"
       ],
       "refs": {
         "badge": [
-          "U12",
-          "U13"
+          "U12"
         ],
         "dock": [],
         "deskpet": [
-          "U12",
-          "U13"
+          "U12"
         ]
       },
       "qty": {
-        "badge": 2,
+        "badge": 1,
         "dock": 0,
-        "deskpet": 2
+        "deskpet": 1
       },
       "purchase": true,
       "tiers_cny_reference": [
         [
-          5,
-          0.8165
+          1,
+          5.7168
         ],
         [
-          50,
-          0.6415
+          10,
+          4.39416
         ],
         [
-          150,
-          0.5544
+          30,
+          3.73248
         ],
         [
-          500,
-          0.4889
-        ],
-        [
-          3000,
-          0.4363
-        ],
-        [
-          6000,
-          0.4104
+          100,
+          3.07152
         ]
       ],
-      "moq": 5,
-      "multiple": 5,
-      "stock_observation": 0,
-      "stock_status": "检索缺货，需替代或核国内库存",
-      "price_status": "历史汇率折算参考，非人民币现价",
-      "source": "LCSC国际站API 2026-12-15 USD×7.2",
-      "url": "https://www.lcsc.com/product-detail/C7465129.html",
-      "note": "固定OVP 5.82-6.18V, OCP 5.6/5.1k≈1.1A；国际站库存0，需国内订货/淘宝核实",
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "国际站库存观察，非中国站确认",
+      "price_status": "国际站美元按7.2估算，国内价待核",
+      "source": "https://www.lcsc.com/brand/1019-280.html",
+      "url": "https://www.lcsc.com/product-detail/C5153387.html",
+      "note": "",
       "current_web_observation": {
         "checked": "2026-12-16",
-        "mpn": "P14C3ND",
+        "source": "https://www.lcsc.com/brand/1019-280.html",
+        "mpn": "SGM2521AYS8G/TR",
         "stock": [
-          0
+          4000
         ],
         "currency": "USD",
         "tiers": [
           [
-            5,
-            0.1134
+            1,
+            0.794
           ],
           [
-            50,
-            0.0891
+            10,
+            0.6103
+          ],
+          [
+            30,
+            0.5184
+          ],
+          [
+            100,
+            0.4266
           ]
-        ],
-        "moq": 5,
-        "multiple": 5,
-        "source": "https://www.lcsc.com/zh-CN/product-detail/C7465129.html",
-        "note": "缺货参考价，不可作为已可购料"
+        ]
       }
     },
     {
-      "id": "P047",
+      "id": "P050",
       "mpn": "TLV7032DDFR",
       "lcsc": "C2871498",
       "footprint": "TSOT23_8",
@@ -2500,15 +2695,15 @@
       "note": "",
       "current_web_observation": {
         "checked": "2026-12-16",
+        "source": "https://item.szlcsc.com/3076175.html",
         "mpn": "TLV7032DDFR",
         "stock": null,
         "currency": null,
-        "tiers": [],
-        "source": "https://item.szlcsc.com/3076175.html"
+        "tiers": []
       }
     },
     {
-      "id": "P048",
+      "id": "P051",
       "mpn": "CH343K",
       "lcsc": "C5832295",
       "footprint": "SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm",
@@ -2566,7 +2761,7 @@
       "note": "USB-UART桥，改3.3V供电(U15)"
     },
     {
-      "id": "P049",
+      "id": "P052",
       "mpn": "CPG-05-TH-B",
       "lcsc": "待确认",
       "footprint": "POGO_CPG05",
@@ -2595,11 +2790,11 @@
       "stock_status": "未复核当前库存",
       "price_status": "待核价",
       "source": "未核价",
-      "url": "https://www.lcsc.com/product-detail/待确认.html",
+      "url": "",
       "note": "底座弹簧针×3(3mm间距仅2有效针)；需询价/替代料"
     },
     {
-      "id": "P050",
+      "id": "P053",
       "mpn": "PCB焊盘，不单独采购",
       "lcsc": "",
       "footprint": "MAG2",
@@ -2635,7 +2830,7 @@
       "note": "磁铁、弹簧针等另列，不与裸焊盘重复采购"
     },
     {
-      "id": "P051",
+      "id": "P054",
       "mpn": "B9B-XH-A(LF)(SN)",
       "lcsc": "C157966",
       "footprint": "XH9",
@@ -2691,7 +2886,7 @@
       "note": "桌宠屏幕座"
     },
     {
-      "id": "P052",
+      "id": "P055",
       "mpn": "SM02B-GHS-TB(LF)(SN)",
       "lcsc": "C189893",
       "footprint": "GH2",
@@ -2747,7 +2942,102 @@
       "note": "桌宠扬声器座"
     },
     {
-      "id": "P053",
+      "id": "P056",
+      "mpn": "PTHS252010-1R0M",
+      "lcsc": "C49333069",
+      "footprint": "PTHS252010",
+      "values": [
+        "PTHS252010-1R0M"
+      ],
+      "refs": {
+        "badge": [],
+        "dock": [],
+        "deskpet": [
+          "L2"
+        ]
+      },
+      "qty": {
+        "badge": 0,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "当前库存未取得",
+      "price_status": "待核价",
+      "source": "待核对立创中国",
+      "url": "https://www.lcsc.com/product-detail/C49333069.html",
+      "note": "1uH ±20%，4.1A，饱和电流4.8A，采购前复核",
+      "current_web_observation": {
+        "checked": "2026-12-16",
+        "source": "https://www.lcsc.com/product-detail/C49333069.html",
+        "mpn": "PTHS252010-1R0M",
+        "note": "1uH ±20%，4.1A，饱和电流4.8A，采购前复核"
+      }
+    },
+    {
+      "id": "P057",
+      "mpn": "0603WAF3302T5E",
+      "lcsc": "C4216",
+      "footprint": "R0603",
+      "values": [
+        "33k 1%"
+      ],
+      "refs": {
+        "badge": [],
+        "dock": [],
+        "deskpet": [
+          "R98"
+        ]
+      },
+      "qty": {
+        "badge": 0,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          100,
+          0.03096
+        ],
+        [
+          1000,
+          0.02664
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": null,
+      "stock_status": "当前库存未取得",
+      "price_status": "国际站美元按7.2估算，国内价待核",
+      "source": "https://www.lcsc.com/product-detail/C4216.html",
+      "url": "https://www.lcsc.com/product-detail/C4216.html",
+      "note": "",
+      "current_web_observation": {
+        "checked": "2026-12-16",
+        "source": "https://www.lcsc.com/product-detail/C4216.html",
+        "mpn": "0603WAF3302T5E",
+        "tiers": [
+          [
+            100,
+            0.0043
+          ],
+          [
+            1000,
+            0.0037
+          ]
+        ],
+        "currency": "USD",
+        "moq": 100,
+        "multiple": 100
+      }
+    },
+    {
+      "id": "P058",
       "mpn": "VEML7700-TT",
       "lcsc": "C1850416",
       "footprint": "LIGHT",
@@ -2803,7 +3093,7 @@
       "note": "环境光传感器"
     },
     {
-      "id": "P054",
+      "id": "P059",
       "mpn": "DRV5032AJDBZR",
       "lcsc": "C266120",
       "footprint": "SOT23",
@@ -2859,7 +3149,7 @@
       "note": "霍尔底座检测"
     },
     {
-      "id": "P055",
+      "id": "P060",
       "mpn": "SPH0655LM4H-1-8",
       "lcsc": "C22376158",
       "footprint": "MIC",
@@ -2915,7 +3205,7 @@
       "note": "PDM MEMS麦克风"
     },
     {
-      "id": "P056",
+      "id": "P061",
       "mpn": "MAX98357AETE+T",
       "lcsc": "C910544",
       "footprint": "AMP",
@@ -2971,7 +3261,7 @@
       "note": "I2S D类功放"
     },
     {
-      "id": "P057",
+      "id": "P062",
       "mpn": "XL9555",
       "lcsc": "C609791",
       "footprint": "TSSOP-24_4.4x7.8mm_P0.65mm",
@@ -3025,6 +3315,50 @@
       "source": "LCSC国际站API 2026-12-15 USD×7.2",
       "url": "https://www.lcsc.com/product-detail/C609791.html",
       "note": "IO扩展"
+    },
+    {
+      "id": "P063",
+      "mpn": "TPS61023DRLR",
+      "lcsc": "C919459",
+      "footprint": "TPS61023_SOT563",
+      "values": [
+        "TPS61023DRLR"
+      ],
+      "refs": {
+        "badge": [],
+        "dock": [],
+        "deskpet": [
+          "U22"
+        ]
+      },
+      "qty": {
+        "badge": 0,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [],
+      "moq": 5,
+      "multiple": 5,
+      "stock_observation": null,
+      "stock_status": "库存冲突，待订单页核对",
+      "price_status": "待核价",
+      "source": "待核对立创中国",
+      "url": "https://www.lcsc.com/product-detail/C919459.html",
+      "note": "国际站库存不一致，5+单价0.268或0.2998美元，待询国内价",
+      "current_web_observation": {
+        "checked": "2026-12-16",
+        "source": "https://item.szlcsc.com/997354.html",
+        "mpn": "TPS61023DRLR",
+        "stock": [
+          13055,
+          39130
+        ],
+        "currency": "USD",
+        "moq": 5,
+        "multiple": 5,
+        "note": "国际站库存不一致，5+单价0.268或0.2998美元，待询国内价"
+      }
     }
   ],
   "coverage": {
@@ -3047,9 +3381,11 @@
       "C16",
       "C17",
       "C50",
+      "C51",
       "C52",
       "C54",
       "C55",
+      "C56",
       "C101",
       "C102",
       "C103",
@@ -3105,7 +3441,6 @@
       "R37",
       "R38",
       "R70",
-      "R71",
       "R72",
       "R75",
       "R76",
@@ -3122,6 +3457,10 @@
       "R88",
       "R90",
       "R91",
+      "R93",
+      "R94",
+      "R95",
+      "R96",
       "R101",
       "R102",
       "SW1",
@@ -3138,7 +3477,6 @@
       "U7",
       "U8",
       "U12",
-      "U13",
       "U14",
       "U21"
     ],
@@ -3175,9 +3513,15 @@
       "C19",
       "C20",
       "C50",
+      "C51",
       "C52",
       "C54",
       "C55",
+      "C56",
+      "C58",
+      "C59",
+      "C60",
+      "C61",
       "C100",
       "C101",
       "C102",
@@ -3198,6 +3542,7 @@
       "JP1",
       "JP2",
       "L1",
+      "L2",
       "Q2",
       "Q3",
       "Q4",
@@ -3233,7 +3578,6 @@
       "R35",
       "R36",
       "R70",
-      "R71",
       "R72",
       "R75",
       "R76",
@@ -3251,6 +3595,12 @@
       "R90",
       "R91",
       "R92",
+      "R93",
+      "R94",
+      "R95",
+      "R96",
+      "R97",
+      "R98",
       "R100",
       "R101",
       "R102",
@@ -3271,10 +3621,10 @@
       "U9",
       "U10",
       "U12",
-      "U13",
       "U14",
       "U20",
-      "U21"
+      "U21",
+      "U22"
     ]
   },
   "accessories": [
@@ -3290,7 +3640,7 @@
     {
       "id": "A02",
       "item": "桌宠屏",
-      "spec": "MSP2807，2.8英寸ILI9341，50×86mm，9线；电平/供电待核",
+      "spec": "MSP2807，2.8英寸ILI9341，50×86mm，9线，供电约4.56V，屏模块J1必须断开，主板JP1/JP2为烧录用途",
       "badge": 0,
       "deskpet": 1,
       "reference_price": 30.1,
@@ -3406,33 +3756,134 @@
     }
   ],
   "source_snapshots": {
-    "C7833": {
+    "C1664": {
       "checked": "2026-12-16",
-      "mpn": "SN74LVC1G125DCKR",
+      "source": "https://www.lcsc.com/product-detail/C1664.html",
+      "mpn": "CL10C331JB8NNNC",
+      "tiers": [
+        [
+          50,
+          0.018
+        ],
+        [
+          500,
+          0.0143
+        ]
+      ],
+      "currency": "USD",
+      "moq": 50,
+      "multiple": 50
+    },
+    "C4216": {
+      "checked": "2026-12-16",
+      "source": "https://www.lcsc.com/product-detail/C4216.html",
+      "mpn": "0603WAF3302T5E",
+      "tiers": [
+        [
+          100,
+          0.0043
+        ],
+        [
+          1000,
+          0.0037
+        ]
+      ],
+      "currency": "USD",
+      "moq": 100,
+      "multiple": 100
+    },
+    "C29936": {
+      "checked": "2026-12-16",
+      "source": "https://www.lcsc.com/product-detail/C29936.html",
+      "mpn": "CL10B105KA8NNNC",
+      "tiers": [
+        [
+          10,
+          0.0214
+        ],
+        [
+          100,
+          0.0165
+        ]
+      ],
+      "currency": "USD",
+      "moq": 10,
+      "multiple": 10
+    },
+    "C23267": {
+      "checked": "2026-12-16",
+      "source": "https://www.lcsc.com/product-detail/C23267.html",
+      "mpn": "0603WAF9532T5E",
+      "note": "95.3kΩ ±1% 100mW，待核国内MOQ、价格"
+    },
+    "C5153387": {
+      "checked": "2026-12-16",
+      "source": "https://www.lcsc.com/brand/1019-280.html",
+      "mpn": "SGM2521AYS8G/TR",
       "stock": [
-        18440
+        4000
       ],
       "currency": "USD",
       "tiers": [
         [
-          5,
-          0.1255
+          1,
+          0.794
         ],
         [
-          50,
-          0.1009
+          10,
+          0.6103
         ],
         [
-          150,
-          0.0886
+          30,
+          0.5184
+        ],
+        [
+          100,
+          0.4266
         ]
+      ]
+    },
+    "C919459": {
+      "checked": "2026-12-16",
+      "source": "https://item.szlcsc.com/997354.html",
+      "mpn": "TPS61023DRLR",
+      "stock": [
+        13055,
+        39130
       ],
+      "currency": "USD",
       "moq": 5,
       "multiple": 5,
-      "source": "https://www.lcsc.com/product-detail/C7833.html"
+      "note": "国际站库存不一致，5+单价0.268或0.2998美元，待询国内价"
+    },
+    "C49333069": {
+      "checked": "2026-12-16",
+      "source": "https://www.lcsc.com/product-detail/C49333069.html",
+      "mpn": "PTHS252010-1R0M",
+      "note": "1uH ±20%，4.1A，饱和电流4.8A，采购前复核"
+    },
+    "C861231": {
+      "checked": "2026-12-16",
+      "source": "https://item.szlcsc.com/921569.html",
+      "mpn": "RT0603BRD07220KL",
+      "stock": [
+        16430
+      ],
+      "currency": "USD",
+      "tiers": [
+        [
+          10,
+          0.0532
+        ],
+        [
+          100,
+          0.045
+        ]
+      ]
     },
     "C456106": {
       "checked": "2026-12-16",
+      "source": "https://www.lcsc.com/product-detail/C456106.html",
       "mpn": "PMEG3010ER,115",
       "stock": [
         3085,
@@ -3455,41 +3906,19 @@
       ],
       "moq": 5,
       "multiple": 5,
-      "source": "https://www.lcsc.com/product-detail/C456106.html",
       "note": "详情页和图片页库存不一致，需订单页复核"
     },
     "C2871498": {
       "checked": "2026-12-16",
+      "source": "https://item.szlcsc.com/3076175.html",
       "mpn": "TLV7032DDFR",
       "stock": null,
       "currency": null,
-      "tiers": [],
-      "source": "https://item.szlcsc.com/3076175.html"
-    },
-    "C7465129": {
-      "checked": "2026-12-16",
-      "mpn": "P14C3ND",
-      "stock": [
-        0
-      ],
-      "currency": "USD",
-      "tiers": [
-        [
-          5,
-          0.1134
-        ],
-        [
-          50,
-          0.0891
-        ]
-      ],
-      "moq": 5,
-      "multiple": 5,
-      "source": "https://www.lcsc.com/zh-CN/product-detail/C7465129.html",
-      "note": "缺货参考价，不可作为已可购料"
+      "tiers": []
     }
   },
   "limitations": [
+    "国际站美元采用7.2假设汇率，MOQ与倍数未核实时暂按1或最低阶梯估算，非国内采购承诺",
     "原理图仍可能调整，BOM不是制造放行版本",
     "参考价不等于当前人民币结算价；外币原始观察单独保留",
     "电池由用户自购但不从完整成本删除",

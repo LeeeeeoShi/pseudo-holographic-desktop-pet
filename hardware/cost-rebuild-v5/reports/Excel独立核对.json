@@ -1,15 +1,17 @@
 {
-  "file_sha256": "82a101e440e83151a356a6932ba98399babb6d936521b02f7b06c8bed32dba91",
-  "five_each_board_cash_reference": 1176.1965,
-  "twenty_each_board_cash_reference": 4013.858,
-  "formula_count": 2322,
-  "native_hyperlinks": 48,
-  "coverage": {
-    "badge": 112,
-    "dock": 9,
-    "deskpet": 121
-  },
-  "independent_check": "PASS",
-  "complete_budget": "待核价",
-  "old_missing_vs_zero_test": "Previous stage tested input distinction; no new scenario execution claimed"
+  "sha256": "2c631895de451b80818a8f2f2b7df946f20636726cb23af251b5a3a5770ddcc4",
+  "board_only_partial_cash": [
+    [
+      571.5257465055117,
+      683.5259534944882
+    ],
+    [
+      1931.8848116949248,
+      2319.7807883050755
+    ]
+  ],
+  "rows": 63,
+  "no_price": 14,
+  "coverage_and_counts_checked": true,
+  "domestic_quotes_verified": false
 }

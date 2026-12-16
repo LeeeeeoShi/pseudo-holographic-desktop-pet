@@ -5,7 +5,7 @@
     "EN2_available_current_at_1p4V_uA": 150.66506650665065,
     "EN2_threshold_sink_max_uA": 10,
     "EN2_unloaded_upper_bound_at_CHG_IN_6p18_V": 3.1209,
-    "input_condition": "BQ IN within its guaranteed operating range; protected steady-state CHG_IN assumed <=6.18V. This does not approve the P14 full-temperature/transient bounds.",
+    "input_condition": "BQ IN within its guaranteed operating range; protected steady-state CHG_IN assumed <=6.18V. This does not approve the SGM2521A full-temperature/transient bounds.",
     "backlight_default": "external 100k pull-down, independent of application firmware",
     "resistor_MPN_value_checked_refs": [
       "R1",
@@ -21,7 +21,10 @@
       "R33",
       "R35",
       "R36",
-      "R91"
+      "R70",
+      "R91",
+      "R93",
+      "R94"
     ],
     "not_measured": [
       "batteryless USB enumeration/ROM entry/full flash/readback",
@@ -44,7 +47,7 @@
     "EN2_available_current_at_1p4V_uA": 150.66506650665065,
     "EN2_threshold_sink_max_uA": 10,
     "EN2_unloaded_upper_bound_at_CHG_IN_6p18_V": 3.1209,
-    "input_condition": "BQ IN within its guaranteed operating range; protected steady-state CHG_IN assumed <=6.18V. This does not approve the P14 full-temperature/transient bounds.",
+    "input_condition": "BQ IN within its guaranteed operating range; protected steady-state CHG_IN assumed <=6.18V. This does not approve the SGM2521A full-temperature/transient bounds.",
     "backlight_default": "external 100k pull-down, independent of application firmware",
     "resistor_MPN_value_checked_refs": [
       "R1",
@@ -61,8 +64,12 @@
       "R33",
       "R34",
       "R36",
+      "R70",
       "R91",
-      "R92"
+      "R92",
+      "R93",
+      "R94",
+      "R98"
     ],
     "not_measured": [
       "batteryless USB enumeration/ROM entry/full flash/readback",

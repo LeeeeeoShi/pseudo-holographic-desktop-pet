@@ -1,7 +1,4 @@
 {
-  "source_sha256": {
-    "verify_input_paths.py": "732a16309b1d43eccb89718f7d7b32e5b6e99470afa2a29a17a5f1e3ee1aeb4e",
-    "verify_batteryless_startup.py": "adaff30e6d37b5146f93ca1f69748d26cd36536a438bad8cbd3a34e1f6e6db6c"
-  },
-  "adaptation": "Only product loop, netlist location and output location changed for this independent repository. Electrical assertions and equations retained."
+  "verify_input_paths.py": "40dd2bffefe04618f18559af4a0c1185dfb74c24bdb20473a6c016b8d5b449cb",
+  "verify_batteryless_startup.py": "a0c8808ead9b1d19c099b7e872aeeeb10f5f63d393f18231ae8299f6e8bc8c8a"
 }
