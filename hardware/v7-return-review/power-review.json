@@ -1,0 +1,40 @@
+{
+  "badge": {
+    "sha256": "ed305957f5cf0f109c88abb057b67628db22bdcfac2d1e2d58a5c19cc05e2a7f",
+    "static_pin_checks": "pass",
+    "RILIM_A": [
+      0.29792572017382735,
+      0.3930709813062754
+    ],
+    "Vgs_4V75_to_5V50_at_fused": [
+      2.586349136508635,
+      3.0491821275661435
+    ],
+    "common_ground_reverse_DC_assumes_dock_minus_0V": "gate=0, drain=+5 V, body diode reverse biased",
+    "Q7_drop_25C_V": 0.01886740710270122,
+    "Q7_loss_25C_W": 0.0074162302245637576,
+    "remaining_loss_budget_V_at_4V75": 0.2311325928972988,
+    "upper_VGS12_fused_V": 21.645148514851485,
+    "lower_VGS2p5_fused_V": 4.591414141414141,
+    "release": false
+  },
+  "deskpet": {
+    "sha256": "9eaa444bf6bfe2dce0c4a58e329be3230547f25d16ef1c7201f555afd897d265",
+    "static_pin_checks": "pass",
+    "RILIM_A": [
+      0.29792572017382735,
+      0.3930709813062754
+    ],
+    "Vgs_4V75_to_5V50_at_fused": [
+      2.586349136508635,
+      3.0491821275661435
+    ],
+    "common_ground_reverse_DC_assumes_dock_minus_0V": "gate=0, drain=+5 V, body diode reverse biased",
+    "Q7_drop_25C_V": 0.01886740710270122,
+    "Q7_loss_25C_W": 0.0074162302245637576,
+    "remaining_loss_budget_V_at_4V75": 0.2311325928972988,
+    "upper_VGS12_fused_V": 21.645148514851485,
+    "lower_VGS2p5_fused_V": 4.591414141414141,
+    "release": false
+  }
+}
