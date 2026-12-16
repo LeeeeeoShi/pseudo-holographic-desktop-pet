@@ -4,7 +4,7 @@
   "fp-lib-table": "9eb5b69347d4f3fe17eed652a25c314578d6a1394945ebdf8196faf95fadfb02",
   "BoardParts.kicad_sym": "73cf0658ecb6e7a6ffec86bf38fd5782743bf315882ae3c62aa7faae7f4effca",
   "work.kicad_pro": "3714b2b766b10f24e673c4debe6ef0a67d64fe11639fc825a9cd081d75a45c51",
-  "README.md": "d911be6ee8b8fd34ecfafec097ef40a4742978a73df36cc990ace146f665a4fd",
+  "README.md": "a06ac124c01734918566967ddd56947343036877df8fe67042b2ead579fd51ad",
   "power-netlist.xml": "a88fe949a4d1ac527dfd6af65e0bd165fc8cc15ed51f41611db0fd284ef082d8",
   "power-erc.json": "f041221e27e2fbac5ed3cf8bc4031f2cab995a13475cfdb3de5ce843b7981a08",
   "power-review.json": "6d17c4aef46a38be3891922254ef7e9727256f38115eb4ec3fadd50f0b35a59b",
@@ -55,5 +55,9 @@
   "BoardParts.pretty/LIGHT.kicad_mod": "41e87bba1ef872d853377c872a69957d560712eecd2502b85845982b51f31021",
   "BoardParts.pretty/SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm.kicad_mod": "6a0b40ac67b1a9813a7ca3218eec6e58eb1088a2b1e2cb7daadf5cf260b669d5",
   "BoardParts.pretty/C1206.kicad_mod": "c88562341c145a8a5a5721c9462722a36949b22362c70c98a0718c35b89445e1",
-  "BoardParts.pretty/MIC.kicad_mod": "d75734a585b70ef20213b76139bcae36263d4c28bb917abf99fc28fbb4bdde22"
+  "BoardParts.pretty/MIC.kicad_mod": "d75734a585b70ef20213b76139bcae36263d4c28bb917abf99fc28fbb4bdde22",
+  "reports/\u5f53\u524d\u9636\u6bb5\u6838\u67e5.json": "107c584b6ced7eeff4218c4e933b8b29891cb859f6824e0f20c8c75d0190174b",
+  "reports/\u7acb\u521b\u516c\u5f00\u62a5\u4ef7.json": "42ef3f9f6a29ea6e0be67eace5cc8c4d30766a323bbb5aad168963fba2809e7b",
+  "reports/\u5427\u5527\u684c\u5ba0_R7_BOM\u4e0e\u8d39\u7528_\u5f85\u6838\u4ef7_20261217.xlsx": "24a7f42701ea4dd0d61a2d5793979d4036d14542ab0a9017e2b3168a7ecf1200",
+  "reports/Excel\u72ec\u7acb\u6838\u5bf9.json": "7f6fbfbb5b7243a04591029aff52b73298082f7fd7a01cccbc0cca65663af6b2"
 }

@@ -1,0 +1,52 @@
+{
+  "badge": {
+    "ERC": 0,
+    "DRC_errors": 0,
+    "opens": 0,
+    "parity": 0,
+    "warnings": {
+      "missing_courtyard": 33
+    },
+    "open_pairs": [],
+    "netlist_refs": 118,
+    "sha256": {
+      "work.kicad_sch": "11641a21ee14934a3fed572dd7a5b7d1a0b880965364a1e5bc21a28d82a1aec9",
+      "work.kicad_pro": "3714b2b766b10f24e673c4debe6ef0a67d64fe11639fc825a9cd081d75a45c51",
+      "work.kicad_pcb": "ed305957f5cf0f109c88abb057b67628db22bdcfac2d1e2d58a5c19cc05e2a7f"
+    },
+    "release": false
+  },
+  "badge-dock": {
+    "ERC": 0,
+    "DRC_errors": 0,
+    "opens": 0,
+    "parity": 0,
+    "warnings": {},
+    "open_pairs": [],
+    "netlist_refs": 9,
+    "sha256": {
+      "work.kicad_sch": "0b5ff72c4fd2be336da5ed11c5c71fed8fd5ccb22d55f0c70389ab5c18b03876",
+      "work.kicad_pro": "a2dd0b015742d37fc2200d0fbda4ffb110632eda5057273418871262c6be5316",
+      "work.kicad_pcb": "3449e80d0cba26e71382a8619ce58ddb993d12ab18dbb862883602ffdc8b822c"
+    },
+    "release": false
+  },
+  "deskpet": {
+    "ERC": 0,
+    "DRC_errors": 0,
+    "opens": 0,
+    "parity": 0,
+    "warnings": {
+      "missing_courtyard": 35
+    },
+    "open_pairs": [],
+    "netlist_refs": 135,
+    "sha256": {
+      "work.kicad_sch": "10b8d015bc3217e43e14ed8dbb1d1d286e10b07d29a48be6d398c27b8b5d1051",
+      "work.kicad_pro": "3714b2b766b10f24e673c4debe6ef0a67d64fe11639fc825a9cd081d75a45c51",
+      "work.kicad_dru": "4755aaddb3419527ad6e7561dc42192ecb240a8a572acab2a9716a118a688fab",
+      "work.kicad_pcb": "9eaa444bf6bfe2dce0c4a58e329be3230547f25d16ef1c7201f555afd897d265"
+    },
+    "release": false
+  }
+}
