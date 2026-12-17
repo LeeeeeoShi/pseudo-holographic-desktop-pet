@@ -1,0 +1,48 @@
+{
+  "badge": {
+    "board_sha256": "42f51ad920cc7ab22ec19dadc67b7006bfb26e8d25af141869deffa9101217b3",
+    "thickness_mm": 1.0,
+    "copper_layers": 4,
+    "In1_route_mm": {
+      "BL_REF": 5.681,
+      "IMU_INT": 33.199,
+      "SDA": 4.594,
+      "INPUT_OK_N": 3.014,
+      "KEY_MAIN": 21.676,
+      "BRIDGE_3V3": 22.342,
+      "VBUS_SENSE": 36.979,
+      "CC2": 44.393,
+      "VSYS": 10.133,
+      "NTC_SENS": 21.657,
+      "BOOT": 37.215,
+      "KEY_MODE": 10.145,
+      "LED_CTL": 16.659,
+      "CC1": 20.613,
+      "USB_HOLD": 22.957,
+      "UART_TX": 17.104,
+      "UART_RX": 5.431,
+      "ACT_N": 22.628,
+      "BRIDGE_DTR": 19.683,
+      "RTS_PC": 8.052,
+      "BRIDGE_RTS": 14.842
+    },
+    "missing_center_samples": {
+      "SERVICE_DP": 20,
+      "SERVICE_DM": 20
+    },
+    "missing_outside_0p55mm_from_own_signal_via": {},
+    "release": false
+  },
+  "deskpet": {
+    "board_sha256": "d72e02807134534885caab2e71f2f765be978a834343b37312cbacb5e11c6ceb",
+    "thickness_mm": 1.6,
+    "copper_layers": 4,
+    "In1_route_mm": {},
+    "missing_center_samples": {
+      "SERVICE_DP": 21,
+      "SERVICE_DM": 21
+    },
+    "missing_outside_0p55mm_from_own_signal_via": {},
+    "release": false
+  }
+}
