@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "BoardParts") (type "KiCad") (uri "${KIPRJMOD}/BoardParts.kicad_sym") (options "") (descr "Project symbols")))

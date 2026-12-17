@@ -1,0 +1,8 @@
+(footprint "MOUNT27" (version 20221018) (generator pcbnew)
+  (layer "F.Cu")
+  (attr through_hole board_only exclude_from_pos_files exclude_from_bom)
+  (fp_text reference "REF**" (at 0 -2.15 0) (layer "F.Fab") (effects (font (size 0.9 0.9) (thickness 0.13))) (tstamp ac01f428-edf1-5779-9018-bf7e25c7eb9c))
+  (fp_text value "MOUNT27" (at 0 2.2 0) (layer "F.Fab") hide (effects (font (size 0.65 0.65) (thickness 0.1))) (tstamp 43585498-5075-5b65-90b5-128d471ce748))
+  (fp_rect (start -1.5 -1.5) (end 1.5 1.5) (layer "F.Fab") (width 0.1) (fill none) (tstamp 6f3598db-774c-5916-a556-bff79d9ca695))
+  (pad "" np_thru_hole circle (at 0 0 0) (size 2.7 2.7) (drill 2.7) (layers "*.Cu" "*.Mask") (tstamp 14cb4fb7-f1bf-507e-b890-80a638757923))
+)
