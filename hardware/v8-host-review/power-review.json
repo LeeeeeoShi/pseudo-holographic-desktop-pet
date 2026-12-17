@@ -1,0 +1,243 @@
+{
+  "badge": {
+    "sha256": "ad7a9938349ed36eed2b29561e97bd4517867d43726576e5cb891e7c4dded287",
+    "static_pin_checks": "pass",
+    "RILIM_A": [
+      0.29792572017382735,
+      0.3930709813062754
+    ],
+    "Vgs_4V75_to_5V50_at_fused": [
+      2.586349136508635,
+      3.0491821275661435
+    ],
+    "common_ground_reverse_DC_assumes_dock_minus_0V": "gate=0, drain=+5 V, body diode reverse biased",
+    "Q7_drop_25C_V": 0.01886740710270122,
+    "Q7_loss_25C_W": 0.0074162302245637576,
+    "remaining_loss_budget_V_at_4V75": 0.2311325928972988,
+    "upper_VGS12_fused_V": 21.645148514851485,
+    "lower_VGS2p5_fused_V": 4.591414141414141,
+    "release": false,
+    "jumpers_orientation_jp1_jp2_pair": [
+      [
+        "A",
+        0,
+        0,
+        false
+      ],
+      [
+        "A",
+        0,
+        1,
+        false
+      ],
+      [
+        "A",
+        1,
+        0,
+        false
+      ],
+      [
+        "A",
+        1,
+        1,
+        true
+      ],
+      [
+        "B",
+        0,
+        0,
+        false
+      ],
+      [
+        "B",
+        0,
+        1,
+        false
+      ],
+      [
+        "B",
+        1,
+        0,
+        false
+      ],
+      [
+        "B",
+        1,
+        1,
+        true
+      ]
+    ],
+    "USB_charge_path_not_through_jumpers": true,
+    "CHG_IN_nodes": [
+      "C104.1",
+      "C6.1",
+      "R14.1",
+      "R15.2",
+      "U12.5",
+      "U23.1",
+      "U23.3",
+      "U4.13"
+    ]
+  },
+  "deskpet": {
+    "sha256": "a1b06129dd8ad1eee192bd3e000145859d8264dd78709e531b44e1ebecf49d6e",
+    "static_pin_checks": "pass",
+    "RILIM_A": [
+      0.29792572017382735,
+      0.3930709813062754
+    ],
+    "Vgs_4V75_to_5V50_at_fused": [
+      2.586349136508635,
+      3.0491821275661435
+    ],
+    "common_ground_reverse_DC_assumes_dock_minus_0V": "gate=0, drain=+5 V, body diode reverse biased",
+    "Q7_drop_25C_V": 0.01886740710270122,
+    "Q7_loss_25C_W": 0.0074162302245637576,
+    "remaining_loss_budget_V_at_4V75": 0.2311325928972988,
+    "upper_VGS12_fused_V": 21.645148514851485,
+    "lower_VGS2p5_fused_V": 4.591414141414141,
+    "release": false,
+    "jumpers_orientation_jp1_jp2_pair": [
+      [
+        "A",
+        0,
+        0,
+        false
+      ],
+      [
+        "A",
+        0,
+        1,
+        false
+      ],
+      [
+        "A",
+        1,
+        0,
+        false
+      ],
+      [
+        "A",
+        1,
+        1,
+        true
+      ],
+      [
+        "B",
+        0,
+        0,
+        false
+      ],
+      [
+        "B",
+        0,
+        1,
+        false
+      ],
+      [
+        "B",
+        1,
+        0,
+        false
+      ],
+      [
+        "B",
+        1,
+        1,
+        true
+      ]
+    ],
+    "USB_charge_path_not_through_jumpers": true,
+    "CHG_IN_nodes": [
+      "C104.1",
+      "C6.1",
+      "R14.1",
+      "R15.2",
+      "U12.5",
+      "U23.1",
+      "U23.3",
+      "U4.13"
+    ]
+  },
+  "limits": {
+    "CC_Vref_nominal_V": 0.6567961165048543,
+    "CC_Vref_V_divider_only_at_3.3V": [
+      0.6557446003376608,
+      0.6578488993374652
+    ],
+    "port_budget_left_if_configured_500mA_and_bridge_25mA_mA": 81.92901869372463,
+    "measured": false
+  },
+  "steady_state_model": [
+    {
+      "usb": 0,
+      "mag": 0,
+      "cc_above_threshold": 0,
+      "ACT_low": 0,
+      "mode": "no supply"
+    },
+    {
+      "usb": 0,
+      "mag": 1,
+      "cc_above_threshold": 0,
+      "ACT_low": 0,
+      "mode": "ILIM"
+    },
+    {
+      "usb": 1,
+      "mag": 0,
+      "cc_above_threshold": 0,
+      "ACT_low": 0,
+      "mode": "standby"
+    },
+    {
+      "usb": 1,
+      "mag": 0,
+      "cc_above_threshold": 0,
+      "ACT_low": 1,
+      "mode": "ILIM"
+    },
+    {
+      "usb": 1,
+      "mag": 0,
+      "cc_above_threshold": 1,
+      "ACT_low": 0,
+      "mode": "ILIM"
+    },
+    {
+      "usb": 1,
+      "mag": 0,
+      "cc_above_threshold": 1,
+      "ACT_low": 1,
+      "mode": "ILIM"
+    },
+    {
+      "usb": 1,
+      "mag": 1,
+      "cc_above_threshold": 0,
+      "ACT_low": 0,
+      "mode": "standby"
+    },
+    {
+      "usb": 1,
+      "mag": 1,
+      "cc_above_threshold": 0,
+      "ACT_low": 1,
+      "mode": "ILIM"
+    },
+    {
+      "usb": 1,
+      "mag": 1,
+      "cc_above_threshold": 1,
+      "ACT_low": 0,
+      "mode": "ILIM"
+    },
+    {
+      "usb": 1,
+      "mag": 1,
+      "cc_above_threshold": 1,
+      "ACT_low": 1,
+      "mode": "ILIM"
+    }
+  ]
+}

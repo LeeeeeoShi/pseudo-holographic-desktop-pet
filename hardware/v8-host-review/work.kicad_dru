@@ -1,0 +1,15 @@
+(version 1)
+
+(rule "USB L3 controlled trace width"
+  (layer "In2.Cu")
+  (condition "A.Type == 'Track' && (A.NetName == 'SERVICE_DM' || A.NetName == 'SERVICE_DP')")
+  (constraint track_width (min 0.149mm) (opt 0.150mm) (max 0.151mm)))
+
+(rule "USB L3 minimum edge gap"
+  (layer "In2.Cu")
+  (condition "A.Type == 'Track' && B.Type == 'Track' && ((A.NetName == 'SERVICE_DM' && B.NetName == 'SERVICE_DP') || (A.NetName == 'SERVICE_DP' && B.NetName == 'SERVICE_DM'))")
+  (constraint clearance (min 0.198mm)))
+
+(rule "R8 service pair surface width"
+  (condition "A.Type == 'Track' && (A.Layer == 'F.Cu' || A.Layer == 'B.Cu') && (A.NetName == 'SERVICE_DM' || A.NetName == 'SERVICE_DP')")
+  (constraint track_width (min 0.18mm) (opt 0.18mm) (max 0.18mm)))
