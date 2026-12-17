@@ -1,0 +1,4622 @@
+{
+  "as_of": "2026-12-17",
+  "version": "R9 磁吸改版与 USB 布线，待验证禁止生产",
+  "rows": [
+    {
+      "id": "P001",
+      "mpn": "CL10B105KA8NNNC",
+      "lcsc": "C29936",
+      "footprint": "C0603",
+      "values": [
+        "1u"
+      ],
+      "refs": {
+        "badge": [
+          "C1",
+          "C4",
+          "C5",
+          "C15",
+          "C16",
+          "C54",
+          "C104"
+        ],
+        "dock": [],
+        "deskpet": [
+          "C1",
+          "C4",
+          "C5",
+          "C54",
+          "C104"
+        ]
+      },
+      "qty": {
+        "badge": 7,
+        "dock": 0,
+        "deskpet": 5
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0251
+        ]
+      ],
+      "moq": 10,
+      "multiple": 10,
+      "stock_observation": 4749030,
+      "stock_status": "公开价试算 · 页面 4652444 / 可用 4652440，起购 10",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/30690.html",
+      "url": "https://item.szlcsc.com/30690.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。1uF 25V/10V",
+      "current_web_observation": {
+        "checked": "2026-12-16",
+        "source": "https://www.lcsc.com/product-detail/C29936.html",
+        "mpn": "CL10B105KA8NNNC",
+        "tiers": [
+          [
+            10,
+            0.0214
+          ],
+          [
+            100,
+            0.0165
+          ]
+        ],
+        "currency": "USD",
+        "moq": 10,
+        "multiple": 10
+      }
+    },
+    {
+      "id": "P002",
+      "mpn": "CL21B106KOQNNNE",
+      "lcsc": "C95841",
+      "footprint": "C0805",
+      "values": [
+        "10u"
+      ],
+      "refs": {
+        "badge": [
+          "C2",
+          "C6",
+          "C7",
+          "C8",
+          "C10",
+          "C105"
+        ],
+        "dock": [],
+        "deskpet": [
+          "C2",
+          "C6",
+          "C7",
+          "C8",
+          "C10",
+          "C15",
+          "C20",
+          "C59",
+          "C60",
+          "C61",
+          "C105"
+        ]
+      },
+      "qty": {
+        "badge": 6,
+        "dock": 0,
+        "deskpet": 11
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.1251
+        ]
+      ],
+      "moq": 10,
+      "multiple": 10,
+      "stock_observation": 94470,
+      "stock_status": "公开价试算 · 页面 88827 / 可用 88820，起购 10",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/97045.html",
+      "url": "https://item.szlcsc.com/97045.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。10uF"
+    },
+    {
+      "id": "P003",
+      "mpn": "CL10B104KB8NNNC",
+      "lcsc": "C1591",
+      "footprint": "C0603",
+      "values": [
+        "100n",
+        "100n 50V"
+      ],
+      "refs": {
+        "badge": [
+          "C3",
+          "C9",
+          "C13",
+          "C14",
+          "C17",
+          "C50",
+          "C51",
+          "C52",
+          "C55",
+          "C106",
+          "C107",
+          "C108"
+        ],
+        "dock": [],
+        "deskpet": [
+          "C3",
+          "C9",
+          "C13",
+          "C14",
+          "C16",
+          "C17",
+          "C18",
+          "C19",
+          "C50",
+          "C51",
+          "C52",
+          "C55",
+          "C58",
+          "C100",
+          "C106",
+          "C107",
+          "C108"
+        ]
+      },
+      "qty": {
+        "badge": 12,
+        "dock": 0,
+        "deskpet": 17
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0175
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": 2014300,
+      "stock_status": "公开价试算 · 页面 92500 / 可用 92500，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/1943.html",
+      "url": "https://item.szlcsc.com/1943.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。BOM统一为C1591 50V"
+    },
+    {
+      "id": "P004",
+      "mpn": "CL31A476MPHNNNE",
+      "lcsc": "C96123",
+      "footprint": "C1206",
+      "values": [
+        "CL31A476MPHNNNE"
+      ],
+      "refs": {
+        "badge": [
+          "C11",
+          "C12"
+        ],
+        "dock": [],
+        "deskpet": [
+          "C11",
+          "C12"
+        ]
+      },
+      "qty": {
+        "badge": 2,
+        "dock": 0,
+        "deskpet": 2
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.3234
+        ]
+      ],
+      "moq": 5,
+      "multiple": 5,
+      "stock_observation": 2790,
+      "stock_status": "公开价试算 · 页面 106030 / 可用 106030，起购 5",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/97327.html",
+      "url": "https://item.szlcsc.com/97327.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。47uF 输出电容"
+    },
+    {
+      "id": "P005",
+      "mpn": "CL10C331JB8NNNC",
+      "lcsc": "C1664",
+      "footprint": "C0603",
+      "values": [
+        "330p 50V 5%"
+      ],
+      "refs": {
+        "badge": [
+          "C56"
+        ],
+        "dock": [],
+        "deskpet": [
+          "C56"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0436
+        ]
+      ],
+      "moq": 50,
+      "multiple": 50,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 230186 / 可用 230150，起购 50",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/2016.html",
+      "url": "https://item.szlcsc.com/2016.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。",
+      "current_web_observation": {
+        "checked": "2026-12-16",
+        "source": "https://www.lcsc.com/product-detail/C1664.html",
+        "mpn": "CL10C331JB8NNNC",
+        "tiers": [
+          [
+            50,
+            0.018
+          ],
+          [
+            500,
+            0.0143
+          ]
+        ],
+        "currency": "USD",
+        "moq": 50,
+        "multiple": 50
+      }
+    },
+    {
+      "id": "P006",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "C0603",
+      "values": [
+        "100n 50V"
+      ],
+      "refs": {
+        "badge": [
+          "C101",
+          "C102",
+          "C103"
+        ],
+        "dock": [
+          "C1"
+        ],
+        "deskpet": [
+          "C101",
+          "C102",
+          "C103"
+        ]
+      },
+      "qty": {
+        "badge": 3,
+        "dock": 1,
+        "deskpet": 3
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0124
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 4100 / 可用 4100，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/15331.html",
+      "url": "https://item.szlcsc.com/15331.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。"
+    },
+    {
+      "id": "P007",
+      "mpn": "SMF12CA",
+      "lcsc": "C1851360",
+      "footprint": "SOD123",
+      "values": [
+        "SMF12CA"
+      ],
+      "refs": {
+        "badge": [
+          "D1",
+          "D2"
+        ],
+        "dock": [
+          "D1"
+        ],
+        "deskpet": [
+          "D1",
+          "D2"
+        ]
+      },
+      "qty": {
+        "badge": 2,
+        "dock": 1,
+        "deskpet": 2
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.7774
+        ]
+      ],
+      "moq": 5,
+      "multiple": 5,
+      "stock_observation": 13990,
+      "stock_status": "公开价试算 · 页面 12038 / 可用 12035，起购 5",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/1942173.html",
+      "url": "https://item.szlcsc.com/1942173.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。双向TVS 12V 200W 钳位~19.9V"
+    },
+    {
+      "id": "P008",
+      "mpn": "LTST-C190KRKT",
+      "lcsc": "C94869",
+      "footprint": "LED",
+      "values": [
+        "LTST-C190KRKT"
+      ],
+      "refs": {
+        "badge": [
+          "D3"
+        ],
+        "dock": [],
+        "deskpet": [
+          "D3"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0621
+        ]
+      ],
+      "moq": 20,
+      "multiple": 20,
+      "stock_observation": 279060,
+      "stock_status": "公开价试算 · 页面 259061 / 可用 259060，起购 20",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/96069.html",
+      "url": "https://item.szlcsc.com/96069.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。状态LED"
+    },
+    {
+      "id": "P009",
+      "mpn": "BZT52C6V2",
+      "lcsc": "C541652",
+      "footprint": "SOD123",
+      "values": [
+        "BZT52C6V2"
+      ],
+      "refs": {
+        "badge": [
+          "D6"
+        ],
+        "dock": [],
+        "deskpet": [
+          "D6"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0507
+        ]
+      ],
+      "moq": 50,
+      "multiple": 50,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 2882 / 可用 2850，起购 50",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/562239.html",
+      "url": "https://item.szlcsc.com/562239.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。采购候选。封装与网表值匹配，温漂、功率和脉冲能力待核。 按安邦器件重新核实钳位特性后再采购。"
+    },
+    {
+      "id": "P010",
+      "mpn": "0467.750NRHF",
+      "lcsc": "C206991",
+      "footprint": "FUSE0603",
+      "values": [
+        "0467.750NRHF"
+      ],
+      "refs": {
+        "badge": [
+          "F1",
+          "F2"
+        ],
+        "dock": [
+          "F1"
+        ],
+        "deskpet": [
+          "F1",
+          "F2"
+        ]
+      },
+      "qty": {
+        "badge": 2,
+        "dock": 1,
+        "deskpet": 2
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.1852
+        ]
+      ],
+      "moq": 10,
+      "multiple": 10,
+      "stock_observation": 17830,
+      "stock_status": "公开价试算 · 页面 17761 / 可用 17760，起购 10",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/208110.html",
+      "url": "https://item.szlcsc.com/208110.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。0.75A保险丝"
+    },
+    {
+      "id": "P011",
+      "mpn": "HC-TYPE-C-16P-012B",
+      "lcsc": "C55014000",
+      "footprint": "HC_TYPE_C_16P_012B",
+      "values": [
+        "HC-TYPE-C-16P-012B"
+      ],
+      "refs": {
+        "badge": [
+          "J1"
+        ],
+        "dock": [
+          "J1"
+        ],
+        "deskpet": [
+          "J1"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 1,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.3323
+        ]
+      ],
+      "moq": 5,
+      "multiple": 5,
+      "stock_observation": 2155,
+      "stock_status": "公开价试算 · 页面 2157 / 可用 2155，起购 5",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/58598740.html",
+      "url": "https://item.szlcsc.com/58598740.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。USB-C充电+烧录口"
+    },
+    {
+      "id": "P012",
+      "mpn": "PCB焊盘，不单独采购",
+      "lcsc": "",
+      "footprint": "MAG6",
+      "values": [
+        "Dock contacts"
+      ],
+      "refs": {
+        "badge": [
+          "J2"
+        ],
+        "dock": [],
+        "deskpet": []
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 0
+      },
+      "purchase": false,
+      "tiers_cny_reference": [
+        [
+          1,
+          0
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "未复核当前库存",
+      "price_status": "随PCB制造，不单独采购",
+      "source": "PCB工艺",
+      "url": "",
+      "note": "磁铁、弹簧针等另列，不与裸焊盘重复采购"
+    },
+    {
+      "id": "P013",
+      "mpn": "SM03B-GHS-TB(LF)(SN)",
+      "lcsc": "C514175",
+      "footprint": "GH3",
+      "values": [
+        "SM03B-GHS-TB(LF)(SN)"
+      ],
+      "refs": {
+        "badge": [
+          "J3"
+        ],
+        "dock": [],
+        "deskpet": [
+          "J3"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.7431
+        ]
+      ],
+      "moq": 5,
+      "multiple": 5,
+      "stock_observation": 10700,
+      "stock_status": "公开价试算 · 页面 10042 / 可用 10040，起购 5",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/529631.html",
+      "url": "https://item.szlcsc.com/529631.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。电池座 1=BAT 2=GND 3=NTC"
+    },
+    {
+      "id": "P014",
+      "mpn": "PCB焊盘，不单独采购",
+      "lcsc": "",
+      "footprint": "HDR6",
+      "values": [
+        "Service pads"
+      ],
+      "refs": {
+        "badge": [
+          "J4"
+        ],
+        "dock": [],
+        "deskpet": [
+          "J4"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": false,
+      "tiers_cny_reference": [
+        [
+          1,
+          0
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "未复核当前库存",
+      "price_status": "随PCB制造，不单独采购",
+      "source": "PCB工艺",
+      "url": "",
+      "note": "磁铁、弹簧针等另列，不与裸焊盘重复采购"
+    },
+    {
+      "id": "P015",
+      "mpn": "FH12-16S-0.5SH",
+      "lcsc": "C596731",
+      "footprint": "FPC16",
+      "values": [
+        "FH12-16S-0.5SH"
+      ],
+      "refs": {
+        "badge": [
+          "J5"
+        ],
+        "dock": [],
+        "deskpet": []
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 0
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          7.799
+        ],
+        [
+          10,
+          6.6902
+        ],
+        [
+          30,
+          6.1294
+        ],
+        [
+          100,
+          5.5814
+        ],
+        [
+          500,
+          4.8658
+        ],
+        [
+          1000,
+          4.6987
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": 2629,
+      "stock_status": "型号不一致 · 页面 2549 / 可用 2549，起购 1",
+      "price_status": "历史汇率折算参考，非人民币现价",
+      "source": "LCSC国际站API 2026-12-15 USD×7.2",
+      "url": "https://www.lcsc.com/product-detail/C596731.html",
+      "note": "吧唧屏幕FPC"
+    },
+    {
+      "id": "P016",
+      "mpn": "PCB焊盘，不单独采购",
+      "lcsc": "",
+      "footprint": "OPEN_SERVICE",
+      "values": [
+        "D- OPEN",
+        "D+ OPEN"
+      ],
+      "refs": {
+        "badge": [
+          "JP1",
+          "JP2"
+        ],
+        "dock": [],
+        "deskpet": [
+          "JP1",
+          "JP2"
+        ]
+      },
+      "qty": {
+        "badge": 2,
+        "dock": 0,
+        "deskpet": 2
+      },
+      "purchase": false,
+      "tiers_cny_reference": [
+        [
+          1,
+          0
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "未复核当前库存",
+      "price_status": "随PCB制造，不单独采购",
+      "source": "PCB工艺",
+      "url": "",
+      "note": "磁铁、弹簧针等另列，不与裸焊盘重复采购"
+    },
+    {
+      "id": "P017",
+      "mpn": "PTHS252010-R47M",
+      "lcsc": "C49333067",
+      "footprint": "PTHS252010",
+      "values": [
+        "PTHS252010-R47M"
+      ],
+      "refs": {
+        "badge": [
+          "L1"
+        ],
+        "dock": [],
+        "deskpet": [
+          "L1"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.1405
+        ]
+      ],
+      "moq": 10,
+      "multiple": 10,
+      "stock_observation": 2980,
+      "stock_status": "公开价试算 · 页面 2980 / 可用 2980，起购 10",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/51817473.html",
+      "url": "https://item.szlcsc.com/51817473.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。TPS63802电感"
+    },
+    {
+      "id": "P018",
+      "mpn": "AO3400A",
+      "lcsc": "C20917",
+      "footprint": "SOT23",
+      "values": [
+        "AO3400A"
+      ],
+      "refs": {
+        "badge": [
+          "Q1",
+          "Q3",
+          "Q4",
+          "Q6",
+          "Q7"
+        ],
+        "dock": [],
+        "deskpet": [
+          "Q3",
+          "Q4",
+          "Q6",
+          "Q7"
+        ]
+      },
+      "qty": {
+        "badge": 5,
+        "dock": 0,
+        "deskpet": 4
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.2588
+        ]
+      ],
+      "moq": 5,
+      "multiple": 5,
+      "stock_observation": 741020,
+      "stock_status": "公开价试算 · 页面 784527 / 可用 784525，起购 5",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/21629.html",
+      "url": "https://item.szlcsc.com/21629.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。背光NMOS"
+    },
+    {
+      "id": "P019",
+      "mpn": "AO3401A",
+      "lcsc": "C15127",
+      "footprint": "SOT23",
+      "values": [
+        "AO3401A"
+      ],
+      "refs": {
+        "badge": [
+          "Q2",
+          "Q5"
+        ],
+        "dock": [],
+        "deskpet": [
+          "Q2",
+          "Q5"
+        ]
+      },
+      "qty": {
+        "badge": 2,
+        "dock": 0,
+        "deskpet": 2
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.26
+        ]
+      ],
+      "moq": 5,
+      "multiple": 5,
+      "stock_observation": 514840,
+      "stock_status": "公开价试算 · 页面 421310 / 可用 421310，起购 5",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/15801.html",
+      "url": "https://item.szlcsc.com/15801.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。P沟道-30V VGS±12V 磁吸反接保护；库存51万+"
+    },
+    {
+      "id": "P020",
+      "mpn": "MMBT3904",
+      "lcsc": "C20526",
+      "footprint": "SOT23",
+      "values": [
+        "MMBT3904"
+      ],
+      "refs": {
+        "badge": [
+          "Q101",
+          "Q102"
+        ],
+        "dock": [],
+        "deskpet": [
+          "Q101",
+          "Q102"
+        ]
+      },
+      "qty": {
+        "badge": 2,
+        "dock": 0,
+        "deskpet": 2
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          50,
+          0.0749
+        ],
+        [
+          500,
+          0.0576
+        ],
+        [
+          3000,
+          0.0497
+        ],
+        [
+          6000,
+          0.0439
+        ],
+        [
+          24000,
+          0.0418
+        ],
+        [
+          51000,
+          0.0403
+        ]
+      ],
+      "moq": 50,
+      "multiple": 50,
+      "stock_observation": 2959200,
+      "stock_status": "型号不一致 · 页面 2972914 / 可用 2972900，起购 50",
+      "price_status": "历史汇率折算参考，非人民币现价",
+      "source": "LCSC国际站API 2026-12-15 USD×7.2",
+      "url": "https://www.lcsc.com/product-detail/C20526.html",
+      "note": "自动复位/BOOT"
+    },
+    {
+      "id": "P021",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "R0603",
+      "values": [
+        "10k",
+        "10k 1%"
+      ],
+      "refs": {
+        "badge": [
+          "R1",
+          "R2",
+          "R14",
+          "R19",
+          "R20",
+          "R27",
+          "R28",
+          "R31",
+          "R32",
+          "R75",
+          "R78",
+          "R79",
+          "R80",
+          "R85",
+          "R91",
+          "R101",
+          "R102",
+          "R104"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R1",
+          "R2",
+          "R14",
+          "R19",
+          "R20",
+          "R27",
+          "R28",
+          "R29",
+          "R31",
+          "R32",
+          "R33",
+          "R75",
+          "R78",
+          "R79",
+          "R80",
+          "R85",
+          "R91",
+          "R100",
+          "R101",
+          "R102",
+          "R104"
+        ]
+      },
+      "qty": {
+        "badge": 18,
+        "dock": 0,
+        "deskpet": 21
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0058
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": 3946800,
+      "stock_status": "公开价试算 · 页面 2833537 / 可用 2833500，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/26547.html",
+      "url": "https://item.szlcsc.com/26547.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。10k ±1%"
+    },
+    {
+      "id": "P022",
+      "mpn": "RC0603FR-075K1L",
+      "lcsc": "C105580",
+      "footprint": "R0603",
+      "values": [
+        "5K1",
+        "5.1k"
+      ],
+      "refs": {
+        "badge": [
+          "R10",
+          "R11"
+        ],
+        "dock": [
+          "R1",
+          "R2"
+        ],
+        "deskpet": [
+          "R10",
+          "R11"
+        ]
+      },
+      "qty": {
+        "badge": 2,
+        "dock": 2,
+        "deskpet": 2
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0041
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": 4364700,
+      "stock_status": "公开价试算 · 页面 4450249 / 可用 4450200，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/106795.html",
+      "url": "https://item.szlcsc.com/106795.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。5.1k ±1%（CC/R70/R71）"
+    },
+    {
+      "id": "P023",
+      "mpn": "0603WAF4701T5E",
+      "lcsc": "C23162",
+      "footprint": "R0603",
+      "values": [
+        "4.7k 1%"
+      ],
+      "refs": {
+        "badge": [
+          "R15"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R15"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0049
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 4302272 / 可用 4302200，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/23889.html",
+      "url": "https://item.szlcsc.com/23889.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。"
+    },
+    {
+      "id": "P024",
+      "mpn": "RC0603FR-078K66L",
+      "lcsc": "C141682",
+      "footprint": "R0603",
+      "values": [
+        "8.66k 1%"
+      ],
+      "refs": {
+        "badge": [
+          "R16"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R16"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0064
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 28278 / 可用 28200，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/153013.html",
+      "url": "https://item.szlcsc.com/153013.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。采购候选。封装与网表值匹配，温漂、功率和脉冲能力待核。"
+    },
+    {
+      "id": "P025",
+      "mpn": "0603WAF4421T5E",
+      "lcsc": "C23043",
+      "footprint": "R0603",
+      "values": [
+        "4.42k 1%"
+      ],
+      "refs": {
+        "badge": [
+          "R17"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R17"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0056
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 17849 / 可用 17800，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/23770.html",
+      "url": "https://item.szlcsc.com/23770.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。采购候选，PCB 不变。阻值与封装匹配，温漂待核。"
+    },
+    {
+      "id": "P026",
+      "mpn": "CRCW060368K1FKEA",
+      "lcsc": "C844583",
+      "footprint": "R0603",
+      "values": [
+        "68.1k 1%"
+      ],
+      "refs": {
+        "badge": [
+          "R18",
+          "R96"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R18",
+          "R96"
+        ]
+      },
+      "qty": {
+        "badge": 2,
+        "dock": 0,
+        "deskpet": 2
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0147
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 35950 / 可用 35900，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/904157.html",
+      "url": "https://item.szlcsc.com/904157.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。采购候选。封装与网表值匹配，温漂、功率和脉冲能力待核。 原 C25976 无货。"
+    },
+    {
+      "id": "P027",
+      "mpn": "0603WAF2203T5E",
+      "lcsc": "C22961",
+      "footprint": "R0603",
+      "values": [
+        "220k"
+      ],
+      "refs": {
+        "badge": [
+          "R21",
+          "R22"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R21",
+          "R22"
+        ]
+      },
+      "qty": {
+        "badge": 2,
+        "dock": 0,
+        "deskpet": 2
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0046
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 267715 / 可用 267700，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/23688.html",
+      "url": "https://item.szlcsc.com/23688.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。采购候选。封装与网表值匹配，温漂、功率和脉冲能力待核。"
+    },
+    {
+      "id": "P028",
+      "mpn": "RT0603BRD07220KL",
+      "lcsc": "C861231",
+      "footprint": "R0603",
+      "values": [
+        "220k 0.1%"
+      ],
+      "refs": {
+        "badge": [
+          "R23",
+          "R95"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R23",
+          "R95",
+          "R97"
+        ]
+      },
+      "qty": {
+        "badge": 2,
+        "dock": 0,
+        "deskpet": 3
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          10,
+          0.38304
+        ],
+        [
+          100,
+          0.324
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "库存不足 · 页面 56 / 可用 50，起购 10",
+      "price_status": "国际站美元按7.2估算，国内价待核",
+      "source": "https://item.szlcsc.com/921569.html",
+      "url": "https://item.szlcsc.com/921569.html",
+      "note": "库存不足，本次页面价不纳入小计。",
+      "current_web_observation": {
+        "checked": "2026-12-16",
+        "source": "https://item.szlcsc.com/921569.html",
+        "mpn": "RT0603BRD07220KL",
+        "stock": [
+          16430
+        ],
+        "currency": "USD",
+        "tiers": [
+          [
+            10,
+            0.0532
+          ],
+          [
+            100,
+            0.045
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P029",
+      "mpn": "RT0603BRD0741K2L",
+      "lcsc": "C705776",
+      "footprint": "R0603",
+      "values": [
+        "41K2"
+      ],
+      "refs": {
+        "badge": [
+          "R24"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R24"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.107
+        ]
+      ],
+      "moq": 20,
+      "multiple": 20,
+      "stock_observation": 12300,
+      "stock_status": "公开价试算 · 页面 12158 / 可用 12140，起购 20",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/742296.html",
+      "url": "https://item.szlcsc.com/742296.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。41.2k 0.1% FB"
+    },
+    {
+      "id": "P030",
+      "mpn": "RC0603FR-074K7L",
+      "lcsc": "C99782",
+      "footprint": "R0603",
+      "values": [
+        "4K7"
+      ],
+      "refs": {
+        "badge": [
+          "R25",
+          "R26",
+          "R34"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R25",
+          "R26"
+        ]
+      },
+      "qty": {
+        "badge": 3,
+        "dock": 0,
+        "deskpet": 2
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0087
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": 8063300,
+      "stock_status": "公开价试算 · 页面 8001261 / 可用 8001200，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/100996.html",
+      "url": "https://item.szlcsc.com/100996.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。4.7k I2C上拉"
+    },
+    {
+      "id": "P031",
+      "mpn": "RC0603FR-071KL",
+      "lcsc": "C22548",
+      "footprint": "R0603",
+      "values": [
+        "1k"
+      ],
+      "refs": {
+        "badge": [
+          "R30"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R30",
+          "R35"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 2
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0098
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": 9470700,
+      "stock_status": "公开价试算 · 页面 9377641 / 可用 9377600，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/23274.html",
+      "url": "https://item.szlcsc.com/23274.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。1k"
+    },
+    {
+      "id": "P032",
+      "mpn": "0603WAF1003T5E",
+      "lcsc": "C25803",
+      "footprint": "R0603",
+      "values": [
+        "100k"
+      ],
+      "refs": {
+        "badge": [
+          "R33",
+          "R35",
+          "R36",
+          "R72",
+          "R82",
+          "R83",
+          "R84",
+          "R86",
+          "R88",
+          "R90",
+          "R93",
+          "R94"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R34",
+          "R36",
+          "R72",
+          "R82",
+          "R83",
+          "R84",
+          "R86",
+          "R88",
+          "R90",
+          "R92",
+          "R93",
+          "R94"
+        ]
+      },
+      "qty": {
+        "badge": 12,
+        "dock": 0,
+        "deskpet": 12
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0061
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": 8905900,
+      "stock_status": "公开价试算 · 页面 8704570 / 可用 8704500，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/26546.html",
+      "url": "https://item.szlcsc.com/26546.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。100k ±1%"
+    },
+    {
+      "id": "P033",
+      "mpn": "RC0603FR-07100RL",
+      "lcsc": "C105588",
+      "footprint": "R0603",
+      "values": [
+        "100R"
+      ],
+      "refs": {
+        "badge": [
+          "R37"
+        ],
+        "dock": [],
+        "deskpet": []
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 0
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0045
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": 5771700,
+      "stock_status": "公开价试算 · 页面 5769879 / 可用 5769800，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/106804.html",
+      "url": "https://item.szlcsc.com/106804.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。100R"
+    },
+    {
+      "id": "P034",
+      "mpn": "RC0603FR-071R8L",
+      "lcsc": "C245933",
+      "footprint": "R0603",
+      "values": [
+        "1R8"
+      ],
+      "refs": {
+        "badge": [
+          "R38"
+        ],
+        "dock": [],
+        "deskpet": []
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 0
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0321
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": 4700,
+      "stock_status": "公开价试算 · 页面 4787 / 可用 4700，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/243434.html",
+      "url": "https://item.szlcsc.com/243434.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。1.8R 背光采样"
+    },
+    {
+      "id": "P035",
+      "mpn": "0603WAF9532T5E",
+      "lcsc": "C23267",
+      "footprint": "R0603",
+      "values": [
+        "95.3k 1%"
+      ],
+      "refs": {
+        "badge": [
+          "R70"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R70"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0043
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 82246 / 可用 82200，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/23994.html",
+      "url": "https://item.szlcsc.com/23994.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。95.3kΩ ±1% 100mW，待核国内MOQ、价格",
+      "current_web_observation": {
+        "checked": "2026-12-16",
+        "source": "https://www.lcsc.com/product-detail/C23267.html",
+        "mpn": "0603WAF9532T5E",
+        "note": "95.3kΩ ±1% 100mW，待核国内MOQ、价格"
+      }
+    },
+    {
+      "id": "P036",
+      "mpn": "0603WAF2202T5E",
+      "lcsc": "C31850",
+      "footprint": "R0603",
+      "values": [
+        "22k 1%"
+      ],
+      "refs": {
+        "badge": [
+          "R76"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R76"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0067
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 962663 / 可用 962600，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/32812.html",
+      "url": "https://item.szlcsc.com/32812.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。采购候选。封装与网表值匹配，温漂、功率和脉冲能力待核。"
+    },
+    {
+      "id": "P037",
+      "mpn": "0603WAF3902T5E",
+      "lcsc": "C23153",
+      "footprint": "R0603",
+      "values": [
+        "39k 1%"
+      ],
+      "refs": {
+        "badge": [
+          "R77"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R77"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0051
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 309606 / 可用 309600，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/23880.html",
+      "url": "https://item.szlcsc.com/23880.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。采购候选。封装与网表值匹配，温漂、功率和脉冲能力待核。"
+    },
+    {
+      "id": "P038",
+      "mpn": "0603WAF8202T5E",
+      "lcsc": "C23254",
+      "footprint": "R0603",
+      "values": [
+        "82k 1%"
+      ],
+      "refs": {
+        "badge": [
+          "R87"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R87"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0062
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 441432 / 可用 441400，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/23981.html",
+      "url": "https://item.szlcsc.com/23981.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。采购候选。封装与网表值匹配，温漂、功率和脉冲能力待核。"
+    },
+    {
+      "id": "P039",
+      "mpn": "0603WAF8201T5E",
+      "lcsc": "C25981",
+      "footprint": "R0603",
+      "values": [
+        "8.2k 1%"
+      ],
+      "refs": {
+        "badge": [
+          "R103"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R103"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.0052
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 183803 / 可用 183800，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/26724.html",
+      "url": "https://item.szlcsc.com/26724.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。"
+    },
+    {
+      "id": "P040",
+      "mpn": "RT0603BRD0733KL",
+      "lcsc": "C705768",
+      "footprint": "R0603",
+      "values": [
+        "33k 0.1%"
+      ],
+      "refs": {
+        "badge": [
+          "R105"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R105"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.1163
+        ]
+      ],
+      "moq": 20,
+      "multiple": 20,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 5074 / 可用 5060，起购 20",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/742288.html",
+      "url": "https://item.szlcsc.com/742288.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。采购候选。封装与网表值匹配，温漂、功率和脉冲能力待核。"
+    },
+    {
+      "id": "P041",
+      "mpn": "RT0603BRD078K2L",
+      "lcsc": "C861589",
+      "footprint": "R0603",
+      "values": [
+        "8.2k 0.1%"
+      ],
+      "refs": {
+        "badge": [
+          "R106"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R106"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.1315
+        ]
+      ],
+      "moq": 20,
+      "multiple": 20,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 2485 / 可用 2480，起购 20",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/921927.html",
+      "url": "https://item.szlcsc.com/921927.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。采购候选。封装与网表值匹配，温漂、功率和脉冲能力待核。"
+    },
+    {
+      "id": "P042",
+      "mpn": "0603WAF3302T5E",
+      "lcsc": "C4216",
+      "footprint": "R0603",
+      "values": [
+        "33k 1%"
+      ],
+      "refs": {
+        "badge": [
+          "R107"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R107"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.005
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 1182664 / 可用 1182600，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/4623.html",
+      "url": "https://item.szlcsc.com/4623.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。采购候选。封装与网表值匹配，温漂、功率和脉冲能力待核。"
+    },
+    {
+      "id": "P043",
+      "mpn": "0603WAF4702T5E",
+      "lcsc": "C25819",
+      "footprint": "R0603",
+      "values": [
+        "47k 1%"
+      ],
+      "refs": {
+        "badge": [
+          "R108"
+        ],
+        "dock": [],
+        "deskpet": [
+          "R108"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.016
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 1123862 / 可用 1123800，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/26562.html",
+      "url": "https://item.szlcsc.com/26562.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。采购候选。封装与网表值匹配，温漂、功率和脉冲能力待核。"
+    },
+    {
+      "id": "P044",
+      "mpn": "EVQP7J01P",
+      "lcsc": "C2828254",
+      "footprint": "EVQ",
+      "values": [
+        "EVQP7J01P"
+      ],
+      "refs": {
+        "badge": [
+          "SW1",
+          "SW2"
+        ],
+        "dock": [],
+        "deskpet": [
+          "SW1",
+          "SW2",
+          "SW3"
+        ]
+      },
+      "qty": {
+        "badge": 2,
+        "dock": 0,
+        "deskpet": 3
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.5782
+        ]
+      ],
+      "moq": 5,
+      "multiple": 5,
+      "stock_observation": 2975,
+      "stock_status": "公开价试算 · 页面 2961 / 可用 2960，起购 5",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/2975899.html",
+      "url": "https://item.szlcsc.com/2975899.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。侧按/功能键"
+    },
+    {
+      "id": "P045",
+      "mpn": "PCB焊盘，不单独采购",
+      "lcsc": "",
+      "footprint": "TEST1",
+      "values": [
+        "Rail probe",
+        "System probe",
+        "Ground probe"
+      ],
+      "refs": {
+        "badge": [
+          "TP1",
+          "TP2",
+          "TP3"
+        ],
+        "dock": [],
+        "deskpet": [
+          "TP1",
+          "TP2",
+          "TP3"
+        ]
+      },
+      "qty": {
+        "badge": 3,
+        "dock": 0,
+        "deskpet": 3
+      },
+      "purchase": false,
+      "tiers_cny_reference": [
+        [
+          1,
+          0
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "未复核当前库存",
+      "price_status": "随PCB制造，不单独采购",
+      "source": "PCB工艺",
+      "url": "",
+      "note": "磁铁、弹簧针等另列，不与裸焊盘重复采购"
+    },
+    {
+      "id": "P046",
+      "mpn": "ESP32-WROVER-E-N16R8",
+      "lcsc": "C529589",
+      "footprint": "WROVER_E",
+      "values": [
+        "ESP32-WROVER-E-N16R8"
+      ],
+      "refs": {
+        "badge": [
+          "U1"
+        ],
+        "dock": [],
+        "deskpet": [
+          "U1"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          26.15
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": 2364,
+      "stock_status": "公开价试算 · 页面 2391 / 可用 2391，起购 1",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/549855.html",
+      "url": "https://item.szlcsc.com/549855.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。经典蓝牙A2DP+8MB PSRAM；历史CNY 10+¥31.78，国际站折¥37.9偏保守"
+    },
+    {
+      "id": "P047",
+      "mpn": "USBLC6-2SC6",
+      "lcsc": "C7519",
+      "footprint": "SOT23-6",
+      "values": [
+        "USBLC6-2SC6"
+      ],
+      "refs": {
+        "badge": [
+          "U2"
+        ],
+        "dock": [],
+        "deskpet": [
+          "U2"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.5428
+        ]
+      ],
+      "moq": 5,
+      "multiple": 5,
+      "stock_observation": 32945,
+      "stock_status": "公开价试算 · 页面 22842 / 可用 22840，起购 5",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/7996.html",
+      "url": "https://item.szlcsc.com/7996.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。USB ESD，VBUS脚改接VDD_3V17"
+    },
+    {
+      "id": "P048",
+      "mpn": "MX5050S3028A2",
+      "lcsc": "C51892073",
+      "footprint": "SOIC8_39",
+      "values": [
+        "MX5050S3028A2"
+      ],
+      "refs": {
+        "badge": [
+          "U3"
+        ],
+        "dock": [],
+        "deskpet": [
+          "U3"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          1.82
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": 7026,
+      "stock_status": "公开价试算 · 页面 7033 / 可用 7033，起购 1",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/54570895.html",
+      "url": "https://item.szlcsc.com/54570895.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。双路理想二极管OR，4-24V，30V瞬态"
+    },
+    {
+      "id": "P049",
+      "mpn": "BQ24073RGTR",
+      "lcsc": "C15220",
+      "footprint": "BQ24073",
+      "values": [
+        "BQ24073RGTR"
+      ],
+      "refs": {
+        "badge": [
+          "U4"
+        ],
+        "dock": [],
+        "deskpet": [
+          "U4"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          6.16
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 6866 / 可用 6866，起购 1",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/15894.html",
+      "url": "https://item.szlcsc.com/15894.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。双输入OR后充电/电源路径，USB500固定限流；立创现货5155，10+¥9.06/30+¥8.02（淘宝旧观察¥3.86，明显更低但需验真，未按淘宝价计）"
+    },
+    {
+      "id": "P050",
+      "mpn": "TPS63802DLAR",
+      "lcsc": "C2845237",
+      "footprint": "TPS63802",
+      "values": [
+        "TPS63802DLAR"
+      ],
+      "refs": {
+        "badge": [
+          "U5"
+        ],
+        "dock": [],
+        "deskpet": [
+          "U5"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          3.5
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": 28003,
+      "stock_status": "公开价试算 · 页面 26892 / 可用 26892，起购 1",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/3038903.html",
+      "url": "https://item.szlcsc.com/3038903.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。3.3V升降压 2A"
+    },
+    {
+      "id": "P051",
+      "mpn": "QMI8658C",
+      "lcsc": "C2842151",
+      "footprint": "IMU",
+      "values": [
+        "QMI8658C"
+      ],
+      "refs": {
+        "badge": [
+          "U6"
+        ],
+        "dock": [],
+        "deskpet": [
+          "U6"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          7.367699
+        ]
+      ],
+      "moq": 50,
+      "multiple": 1,
+      "stock_observation": 0,
+      "stock_status": "公开价试算 · 页面 2729 / 可用 2729，起购 50",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/3026402.html",
+      "url": "https://item.szlcsc.com/3026402.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。六轴IMU QST；国际站库存0(需国内核现货)，30+ USD0.9822×7.2≈¥7.07；LSM6DS3TR-C(C967633 历史¥8.06)为替代"
+    },
+    {
+      "id": "P052",
+      "mpn": "TLV75528PDBVR",
+      "lcsc": "C2868951",
+      "footprint": "SOT23-5",
+      "values": [
+        "TLV75528PDBVR"
+      ],
+      "refs": {
+        "badge": [
+          "U7"
+        ],
+        "dock": [],
+        "deskpet": []
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 0
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          1.07525
+        ]
+      ],
+      "moq": 10,
+      "multiple": 1,
+      "stock_observation": 0,
+      "stock_status": "公开价试算 · 页面 882 / 可用 882，起购 10",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/3073628.html",
+      "url": "https://item.szlcsc.com/3073628.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。2.8V LDO供屏；国际站库存0，历史代购¥2.40"
+    },
+    {
+      "id": "P053",
+      "mpn": "TLV9001IDBVR",
+      "lcsc": "C398363",
+      "footprint": "SOT23-5",
+      "values": [
+        "TLV9001IDBVR"
+      ],
+      "refs": {
+        "badge": [
+          "U8"
+        ],
+        "dock": [],
+        "deskpet": []
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 0
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.2496
+        ]
+      ],
+      "moq": 5,
+      "multiple": 5,
+      "stock_observation": 24945,
+      "stock_status": "公开价试算 · 页面 19939 / 可用 19935，起购 5",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/380593.html",
+      "url": "https://item.szlcsc.com/380593.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。吧唧背光采样运放"
+    },
+    {
+      "id": "P054",
+      "mpn": "SGM2521AYS8G/TR",
+      "lcsc": "C5153387",
+      "footprint": "SGM2521A_SOIC8",
+      "values": [
+        "SGM2521AYS8G/TR"
+      ],
+      "refs": {
+        "badge": [
+          "U12"
+        ],
+        "dock": [],
+        "deskpet": [
+          "U12"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          2.6
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 3575 / 可用 3575，起购 1",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/5780115.html",
+      "url": "https://item.szlcsc.com/5780115.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。",
+      "current_web_observation": {
+        "checked": "2026-12-16",
+        "source": "https://www.lcsc.com/brand/1019-280.html",
+        "mpn": "SGM2521AYS8G/TR",
+        "stock": [
+          4000
+        ],
+        "currency": "USD",
+        "tiers": [
+          [
+            1,
+            0.794
+          ],
+          [
+            10,
+            0.6103
+          ],
+          [
+            30,
+            0.5184
+          ],
+          [
+            100,
+            0.4266
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P055",
+      "mpn": "TLV7032DDFR",
+      "lcsc": "C2871498",
+      "footprint": "TSOT23_8",
+      "values": [
+        "TLV7032DDFR"
+      ],
+      "refs": {
+        "badge": [
+          "U14"
+        ],
+        "dock": [],
+        "deskpet": [
+          "U14"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "库存不足 · 页面 0 / 可用 0，起购 1",
+      "price_status": "待核价",
+      "source": "待核对立创中国",
+      "url": "https://item.szlcsc.com/3076175.html",
+      "note": "库存不足，本次页面价不纳入小计。",
+      "current_web_observation": {
+        "checked": "2026-12-16",
+        "source": "https://item.szlcsc.com/3076175.html",
+        "mpn": "TLV7032DDFR",
+        "stock": null,
+        "currency": null,
+        "tiers": []
+      }
+    },
+    {
+      "id": "P056",
+      "mpn": "CH343P",
+      "lcsc": "C2846043",
+      "footprint": "QFN16_CH343P_3x3_P0.5_EP1.7_review",
+      "values": [
+        "CH343P"
+      ],
+      "refs": {
+        "badge": [
+          "U21"
+        ],
+        "dock": [],
+        "deskpet": [
+          "U21"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          3.84
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 9011 / 可用 9011，起购 1",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/3039795.html",
+      "url": "https://item.szlcsc.com/3039795.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。"
+    },
+    {
+      "id": "P057",
+      "mpn": "TPS7A2433DBVR",
+      "lcsc": "C2866134",
+      "footprint": "SOT-23-5",
+      "values": [
+        "TPS7A2433DBVR"
+      ],
+      "refs": {
+        "badge": [
+          "U23"
+        ],
+        "dock": [],
+        "deskpet": [
+          "U23"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          1.21
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 12000 / 可用 12000，起购 1",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/3070811.html",
+      "url": "https://item.szlcsc.com/3070811.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。"
+    },
+    {
+      "id": "P058",
+      "mpn": "LM339LVPWR",
+      "lcsc": "C3658338",
+      "footprint": "TSSOP-14_4.4x5mm_P0.65mm",
+      "values": [
+        "LM339LVPWR"
+      ],
+      "refs": {
+        "badge": [
+          "U24"
+        ],
+        "dock": [],
+        "deskpet": [
+          "U24"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.8723
+        ]
+      ],
+      "moq": 5,
+      "multiple": 5,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 957 / 可用 955，起购 5",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/4226135.html",
+      "url": "https://item.szlcsc.com/4226135.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。"
+    },
+    {
+      "id": "P059",
+      "mpn": "SN74AXC4T774PWR",
+      "lcsc": "C1849453",
+      "footprint": "TSSOP-16_4.4x5mm_P0.65mm",
+      "values": [
+        "SN74AXC4T774PWR"
+      ],
+      "refs": {
+        "badge": [
+          "U25"
+        ],
+        "dock": [],
+        "deskpet": [
+          "U25"
+        ]
+      },
+      "qty": {
+        "badge": 1,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          5.68
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 908 / 可用 908，起购 1",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/1940266.html",
+      "url": "https://item.szlcsc.com/1940266.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。"
+    },
+    {
+      "id": "P060",
+      "mpn": "CPG-05-TH-B",
+      "lcsc": "待确认",
+      "footprint": "POGO_CPG05",
+      "values": [
+        "CPG-05-TH-B"
+      ],
+      "refs": {
+        "badge": [],
+        "dock": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "deskpet": []
+      },
+      "qty": {
+        "badge": 0,
+        "dock": 3,
+        "deskpet": 0
+      },
+      "purchase": true,
+      "tiers_cny_reference": [],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "未复核当前库存",
+      "price_status": "待核价",
+      "source": "未核价",
+      "url": "",
+      "note": "底座弹簧针×3(3mm间距仅2有效针)；需询价/替代料"
+    },
+    {
+      "id": "P061",
+      "mpn": "PCB焊盘，不单独采购",
+      "lcsc": "",
+      "footprint": "MAG2",
+      "values": [
+        "Dock contacts"
+      ],
+      "refs": {
+        "badge": [],
+        "dock": [],
+        "deskpet": [
+          "J2"
+        ]
+      },
+      "qty": {
+        "badge": 0,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": false,
+      "tiers_cny_reference": [
+        [
+          1,
+          0
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": null,
+      "stock_status": "未复核当前库存",
+      "price_status": "随PCB制造，不单独采购",
+      "source": "PCB工艺",
+      "url": "",
+      "note": "磁铁、弹簧针等另列，不与裸焊盘重复采购"
+    },
+    {
+      "id": "P062",
+      "mpn": "B9B-XH-A(LF)(SN)",
+      "lcsc": "C157966",
+      "footprint": "XH9",
+      "values": [
+        "B9B-XH-A(LF)(SN)"
+      ],
+      "refs": {
+        "badge": [],
+        "dock": [],
+        "deskpet": [
+          "J5"
+        ]
+      },
+      "qty": {
+        "badge": 0,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.513
+        ]
+      ],
+      "moq": 5,
+      "multiple": 5,
+      "stock_observation": 5935,
+      "stock_status": "公开价试算 · 页面 5933 / 可用 5930，起购 5",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/169314.html",
+      "url": "https://item.szlcsc.com/169314.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。桌宠屏幕座"
+    },
+    {
+      "id": "P063",
+      "mpn": "SM02B-GHS-TB(LF)(SN)",
+      "lcsc": "C189893",
+      "footprint": "GH2",
+      "values": [
+        "SM02B-GHS-TB(LF)(SN)"
+      ],
+      "refs": {
+        "badge": [],
+        "dock": [],
+        "deskpet": [
+          "J6"
+        ]
+      },
+      "qty": {
+        "badge": 0,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          1.2775
+        ]
+      ],
+      "moq": 5,
+      "multiple": 5,
+      "stock_observation": 20265,
+      "stock_status": "公开价试算 · 页面 20134 / 可用 20130，起购 5",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/207058.html",
+      "url": "https://item.szlcsc.com/207058.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。桌宠扬声器座"
+    },
+    {
+      "id": "P064",
+      "mpn": "PTHS252010-1R0M",
+      "lcsc": "C49333069",
+      "footprint": "PTHS252010",
+      "values": [
+        "PTHS252010-1R0M"
+      ],
+      "refs": {
+        "badge": [],
+        "dock": [],
+        "deskpet": [
+          "L2"
+        ]
+      },
+      "qty": {
+        "badge": 0,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.1649
+        ]
+      ],
+      "moq": 10,
+      "multiple": 10,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 3000 / 可用 3000，起购 10",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/51817475.html",
+      "url": "https://item.szlcsc.com/51817475.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。1uH ±20%，4.1A，饱和电流4.8A，采购前复核",
+      "current_web_observation": {
+        "checked": "2026-12-16",
+        "source": "https://www.lcsc.com/product-detail/C49333069.html",
+        "mpn": "PTHS252010-1R0M",
+        "note": "1uH ±20%，4.1A，饱和电流4.8A，采购前复核"
+      }
+    },
+    {
+      "id": "P065",
+      "mpn": "0603WAF3302T5E",
+      "lcsc": "C4216",
+      "footprint": "R0603",
+      "values": [
+        "33k 1%"
+      ],
+      "refs": {
+        "badge": [],
+        "dock": [],
+        "deskpet": [
+          "R98"
+        ]
+      },
+      "qty": {
+        "badge": 0,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.005
+        ]
+      ],
+      "moq": 100,
+      "multiple": 100,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 1182664 / 可用 1182600，起购 100",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/4623.html",
+      "url": "https://item.szlcsc.com/4623.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。采购候选。封装与网表值匹配，温漂、功率和脉冲能力待核。",
+      "current_web_observation": {
+        "checked": "2026-12-16",
+        "source": "https://www.lcsc.com/product-detail/C4216.html",
+        "mpn": "0603WAF3302T5E",
+        "tiers": [
+          [
+            100,
+            0.0043
+          ],
+          [
+            1000,
+            0.0037
+          ]
+        ],
+        "currency": "USD",
+        "moq": 100,
+        "multiple": 100
+      }
+    },
+    {
+      "id": "P066",
+      "mpn": "VEML7700-TT",
+      "lcsc": "C1850416",
+      "footprint": "LIGHT",
+      "values": [
+        "VEML7700-TT"
+      ],
+      "refs": {
+        "badge": [],
+        "dock": [],
+        "deskpet": [
+          "U7"
+        ]
+      },
+      "qty": {
+        "badge": 0,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          4.08
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": 3568,
+      "stock_status": "公开价试算 · 页面 3589 / 可用 3589，起购 1",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/1941229.html",
+      "url": "https://item.szlcsc.com/1941229.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。环境光传感器"
+    },
+    {
+      "id": "P067",
+      "mpn": "DRV5032AJDBZR",
+      "lcsc": "C266120",
+      "footprint": "SOT23",
+      "values": [
+        "DRV5032AJDBZR"
+      ],
+      "refs": {
+        "badge": [],
+        "dock": [],
+        "deskpet": [
+          "U8"
+        ]
+      },
+      "qty": {
+        "badge": 0,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          1.07
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": 1919,
+      "stock_status": "公开价试算 · 页面 1836 / 可用 1836，起购 1",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/256424.html",
+      "url": "https://item.szlcsc.com/256424.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。霍尔底座检测"
+    },
+    {
+      "id": "P068",
+      "mpn": "SPH0655LM4H-1-8",
+      "lcsc": "C22376158",
+      "footprint": "MIC",
+      "values": [
+        "SPH0655LM4H-1-8"
+      ],
+      "refs": {
+        "badge": [],
+        "dock": [],
+        "deskpet": [
+          "U9"
+        ]
+      },
+      "qty": {
+        "badge": 0,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          2.53
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": 1969,
+      "stock_status": "公开价试算 · 页面 1937 / 可用 1937，起购 1",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/23892901.html",
+      "url": "https://item.szlcsc.com/23892901.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。PDM MEMS麦克风"
+    },
+    {
+      "id": "P069",
+      "mpn": "MAX98357AETE+T",
+      "lcsc": "C910544",
+      "footprint": "AMP",
+      "values": [
+        "MAX98357AETE+T"
+      ],
+      "refs": {
+        "badge": [],
+        "dock": [],
+        "deskpet": [
+          "U10"
+        ]
+      },
+      "qty": {
+        "badge": 0,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          4.52
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": 21081,
+      "stock_status": "公开价试算 · 页面 20039 / 可用 20039，起购 1",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/978950.html",
+      "url": "https://item.szlcsc.com/978950.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。I2S D类功放"
+    },
+    {
+      "id": "P070",
+      "mpn": "XL9555",
+      "lcsc": "C609791",
+      "footprint": "TSSOP-24_4.4x7.8mm_P0.65mm",
+      "values": [
+        "XL9555"
+      ],
+      "refs": {
+        "badge": [],
+        "dock": [],
+        "deskpet": [
+          "U20"
+        ]
+      },
+      "qty": {
+        "badge": 0,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          1.51
+        ]
+      ],
+      "moq": 1,
+      "multiple": 1,
+      "stock_observation": 19128,
+      "stock_status": "公开价试算 · 页面 18785 / 可用 18785，起购 1",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/639796.html",
+      "url": "https://item.szlcsc.com/639796.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。IO扩展"
+    },
+    {
+      "id": "P071",
+      "mpn": "TPS61023DRLR",
+      "lcsc": "C919459",
+      "footprint": "TPS61023_SOT563",
+      "values": [
+        "TPS61023DRLR"
+      ],
+      "refs": {
+        "badge": [],
+        "dock": [],
+        "deskpet": [
+          "U22"
+        ]
+      },
+      "qty": {
+        "badge": 0,
+        "dock": 0,
+        "deskpet": 1
+      },
+      "purchase": true,
+      "tiers_cny_reference": [
+        [
+          1,
+          0.9853
+        ]
+      ],
+      "moq": 5,
+      "multiple": 5,
+      "stock_observation": null,
+      "stock_status": "公开价试算 · 页面 35043 / 可用 35040，起购 5",
+      "price_status": "立创中国公开价 12/17，非对应数量成交价",
+      "source": "https://item.szlcsc.com/997354.html",
+      "url": "https://item.szlcsc.com/997354.html",
+      "note": "未取得 5/20 台结算阶梯。按页面销售单位换算超购倍数。国际站库存不一致，5+单价0.268或0.2998美元，待询国内价",
+      "current_web_observation": {
+        "checked": "2026-12-16",
+        "source": "https://item.szlcsc.com/997354.html",
+        "mpn": "TPS61023DRLR",
+        "stock": [
+          13055,
+          39130
+        ],
+        "currency": "USD",
+        "moq": 5,
+        "multiple": 5,
+        "note": "国际站库存不一致，5+单价0.268或0.2998美元，待询国内价"
+      }
+    }
+  ],
+  "coverage": {
+    "badge": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17",
+      "C50",
+      "C51",
+      "C52",
+      "C54",
+      "C55",
+      "C56",
+      "C101",
+      "C102",
+      "C103",
+      "C104",
+      "C105",
+      "C106",
+      "C107",
+      "C108",
+      "D1",
+      "D2",
+      "D3",
+      "D6",
+      "F1",
+      "F2",
+      "J1",
+      "J2",
+      "J3",
+      "J4",
+      "J5",
+      "JP1",
+      "JP2",
+      "L1",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q101",
+      "Q102",
+      "R1",
+      "R2",
+      "R10",
+      "R11",
+      "R14",
+      "R15",
+      "R16",
+      "R17",
+      "R18",
+      "R19",
+      "R20",
+      "R21",
+      "R22",
+      "R23",
+      "R24",
+      "R25",
+      "R26",
+      "R27",
+      "R28",
+      "R30",
+      "R31",
+      "R32",
+      "R33",
+      "R34",
+      "R35",
+      "R36",
+      "R37",
+      "R38",
+      "R70",
+      "R72",
+      "R75",
+      "R76",
+      "R77",
+      "R78",
+      "R79",
+      "R80",
+      "R82",
+      "R83",
+      "R84",
+      "R85",
+      "R86",
+      "R87",
+      "R88",
+      "R90",
+      "R91",
+      "R93",
+      "R94",
+      "R95",
+      "R96",
+      "R101",
+      "R102",
+      "R103",
+      "R104",
+      "R105",
+      "R106",
+      "R107",
+      "R108",
+      "SW1",
+      "SW2",
+      "TP1",
+      "TP2",
+      "TP3",
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5",
+      "U6",
+      "U7",
+      "U8",
+      "U12",
+      "U14",
+      "U21",
+      "U23",
+      "U24",
+      "U25"
+    ],
+    "dock": [
+      "C1",
+      "D1",
+      "F1",
+      "J1",
+      "P1",
+      "P2",
+      "P3",
+      "R1",
+      "R2"
+    ],
+    "deskpet": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17",
+      "C18",
+      "C19",
+      "C20",
+      "C50",
+      "C51",
+      "C52",
+      "C54",
+      "C55",
+      "C56",
+      "C58",
+      "C59",
+      "C60",
+      "C61",
+      "C100",
+      "C101",
+      "C102",
+      "C103",
+      "C104",
+      "C105",
+      "C106",
+      "C107",
+      "C108",
+      "D1",
+      "D2",
+      "D3",
+      "D6",
+      "F1",
+      "F2",
+      "J1",
+      "J2",
+      "J3",
+      "J4",
+      "J5",
+      "J6",
+      "JP1",
+      "JP2",
+      "L1",
+      "L2",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q101",
+      "Q102",
+      "R1",
+      "R2",
+      "R10",
+      "R11",
+      "R14",
+      "R15",
+      "R16",
+      "R17",
+      "R18",
+      "R19",
+      "R20",
+      "R21",
+      "R22",
+      "R23",
+      "R24",
+      "R25",
+      "R26",
+      "R27",
+      "R28",
+      "R29",
+      "R30",
+      "R31",
+      "R32",
+      "R33",
+      "R34",
+      "R35",
+      "R36",
+      "R70",
+      "R72",
+      "R75",
+      "R76",
+      "R77",
+      "R78",
+      "R79",
+      "R80",
+      "R82",
+      "R83",
+      "R84",
+      "R85",
+      "R86",
+      "R87",
+      "R88",
+      "R90",
+      "R91",
+      "R92",
+      "R93",
+      "R94",
+      "R95",
+      "R96",
+      "R97",
+      "R98",
+      "R100",
+      "R101",
+      "R102",
+      "R103",
+      "R104",
+      "R105",
+      "R106",
+      "R107",
+      "R108",
+      "SW1",
+      "SW2",
+      "SW3",
+      "TP1",
+      "TP2",
+      "TP3",
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5",
+      "U6",
+      "U7",
+      "U8",
+      "U9",
+      "U10",
+      "U12",
+      "U14",
+      "U20",
+      "U21",
+      "U22",
+      "U23",
+      "U24",
+      "U25"
+    ]
+  },
+  "accessories": [
+    {
+      "id": "A01",
+      "item": "吧唧圆屏",
+      "spec": "LS021I02-QS-V1，2.1英寸360×360，16P QSPI；必须核FPC图和初始化代码",
+      "badge": 1,
+      "deskpet": 0,
+      "reference_price": null,
+      "source": "待确认精确SKU、价格、链接"
+    },
+    {
+      "id": "A02",
+      "item": "桌宠屏",
+      "spec": "MSP2807，2.8英寸ILI9341，50×86mm，9线，供电约4.56V，屏模块J1必须断开，主板JP1/JP2为烧录用途",
+      "badge": 0,
+      "deskpet": 1,
+      "reference_price": 30.1,
+      "source": "2026-12-12淘宝历史观察，未取得商品链接"
+    },
+    {
+      "id": "A03",
+      "item": "三线电池（用户自购）",
+      "spec": "1S 3.7V/4.20V，候选603040且≥600mAh；充电上限≥114mA，10k B3435 ±1% NTC及PCM；GH3 1=BAT 2=GND 3=NTC；尺寸/电池曲线未定",
+      "badge": 1,
+      "deskpet": 1,
+      "reference_price": null,
+      "source": "用户自购但计入整机成本；需核规格及适配"
+    },
+    {
+      "id": "A04",
+      "item": "电池线束",
+      "spec": "GH1.25三针匹配J3。若电池自带，确认后把本行单价填0并注明已包含",
+      "badge": 1,
+      "deskpet": 1,
+      "reference_price": null,
+      "source": "待选实物、针序和报价"
+    },
+    {
+      "id": "A05",
+      "item": "定位磁铁组",
+      "spec": "吧唧主板/底座成对及桌宠充电配对；数量、极性与结构定版后采购",
+      "badge": 1,
+      "deskpet": 1,
+      "reference_price": null,
+      "source": "一组/台暂计，组内件数待结构"
+    },
+    {
+      "id": "A06",
+      "item": "桌宠磁吸线或底座",
+      "spec": "两针，匹配桌宠J2间距和极性，含底座侧弹簧针；独立5V输入",
+      "badge": 0,
+      "deskpet": 1,
+      "reference_price": null,
+      "source": "不与吧唧板载P1/P2/P3重复采购"
+    },
+    {
+      "id": "A07",
+      "item": "USB-C数据充电线",
+      "spec": "可数据传输，产品/充电底座轮用；5V供电",
+      "badge": 1,
+      "deskpet": 1,
+      "reference_price": null,
+      "source": "待报价"
+    },
+    {
+      "id": "A08",
+      "item": "桌宠扬声器",
+      "spec": "8Ω 1W，候选直径28mm厚5mm，BTL输出不得接地",
+      "badge": 0,
+      "deskpet": 1,
+      "reference_price": 1.54,
+      "source": "2026-12-12淘宝历史观察，待复核"
+    },
+    {
+      "id": "A09",
+      "item": "桌宠扬声器线",
+      "spec": "GH1.25两针，逐根按J6针序",
+      "badge": 0,
+      "deskpet": 1,
+      "reference_price": null,
+      "source": "待报价"
+    },
+    {
+      "id": "A10",
+      "item": "桌宠屏幕线束",
+      "spec": "XH2.50 9P转屏幕端，按最终网名定义",
+      "badge": 0,
+      "deskpet": 1,
+      "reference_price": null,
+      "source": "待报价"
+    },
+    {
+      "id": "A11",
+      "item": "桌宠半反射片",
+      "spec": "45°成像片，材料/厚度/尺寸待光学与结构定版",
+      "badge": 0,
+      "deskpet": 1,
+      "reference_price": null,
+      "source": "待报价"
+    },
+    {
+      "id": "A12",
+      "item": "吧唧前保护窗",
+      "spec": "独立透明窗及固定方式；不是免费3D打印外壳的一部分",
+      "badge": 1,
+      "deskpet": 0,
+      "reference_price": null,
+      "source": "待报价"
+    },
+    {
+      "id": "A13",
+      "item": "绝缘、泡棉和紧固件组",
+      "spec": "电池/PCB绝缘、固定螺钉、胶垫，按结构实际组装清单",
+      "badge": 1,
+      "deskpet": 1,
+      "reference_price": null,
+      "source": "待结构定版及报价"
+    },
+    {
+      "id": "A14",
+      "item": "3D打印件",
+      "spec": "两款外壳、键帽、底座壳、支架按用户提供0元",
+      "badge": 1,
+      "deskpet": 1,
+      "reference_price": 0,
+      "source": "用户指定0元"
+    }
+  ],
+  "source_snapshots": {
+    "C1664": {
+      "checked": "2026-12-16",
+      "source": "https://www.lcsc.com/product-detail/C1664.html",
+      "mpn": "CL10C331JB8NNNC",
+      "tiers": [
+        [
+          50,
+          0.018
+        ],
+        [
+          500,
+          0.0143
+        ]
+      ],
+      "currency": "USD",
+      "moq": 50,
+      "multiple": 50
+    },
+    "C4216": {
+      "checked": "2026-12-16",
+      "source": "https://www.lcsc.com/product-detail/C4216.html",
+      "mpn": "0603WAF3302T5E",
+      "tiers": [
+        [
+          100,
+          0.0043
+        ],
+        [
+          1000,
+          0.0037
+        ]
+      ],
+      "currency": "USD",
+      "moq": 100,
+      "multiple": 100
+    },
+    "C29936": {
+      "checked": "2026-12-16",
+      "source": "https://www.lcsc.com/product-detail/C29936.html",
+      "mpn": "CL10B105KA8NNNC",
+      "tiers": [
+        [
+          10,
+          0.0214
+        ],
+        [
+          100,
+          0.0165
+        ]
+      ],
+      "currency": "USD",
+      "moq": 10,
+      "multiple": 10
+    },
+    "C23267": {
+      "checked": "2026-12-16",
+      "source": "https://www.lcsc.com/product-detail/C23267.html",
+      "mpn": "0603WAF9532T5E",
+      "note": "95.3kΩ ±1% 100mW，待核国内MOQ、价格"
+    },
+    "C5153387": {
+      "checked": "2026-12-16",
+      "source": "https://www.lcsc.com/brand/1019-280.html",
+      "mpn": "SGM2521AYS8G/TR",
+      "stock": [
+        4000
+      ],
+      "currency": "USD",
+      "tiers": [
+        [
+          1,
+          0.794
+        ],
+        [
+          10,
+          0.6103
+        ],
+        [
+          30,
+          0.5184
+        ],
+        [
+          100,
+          0.4266
+        ]
+      ]
+    },
+    "C919459": {
+      "checked": "2026-12-16",
+      "source": "https://item.szlcsc.com/997354.html",
+      "mpn": "TPS61023DRLR",
+      "stock": [
+        13055,
+        39130
+      ],
+      "currency": "USD",
+      "moq": 5,
+      "multiple": 5,
+      "note": "国际站库存不一致，5+单价0.268或0.2998美元，待询国内价"
+    },
+    "C49333069": {
+      "checked": "2026-12-16",
+      "source": "https://www.lcsc.com/product-detail/C49333069.html",
+      "mpn": "PTHS252010-1R0M",
+      "note": "1uH ±20%，4.1A，饱和电流4.8A，采购前复核"
+    },
+    "C861231": {
+      "checked": "2026-12-16",
+      "source": "https://item.szlcsc.com/921569.html",
+      "mpn": "RT0603BRD07220KL",
+      "stock": [
+        16430
+      ],
+      "currency": "USD",
+      "tiers": [
+        [
+          10,
+          0.0532
+        ],
+        [
+          100,
+          0.045
+        ]
+      ]
+    },
+    "C2871498": {
+      "checked": "2026-12-16",
+      "source": "https://item.szlcsc.com/3076175.html",
+      "mpn": "TLV7032DDFR",
+      "stock": null,
+      "currency": null,
+      "tiers": []
+    }
+  },
+  "limitations": [
+    "2026-12-17 立创中国商品页只显示公开价格。无准确数量阶梯，按此价做敏感性估算，非节省承诺。",
+    "对比页旧值为 R9 用量按旧阶梯分摊；未标价、新增报价、库存冲突不记为降本。",
+    "实际倍数和库存必须在购物车确认。标示缺货的器件不能据此下单。",
+    "国际站美元采用7.2假设汇率，MOQ与倍数未核实时暂按1或最低阶梯估算，非国内采购承诺",
+    "原理图仍可能调整，BOM不是制造放行版本",
+    "参考价不等于当前人民币结算价；外币原始观察单独保留",
+    "电池由用户自购但不从完整成本删除",
+    "未知价格不填0；钢网一次性费用单列",
+    "吧唧主板+底座触点实际3.3mm，旧文档3.0mm错误；已生成拼板候选，装配与工厂工艺待确认",
+    "现有WIP使用16MB分区；改4/8MB前须按实际素材、OTA与音频功能重新编排并构建，不能仅凭预留分区断言容量必需",
+    "R9 同步 LM339LVPWR，代替 TLV7044PWR 的单颗页面价差约 12.71 元，原型号库存不足，不能按 40 件成交。",
+    "C596731、C20526 商品后缀与图纸不完全一致。未匹配、库存不足行若有金额均沿用旧参考。",
+    "U14 缺货、底座弹针缺价；电池自购仍需报价。USB-A 断开跳线充电、无电池烧录和电源边界尚未放行。"
+  ],
+  "local_compare": [
+    [
+      "P046",
+      "ESP32-WROVER-E-N16R8",
+      "C529589",
+      "ESP32-WROVER-E-N16R8",
+      40,
+      1,
+      2391,
+      2391,
+      26.15,
+      "公开价试算",
+      33.0912,
+      26.15,
+      6.9412,
+      "https://item.szlcsc.com/549855.html"
+    ],
+    [
+      "P069",
+      "MAX98357AETE+T",
+      "C910544",
+      "MAX98357AETE+T",
+      20,
+      1,
+      20039,
+      20039,
+      4.52,
+      "公开价试算",
+      7.860200000000001,
+      4.52,
+      3.3402,
+      "https://item.szlcsc.com/978950.html"
+    ],
+    [
+      "P066",
+      "VEML7700-TT",
+      "C1850416",
+      "VEML7700-TT",
+      20,
+      1,
+      3589,
+      3589,
+      4.08,
+      "公开价试算",
+      7.2734,
+      4.08,
+      3.1934,
+      "https://item.szlcsc.com/1941229.html"
+    ],
+    [
+      "P068",
+      "SPH0655LM4H-1-8",
+      "C22376158",
+      "SPH0655LM4H-1-8",
+      20,
+      1,
+      1937,
+      1937,
+      2.53,
+      "公开价试算",
+      4.4806,
+      2.53,
+      1.9506,
+      "https://item.szlcsc.com/23892901.html"
+    ],
+    [
+      "P044",
+      "EVQP7J01P",
+      "C2828254",
+      "EVQP7J01P",
+      100,
+      5,
+      2961,
+      2960,
+      0.5782,
+      "公开价试算",
+      1.2233,
+      0.5782,
+      1.9353,
+      "https://item.szlcsc.com/2975899.html"
+    ],
+    [
+      "P063",
+      "SM02B-GHS-TB(LF)(SN)",
+      "C189893",
+      "SM02B-GHS-TB(LF)(SN)",
+      20,
+      5,
+      20134,
+      20130,
+      1.2775,
+      "公开价试算",
+      3.1406,
+      1.2775,
+      1.8631,
+      "https://item.szlcsc.com/207058.html"
+    ],
+    [
+      "P049",
+      "BQ24073RGTR",
+      "C15220",
+      "BQ24073RGTR",
+      40,
+      1,
+      6866,
+      6866,
+      6.16,
+      "公开价试算",
+      8.02,
+      6.16,
+      1.86,
+      "https://item.szlcsc.com/15894.html"
+    ],
+    [
+      "P050",
+      "TPS63802DLAR",
+      "C2845237",
+      "TPS63802DLAR",
+      40,
+      1,
+      26892,
+      26892,
+      3.5,
+      "公开价试算",
+      5.1192,
+      3.5,
+      1.6192,
+      "https://item.szlcsc.com/3038903.html"
+    ],
+    [
+      "P070",
+      "XL9555",
+      "C609791",
+      "XL9555",
+      20,
+      1,
+      18785,
+      18785,
+      1.51,
+      "公开价试算",
+      2.9189,
+      1.51,
+      1.4089,
+      "https://item.szlcsc.com/639796.html"
+    ],
+    [
+      "P007",
+      "SMF12CA",
+      "C1851360",
+      "SMF12CA",
+      100,
+      5,
+      12038,
+      12035,
+      0.7774,
+      "公开价试算",
+      1.4716999999999998,
+      0.7774,
+      1.3886,
+      "https://item.szlcsc.com/1942173.html"
+    ],
+    [
+      "P067",
+      "DRV5032AJDBZR",
+      "C266120",
+      "DRV5032AJDBZR",
+      20,
+      1,
+      1836,
+      1836,
+      1.07,
+      "公开价试算",
+      2.3119,
+      1.07,
+      1.2419,
+      "https://item.szlcsc.com/256424.html"
+    ],
+    [
+      "P054",
+      "SGM2521AYS8G/TR",
+      "C5153387",
+      "SGM2521AYS8G/TR",
+      40,
+      1,
+      3575,
+      3575,
+      2.6,
+      "公开价试算",
+      3.73248,
+      2.6,
+      1.1325,
+      "https://item.szlcsc.com/5780115.html"
+    ],
+    [
+      "P048",
+      "MX5050S3028A2",
+      "C51892073",
+      "MX5050S3028A2",
+      40,
+      1,
+      7033,
+      7033,
+      1.82,
+      "公开价试算",
+      2.885,
+      1.8199999999999998,
+      1.065,
+      "https://item.szlcsc.com/54570895.html"
+    ],
+    [
+      "P002",
+      "CL21B106KOQNNNE",
+      "C95841",
+      "CL21B106KOQNNNE",
+      340,
+      10,
+      88827,
+      88820,
+      0.1251,
+      "公开价试算",
+      0.19939999999999997,
+      0.1251,
+      0.8173,
+      "https://item.szlcsc.com/97045.html"
+    ],
+    [
+      "P013",
+      "SM03B-GHS-TB(LF)(SN)",
+      "C514175",
+      "SM03B-GHS-TB(LF)(SN)",
+      40,
+      5,
+      10042,
+      10040,
+      0.7431,
+      "公开价试算",
+      1.4566,
+      0.7431,
+      0.7135,
+      "https://item.szlcsc.com/529631.html"
+    ],
+    [
+      "P047",
+      "USBLC6-2SC6",
+      "C7519",
+      "USBLC6-2SC6",
+      40,
+      5,
+      22842,
+      22840,
+      0.5428,
+      "公开价试算",
+      1.1736,
+      0.5428,
+      0.6308,
+      "https://item.szlcsc.com/7996.html"
+    ],
+    [
+      "P062",
+      "B9B-XH-A(LF)(SN)",
+      "C157966",
+      "B9B-XH-A(LF)(SN)",
+      20,
+      5,
+      5933,
+      5930,
+      0.513,
+      "公开价试算",
+      1.116,
+      0.513,
+      0.603,
+      "https://item.szlcsc.com/169314.html"
+    ],
+    [
+      "P004",
+      "CL31A476MPHNNNE",
+      "C96123",
+      "CL31A476MPHNNNE",
+      80,
+      5,
+      106030,
+      106030,
+      0.3234,
+      "公开价试算",
+      0.6098,
+      0.3234,
+      0.5728,
+      "https://item.szlcsc.com/97327.html"
+    ],
+    [
+      "P018",
+      "AO3400A",
+      "C20917",
+      "AO3400A",
+      180,
+      5,
+      784527,
+      784525,
+      0.2588,
+      "公开价试算",
+      0.3895,
+      0.2588,
+      0.5228,
+      "https://item.szlcsc.com/21629.html"
+    ],
+    [
+      "P003",
+      "CL10B104KB8NNNC",
+      "C1591",
+      "CL10B104KB8NNNC",
+      580,
+      100,
+      92500,
+      92500,
+      0.0175,
+      "公开价试算",
+      0.04168965517241379,
+      0.01810344827586207,
+      0.401,
+      "https://item.szlcsc.com/1943.html"
+    ],
+    [
+      "P019",
+      "AO3401A",
+      "C15127",
+      "AO3401A",
+      80,
+      5,
+      421310,
+      421310,
+      0.26,
+      "公开价试算",
+      0.45289999999999997,
+      0.26,
+      0.3858,
+      "https://item.szlcsc.com/15801.html"
+    ],
+    [
+      "P011",
+      "HC-TYPE-C-16P-012B",
+      "C55014000",
+      "HC-TYPE-C-16P-012B",
+      60,
+      5,
+      2157,
+      2155,
+      0.3323,
+      "公开价试算",
+      0.5998,
+      0.3323,
+      0.2675,
+      "https://item.szlcsc.com/58598740.html"
+    ],
+    [
+      "P010",
+      "0467.750NRHF",
+      "C206991",
+      "0467.750NRHF",
+      100,
+      10,
+      17761,
+      17760,
+      0.1852,
+      "公开价试算",
+      0.2959,
+      0.1852,
+      0.2214,
+      "https://item.szlcsc.com/208110.html"
+    ],
+    [
+      "P017",
+      "PTHS252010-R47M",
+      "C49333067",
+      "PTHS252010-R47M",
+      40,
+      10,
+      2980,
+      2980,
+      0.1405,
+      "公开价试算",
+      0.3089,
+      0.1405,
+      0.1684,
+      "https://item.szlcsc.com/51817473.html"
+    ],
+    [
+      "P021",
+      "0603WAF1002T5E",
+      "C25804",
+      "0603WAF1002T5E",
+      780,
+      100,
+      2833537,
+      2833500,
+      0.0058,
+      "公开价试算",
+      0.012512820512820513,
+      0.005948717948717948,
+      0.1378,
+      "https://item.szlcsc.com/26547.html"
+    ],
+    [
+      "P065",
+      "0603WAF3302T5E",
+      "C4216",
+      "0603WAF3302T5E",
+      20,
+      100,
+      1182664,
+      1182600,
+      0.005,
+      "公开价试算",
+      0.1548,
+      0.025,
+      0.1298,
+      "https://item.szlcsc.com/4623.html"
+    ],
+    [
+      "P005",
+      "CL10C331JB8NNNC",
+      "C1664",
+      "CL10C331JB8NNNC",
+      40,
+      50,
+      230186,
+      230150,
+      0.0436,
+      "公开价试算",
+      0.16199999999999998,
+      0.05450000000000001,
+      0.1075,
+      "https://item.szlcsc.com/2016.html"
+    ],
+    [
+      "P029",
+      "RT0603BRD0741K2L",
+      "C705776",
+      "RT0603BRD0741K2L",
+      40,
+      20,
+      12158,
+      12140,
+      0.107,
+      "公开价试算",
+      0.2131,
+      0.10700000000000001,
+      0.1061,
+      "https://item.szlcsc.com/742296.html"
+    ],
+    [
+      "P032",
+      "0603WAF1003T5E",
+      "C25803",
+      "0603WAF1003T5E",
+      480,
+      100,
+      8704570,
+      8704500,
+      0.0061,
+      "公开价试算",
+      0.015000000000000001,
+      0.006354166666666667,
+      0.1038,
+      "https://item.szlcsc.com/26546.html"
+    ],
+    [
+      "P001",
+      "CL10B105KA8NNNC",
+      "C29936",
+      "CL10B105KA8NNNC",
+      240,
+      10,
+      4652444,
+      4652440,
+      0.0251,
+      "公开价试算",
+      0.0446,
+      0.0251,
+      0.0975,
+      "https://item.szlcsc.com/30690.html"
+    ],
+    [
+      "P008",
+      "LTST-C190KRKT",
+      "C94869",
+      "LTST-C190KRKT",
+      40,
+      20,
+      259061,
+      259060,
+      0.0621,
+      "公开价试算",
+      0.1577,
+      0.0621,
+      0.0956,
+      "https://item.szlcsc.com/96069.html"
+    ],
+    [
+      "P031",
+      "RC0603FR-071KL",
+      "C22548",
+      "RC0603FR-071KL",
+      60,
+      100,
+      9377641,
+      9377600,
+      0.0098,
+      "公开价试算",
+      0.043166666666666666,
+      0.01633333333333333,
+      0.0537,
+      "https://item.szlcsc.com/23274.html"
+    ],
+    [
+      "P030",
+      "RC0603FR-074K7L",
+      "C99782",
+      "RC0603FR-074K7L",
+      100,
+      100,
+      8001261,
+      8001200,
+      0.0087,
+      "公开价试算",
+      0.023,
+      0.0087,
+      0.0286,
+      "https://item.szlcsc.com/100996.html"
+    ],
+    [
+      "P022",
+      "RC0603FR-075K1L",
+      "C105580",
+      "RC0603FR-075K1L",
+      120,
+      100,
+      4450249,
+      4450200,
+      0.0041,
+      "公开价试算",
+      0.018000000000000002,
+      0.006833333333333334,
+      0.0223,
+      "https://item.szlcsc.com/106795.html"
+    ],
+    [
+      "P006",
+      "CC0603KRX7R9BB104",
+      "C14663",
+      "CC0603KRX7R9BB104",
+      140,
+      100,
+      4100,
+      4100,
+      0.0124,
+      "公开价试算",
+      null,
+      0.017714285714285714,
+      null,
+      "https://item.szlcsc.com/15331.html"
+    ],
+    [
+      "P009",
+      "BZT52C6V2",
+      "C541652",
+      "BZT52C6V2",
+      40,
+      50,
+      2882,
+      2850,
+      0.0507,
+      "公开价试算",
+      null,
+      0.063375,
+      null,
+      "https://item.szlcsc.com/562239.html"
+    ],
+    [
+      "P015",
+      "FH12-16S-0.5SH",
+      "C596731",
+      "FH12-16S-0.5SH(55)",
+      20,
+      1,
+      2549,
+      2549,
+      3.94,
+      "型号不一致",
+      6.6902,
+      6.6902,
+      0.0,
+      "https://item.szlcsc.com/625322.html"
+    ],
+    [
+      "P020",
+      "MMBT3904",
+      "C20526",
+      "MMBT3904(RANGE:100-300)",
+      80,
+      50,
+      2972914,
+      2972900,
+      0.0336,
+      "型号不一致",
+      0.09362499999999999,
+      0.09362499999999999,
+      0.0,
+      "https://item.szlcsc.com/21237.html"
+    ],
+    [
+      "P023",
+      "0603WAF4701T5E",
+      "C23162",
+      "0603WAF4701T5E",
+      40,
+      100,
+      4302272,
+      4302200,
+      0.0049,
+      "公开价试算",
+      null,
+      0.01225,
+      null,
+      "https://item.szlcsc.com/23889.html"
+    ],
+    [
+      "P024",
+      "RC0603FR-078K66L",
+      "C141682",
+      "RC0603FR-078K66L",
+      40,
+      100,
+      28278,
+      28200,
+      0.0064,
+      "公开价试算",
+      null,
+      0.016,
+      null,
+      "https://item.szlcsc.com/153013.html"
+    ],
+    [
+      "P025",
+      "0603WAF4421T5E",
+      "C23043",
+      "0603WAF4421T5E",
+      40,
+      100,
+      17849,
+      17800,
+      0.0056,
+      "公开价试算",
+      null,
+      0.013999999999999999,
+      null,
+      "https://item.szlcsc.com/23770.html"
+    ],
+    [
+      "P026",
+      "CRCW060368K1FKEA",
+      "C844583",
+      "CRCW060368K1FKEA",
+      80,
+      100,
+      35950,
+      35900,
+      0.0147,
+      "公开价试算",
+      null,
+      0.018375,
+      null,
+      "https://item.szlcsc.com/904157.html"
+    ],
+    [
+      "P027",
+      "0603WAF2203T5E",
+      "C22961",
+      "0603WAF2203T5E",
+      80,
+      100,
+      267715,
+      267700,
+      0.0046,
+      "公开价试算",
+      null,
+      0.00575,
+      null,
+      "https://item.szlcsc.com/23688.html"
+    ],
+    [
+      "P028",
+      "RT0603BRD07220KL",
+      "C861231",
+      "RT0603BRD07220KL",
+      100,
+      10,
+      56,
+      50,
+      0.2491,
+      "库存不足",
+      0.324,
+      0.324,
+      0.0,
+      "https://item.szlcsc.com/921569.html"
+    ],
+    [
+      "P033",
+      "RC0603FR-07100RL",
+      "C105588",
+      "RC0603FR-07100RL",
+      20,
+      100,
+      5769879,
+      5769800,
+      0.0045,
+      "公开价试算",
+      0.0755,
+      0.0225,
+      0.0,
+      "https://item.szlcsc.com/106804.html"
+    ],
+    [
+      "P034",
+      "RC0603FR-071R8L",
+      "C245933",
+      "RC0603FR-071R8L",
+      20,
+      100,
+      4787,
+      4700,
+      0.0321,
+      "公开价试算",
+      0.2845,
+      0.16049999999999998,
+      0.0,
+      "https://item.szlcsc.com/243434.html"
+    ],
+    [
+      "P035",
+      "0603WAF9532T5E",
+      "C23267",
+      "0603WAF9532T5E",
+      40,
+      100,
+      82246,
+      82200,
+      0.0043,
+      "公开价试算",
+      null,
+      0.01075,
+      null,
+      "https://item.szlcsc.com/23994.html"
+    ],
+    [
+      "P036",
+      "0603WAF2202T5E",
+      "C31850",
+      "0603WAF2202T5E",
+      40,
+      100,
+      962663,
+      962600,
+      0.0067,
+      "公开价试算",
+      null,
+      0.01675,
+      null,
+      "https://item.szlcsc.com/32812.html"
+    ],
+    [
+      "P037",
+      "0603WAF3902T5E",
+      "C23153",
+      "0603WAF3902T5E",
+      40,
+      100,
+      309606,
+      309600,
+      0.0051,
+      "公开价试算",
+      null,
+      0.012750000000000001,
+      null,
+      "https://item.szlcsc.com/23880.html"
+    ],
+    [
+      "P038",
+      "0603WAF8202T5E",
+      "C23254",
+      "0603WAF8202T5E",
+      40,
+      100,
+      441432,
+      441400,
+      0.0062,
+      "公开价试算",
+      null,
+      0.0155,
+      null,
+      "https://item.szlcsc.com/23981.html"
+    ],
+    [
+      "P039",
+      "0603WAF8201T5E",
+      "C25981",
+      "0603WAF8201T5E",
+      40,
+      100,
+      183803,
+      183800,
+      0.0052,
+      "公开价试算",
+      null,
+      0.013000000000000001,
+      null,
+      "https://item.szlcsc.com/26724.html"
+    ],
+    [
+      "P040",
+      "RT0603BRD0733KL",
+      "C705768",
+      "RT0603BRD0733KL",
+      40,
+      20,
+      5074,
+      5060,
+      0.1163,
+      "公开价试算",
+      null,
+      0.1163,
+      null,
+      "https://item.szlcsc.com/742288.html"
+    ],
+    [
+      "P041",
+      "RT0603BRD078K2L",
+      "C861589",
+      "RT0603BRD078K2L",
+      40,
+      20,
+      2485,
+      2480,
+      0.1315,
+      "公开价试算",
+      null,
+      0.1315,
+      null,
+      "https://item.szlcsc.com/921927.html"
+    ],
+    [
+      "P042",
+      "0603WAF3302T5E",
+      "C4216",
+      "0603WAF3302T5E",
+      40,
+      100,
+      1182664,
+      1182600,
+      0.005,
+      "公开价试算",
+      null,
+      0.0125,
+      null,
+      "https://item.szlcsc.com/4623.html"
+    ],
+    [
+      "P043",
+      "0603WAF4702T5E",
+      "C25819",
+      "0603WAF4702T5E",
+      40,
+      100,
+      1123862,
+      1123800,
+      0.016,
+      "公开价试算",
+      null,
+      0.04,
+      null,
+      "https://item.szlcsc.com/26562.html"
+    ],
+    [
+      "P052",
+      "TLV75528PDBVR",
+      "C2868951",
+      "TLV75528PDBVR",
+      20,
+      10,
+      882,
+      882,
+      1.07525,
+      "公开价试算",
+      2.1046,
+      1.07525,
+      0.0,
+      "https://item.szlcsc.com/3073628.html"
+    ],
+    [
+      "P053",
+      "TLV9001IDBVR",
+      "C398363",
+      "TLV9001IDBVR",
+      20,
+      5,
+      19939,
+      19935,
+      0.2496,
+      "公开价试算",
+      0.576,
+      0.2496,
+      0.0,
+      "https://item.szlcsc.com/380593.html"
+    ],
+    [
+      "P055",
+      "TLV7032DDFR",
+      "C2871498",
+      "TLV7032DDFR",
+      40,
+      1,
+      0,
+      0,
+      4.11,
+      "库存不足",
+      null,
+      null,
+      null,
+      "https://item.szlcsc.com/3076175.html"
+    ],
+    [
+      "P056",
+      "CH343P",
+      "C2846043",
+      "CH343P",
+      40,
+      1,
+      9011,
+      9011,
+      3.84,
+      "公开价试算",
+      null,
+      3.84,
+      null,
+      "https://item.szlcsc.com/3039795.html"
+    ],
+    [
+      "P057",
+      "TPS7A2433DBVR",
+      "C2866134",
+      "TPS7A2433DBVR",
+      40,
+      1,
+      12000,
+      12000,
+      1.21,
+      "公开价试算",
+      null,
+      1.21,
+      null,
+      "https://item.szlcsc.com/3070811.html"
+    ],
+    [
+      "P058",
+      "LM339LVPWR",
+      "C3658338",
+      "LM339LVPWR",
+      40,
+      5,
+      957,
+      955,
+      0.8723,
+      "公开价试算",
+      null,
+      0.8722999999999999,
+      null,
+      "https://item.szlcsc.com/4226135.html"
+    ],
+    [
+      "P059",
+      "SN74AXC4T774PWR",
+      "C1849453",
+      "SN74AXC4T774PWR",
+      40,
+      1,
+      908,
+      908,
+      5.68,
+      "公开价试算",
+      null,
+      5.68,
+      null,
+      "https://item.szlcsc.com/1940266.html"
+    ],
+    [
+      "P064",
+      "PTHS252010-1R0M",
+      "C49333069",
+      "PTHS252010-1R0M",
+      20,
+      10,
+      3000,
+      3000,
+      0.1649,
+      "公开价试算",
+      null,
+      0.1649,
+      null,
+      "https://item.szlcsc.com/51817475.html"
+    ],
+    [
+      "P071",
+      "TPS61023DRLR",
+      "C919459",
+      "TPS61023DRLR",
+      20,
+      5,
+      35043,
+      35040,
+      0.9853,
+      "公开价试算",
+      null,
+      0.9853,
+      null,
+      "https://item.szlcsc.com/997354.html"
+    ],
+    [
+      "P051",
+      "QMI8658C",
+      "C2842151",
+      "QMI8658C",
+      40,
+      50,
+      2729,
+      2729,
+      7.367699,
+      "公开价试算",
+      7.071799999999999,
+      9.20962375,
+      -2.1378,
+      "https://item.szlcsc.com/3026402.html"
+    ]
+  ]
+}

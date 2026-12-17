@@ -6,6 +6,7 @@
   "PCB-STATUS.md": "d31757970855c55617c91ed21570881114c0448d68939f527d8493244dde85af",
   "return-review.json": "c7afea0a43a60418d0d09ea8964f5bd4a27af1875347bd1ba9d5949a473443d0",
   "fp-lib-table": "9eb5b69347d4f3fe17eed652a25c314578d6a1394945ebdf8196faf95fadfb02",
+  "COST.md": "cb6370b1ee4eca05d8f44688f55399e3674c758bea1d98471530d4f2216f5142",
   "BoardParts.kicad_sym": "c6ba4f082f45959fc0f8b53171cadab81a5c5647bf0b1c9869a809215dee907a",
   "work.kicad_pro": "3714b2b766b10f24e673c4debe6ef0a67d64fe11639fc825a9cd081d75a45c51",
   "check9.py": "c8f327d314ed234f693353e4d47c9bc56cd4d29b617abbca42ffcdcced534c8c",
@@ -64,5 +65,12 @@
   "BoardParts.pretty/LIGHT.kicad_mod": "41e87bba1ef872d853377c872a69957d560712eecd2502b85845982b51f31021",
   "BoardParts.pretty/SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm.kicad_mod": "6a0b40ac67b1a9813a7ca3218eec6e58eb1088a2b1e2cb7daadf5cf260b669d5",
   "BoardParts.pretty/C1206.kicad_mod": "c88562341c145a8a5a5721c9462722a36949b22362c70c98a0718c35b89445e1",
-  "BoardParts.pretty/MIC.kicad_mod": "d75734a585b70ef20213b76139bcae36263d4c28bb917abf99fc28fbb4bdde22"
+  "BoardParts.pretty/MIC.kicad_mod": "d75734a585b70ef20213b76139bcae36263d4c28bb917abf99fc28fbb4bdde22",
+  "reports/\u5f53\u524d\u9636\u6bb5\u6838\u67e5.json": "c7b65f0ce7dcd8c2a32b898e749637e17f1afb15aebfa44bc8c907b22de9edec",
+  "reports/\u5427\u5527\u684c\u5ba0_R9_BOM\u4e0e\u8d39\u7528_\u5f85\u6838\u4ef7_20261217.xlsx": "d60ebf90188204cf01445c6c09c43032dcce1351677300fcadf236c8364203d5",
+  "reports/check-formulas.log": "905c34f3538c1294119a652b62d37f921a4b444b137fcdce86301c5655408737",
+  "reports/v5_bom_current.json": "7ce42d9066fb6ebe947b56d1e28d33489a145e9f08e9b8117ca1d33811fd313f",
+  "reports/check-order.log": "cb7334401a6f2dbc7f8278870f5b982b451dad9d3a2274a11aa5bec468bb51df",
+  "reports/\u7acb\u521b\u516c\u5f00\u62a5\u4ef7.json": "567ce516c69efc213c9c390ab4e5684d555c0cca942691c59f73380770ce6e96",
+  "reports/Excel\u72ec\u7acb\u6838\u5bf9.json": "c43706cee9bdd258098d46516c54eff4ae5070f50fe4dc4d14aa97d73c754602"
 }

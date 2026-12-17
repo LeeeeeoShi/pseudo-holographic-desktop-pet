@@ -1,0 +1,17 @@
+{
+  "sha256": "d60ebf90188204cf01445c6c09c43032dcce1351677300fcadf236c8364203d5",
+  "board_only_partial_cash": [
+    [
+      567.2859716119073,
+      597.6529783880927
+    ],
+    [
+      1617.7048172382213,
+      1787.4261327617783
+    ]
+  ],
+  "rows": 71,
+  "no_price": 2,
+  "coverage_and_counts_checked": true,
+  "domestic_quotes_verified": false
+}
